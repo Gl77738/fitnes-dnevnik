@@ -1,0 +1,2550 @@
+[
+  {
+    "id": "back-squat",
+    "name": "Počep z drogom",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 3,
+    "avoidFor": [
+      "knee",
+      "lower_back"
+    ],
+    "instructions": "Drog na zgornjem delu hrbta, stopala v širini ramen. Spusti boke nazaj in navzdol do vzporednice, kolena sledijo prstom, nato se potisni navzgor skozi cela stopala.",
+    "alternatives": [
+      "hack-squat",
+      "goblet-squat",
+      "kb-goblet-squat"
+    ],
+    "images": [
+      "img/ex/back-squat-0.jpg",
+      "img/ex/back-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "front-squat",
+    "name": "Sprednji počep",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 3,
+    "avoidFor": [
+      "knee",
+      "wrist"
+    ],
+    "instructions": "Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.",
+    "alternatives": [
+      "hack-squat",
+      "goblet-squat",
+      "kb-goblet-squat"
+    ],
+    "images": [
+      "img/ex/front-squat-0.jpg",
+      "img/ex/front-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet počep z ročko",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Ročko drži navpično pred prsmi. Spusti se med kolena s pokončnim trupom, komolci gredo med kolena, nato vstani.",
+    "alternatives": [
+      "kb-goblet-squat",
+      "leg-press",
+      "smith-squat"
+    ],
+    "images": [
+      "img/ex/goblet-squat-0.jpg",
+      "img/ex/goblet-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "kb-goblet-squat",
+    "name": "Goblet počep s kettlebellom",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "kettlebell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Kettlebell drži za ročaj pred prsmi. Spusti se globoko, hrbet raven, in se potisni navzgor.",
+    "alternatives": [
+      "goblet-squat",
+      "leg-press",
+      "smith-squat"
+    ],
+    "images": [
+      "img/ex/kb-goblet-squat-0.jpg",
+      "img/ex/kb-goblet-squat-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "leg-press",
+    "name": "Nožna preša",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Stopala v sredini plošče v širini bokov. Spuščaj, dokler spodnji del hrbta ostane na naslonjalu, nato potisni brez zaklepanja kolen.",
+    "alternatives": [
+      "goblet-squat",
+      "kb-goblet-squat",
+      "bw-squat"
+    ],
+    "images": [
+      "img/ex/leg-press-0.jpg",
+      "img/ex/leg-press-1.jpg"
+    ]
+  },
+  {
+    "id": "hack-squat",
+    "name": "Hack počep",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Hrbet ob naslonjalu, stopala na sredini. Spusti se nadzorovano do globine, ki jo kolena prenesejo, in potisni nazaj.",
+    "alternatives": [
+      "back-squat",
+      "front-squat",
+      "goblet-squat"
+    ],
+    "images": [
+      "img/ex/hack-squat-0.jpg",
+      "img/ex/hack-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "smith-squat",
+    "name": "Počep na Smith stroju",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Drog na hrbtu, stopala rahlo pred drogom. Spusti se do vzporednice in vstani, trup napet.",
+    "alternatives": [
+      "goblet-squat",
+      "kb-goblet-squat",
+      "bw-squat"
+    ],
+    "images": [
+      "img/ex/smith-squat-0.jpg",
+      "img/ex/smith-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "bw-squat",
+    "name": "Počep z lastno težo",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Roke iztegnjene naprej, stopala v širini ramen. Spusti boke do vzporednice in vstani, pete ostanejo na tleh.",
+    "alternatives": [
+      "goblet-squat",
+      "kb-goblet-squat",
+      "leg-press"
+    ],
+    "images": [
+      "img/ex/bw-squat-0.jpg",
+      "img/ex/bw-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "band-squat",
+    "name": "Počep z elastiko",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Stoj na elastiki, konca drži pri ramenih. Spusti se v počep in se potisni navzgor proti uporu elastike.",
+    "alternatives": [
+      "goblet-squat",
+      "kb-goblet-squat",
+      "leg-press"
+    ],
+    "images": [
+      "img/ex/band-squat-0.jpg",
+      "img/ex/band-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Mrtvi dvig",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes",
+      "lower_back",
+      "upper_back",
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 3,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Drog nad sredino stopal. Primi ga v širini ramen, hrbet raven, prsi naprej. Dvigni s potiskom nog v tla in iztegom bokov, drog drsi ob nogah.",
+    "alternatives": [
+      "single-leg-rdl",
+      "kb-swing",
+      "db-romanian-deadlift"
+    ],
+    "images": [
+      "img/ex/deadlift-0.jpg",
+      "img/ex/deadlift-1.jpg"
+    ]
+  },
+  {
+    "id": "trap-bar-deadlift",
+    "name": "Mrtvi dvig s šestkotnim drogom",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes",
+      "quads",
+      "upper_back"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Stoj v sredini droga, primi ročaje ob bokih. Hrbet raven, potisni tla stran in vstani do polnega izteka bokov.",
+    "alternatives": [
+      "single-leg-rdl",
+      "kb-swing",
+      "db-romanian-deadlift"
+    ],
+    "images": [
+      "img/ex/trap-bar-deadlift-0.jpg",
+      "img/ex/trap-bar-deadlift-1.jpg"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romunski mrtvi dvig",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Začni stoje z drogom. Kolena rahlo pokrčena, boke potiskaj nazaj, drog drsi ob stegnih do sredine goleni, nato se vrni z iztegom bokov.",
+    "alternatives": [
+      "single-leg-rdl",
+      "kb-swing",
+      "db-romanian-deadlift"
+    ],
+    "images": [
+      "img/ex/romanian-deadlift-0.jpg",
+      "img/ex/romanian-deadlift-1.jpg"
+    ]
+  },
+  {
+    "id": "db-romanian-deadlift",
+    "name": "Romunski mrtvi dvig z ročkama",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Ročki pred stegni. Boke potisni nazaj z ravnim hrbtom, dokler ne začutiš raztega zadnje lože, nato iztegni boke.",
+    "alternatives": [
+      "glute-bridge",
+      "band-glute-bridge",
+      "back-extension"
+    ],
+    "images": [
+      "img/ex/db-romanian-deadlift-0.jpg",
+      "img/ex/db-romanian-deadlift-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "single-leg-rdl",
+    "name": "Enonožni romunski mrtvi dvig",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Stoj na eni nogi z ročko v nasprotni roki. Nagni trup naprej, prosta noga gre nazaj, boki ostanejo vodoravni. Vrni se počasi.",
+    "alternatives": [
+      "trap-bar-deadlift",
+      "romanian-deadlift",
+      "hip-thrust"
+    ],
+    "images": [
+      "img/ex/single-leg-rdl-0.jpg",
+      "img/ex/single-leg-rdl-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Potisk bokov z drogom",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Zgornji del hrbta na klopi, drog na bokih z blazinico. Potisni boke navzgor do ravne črte kolena–ramena, na vrhu stisni zadnjico.",
+    "alternatives": [
+      "single-leg-rdl",
+      "kb-swing",
+      "db-romanian-deadlift"
+    ],
+    "images": [
+      "img/ex/hip-thrust-0.jpg",
+      "img/ex/hip-thrust-1.jpg"
+    ]
+  },
+  {
+    "id": "db-hip-thrust",
+    "name": "Potisk bokov z ročko",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Hrbet na klopi, ročka na bokih. Potisni boke navzgor, brada rahlo spuščena, na vrhu za sekundo zadrži.",
+    "alternatives": [
+      "glute-bridge",
+      "band-glute-bridge",
+      "back-extension"
+    ],
+    "images": [
+      "img/ex/db-hip-thrust-0.jpg",
+      "img/ex/db-hip-thrust-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glutealni most",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Leži na hrbtu, stopala blizu zadnjice. Dvigni boke, stisni zadnjico in se počasi spusti.",
+    "alternatives": [
+      "db-romanian-deadlift",
+      "db-hip-thrust",
+      "band-glute-bridge"
+    ],
+    "images": [
+      "img/ex/glute-bridge-0.jpg",
+      "img/ex/glute-bridge-1.jpg"
+    ]
+  },
+  {
+    "id": "band-glute-bridge",
+    "name": "Glutealni most z elastiko",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika čez boke, konca pod rokama na tleh. Dvigni boke proti uporu in na vrhu zadrži.",
+    "alternatives": [
+      "db-romanian-deadlift",
+      "db-hip-thrust",
+      "glute-bridge"
+    ],
+    "images": [
+      "img/ex/band-glute-bridge-0.jpg",
+      "img/ex/band-glute-bridge-1.jpg"
+    ]
+  },
+  {
+    "id": "kb-swing",
+    "name": "Zamah s kettlebellom",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings",
+      "lower_back",
+      "abs"
+    ],
+    "equipment": "kettlebell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Kettlebell zamahni med noge z ravnim hrbtom, nato eksplozivno iztegni boke, da se dvigne do višine prsi. Roke so le vrvi.",
+    "alternatives": [
+      "trap-bar-deadlift",
+      "romanian-deadlift",
+      "single-leg-rdl"
+    ],
+    "images": [
+      "img/ex/kb-swing-0.jpg",
+      "img/ex/kb-swing-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "good-morning",
+    "name": "Dobro jutro z drogom",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "lower_back",
+      "glutes"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 3,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Drog na hrbtu, kolena rahlo pokrčena. Nagni se naprej z boki nazaj do vodoravnega trupa in se vrni.",
+    "alternatives": [
+      "single-leg-rdl",
+      "kb-swing",
+      "db-romanian-deadlift"
+    ],
+    "images": [
+      "img/ex/good-morning-0.jpg",
+      "img/ex/good-morning-1.jpg"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "Iztegovanje hrbta na klopi",
+    "primaryMuscle": "lower_back",
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Boki na blazini, telo v ravni črti. Spusti trup naprej in se dvigni do ravne linije, brez prekomernega usločenja.",
+    "alternatives": [
+      "db-romanian-deadlift",
+      "db-hip-thrust",
+      "glute-bridge"
+    ],
+    "images": [
+      "img/ex/back-extension-0.jpg",
+      "img/ex/back-extension-1.jpg"
+    ]
+  },
+  {
+    "id": "cable-pull-through",
+    "name": "Potegi med nogami na škripcu",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [
+      "hamstrings"
+    ],
+    "equipment": "cable",
+    "type": "compound",
+    "pattern": "hinge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Obrnjen stran od škripca, vrv med nogami. Boke potisni nazaj, nato jih iztegni in stisni zadnjico.",
+    "alternatives": [
+      "db-romanian-deadlift",
+      "db-hip-thrust",
+      "glute-bridge"
+    ],
+    "images": [
+      "img/ex/cable-pull-through-0.jpg",
+      "img/ex/cable-pull-through-1.jpg"
+    ]
+  },
+  {
+    "id": "walking-lunge",
+    "name": "Hoja v izpadnih korakih",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Z ročkama ob telesu stopi daleč naprej in spusti zadnje koleno skoraj do tal. Potisni se naprej v naslednji korak.",
+    "alternatives": [
+      "lateral-lunge",
+      "bw-reverse-lunge",
+      "split-squat"
+    ],
+    "images": [
+      "img/ex/walking-lunge-0.jpg",
+      "img/ex/walking-lunge-1.jpg"
+    ]
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Izpadni korak nazaj z ročkama",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Stopi z eno nogo nazaj in spusti zadnje koleno proti tlom. Vrni se s potiskom sprednje pete.",
+    "alternatives": [
+      "bw-reverse-lunge",
+      "split-squat",
+      "lateral-lunge"
+    ],
+    "images": [
+      "img/ex/reverse-lunge-0.jpg",
+      "img/ex/reverse-lunge-1.jpg"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bolgarski počep",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Zadnja noga na klopi, sprednja dovolj naprej. Spusti se navpično, dokler sprednje stegno ni vzporedno, in se potisni navzgor.",
+    "alternatives": [
+      "lateral-lunge",
+      "bw-reverse-lunge",
+      "split-squat"
+    ],
+    "images": [
+      "img/ex/bulgarian-split-squat-0.jpg",
+      "img/ex/bulgarian-split-squat-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "step-up",
+    "name": "Stopanje na klop",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Celotno stopalo na klop, z ročkama v rokah. Dvigni se s sprednjo nogo brez odriva zadnje in se počasi spusti.",
+    "alternatives": [
+      "bw-reverse-lunge",
+      "split-squat",
+      "lateral-lunge"
+    ],
+    "images": [
+      "img/ex/step-up-0.jpg",
+      "img/ex/step-up-1.jpg"
+    ]
+  },
+  {
+    "id": "bw-reverse-lunge",
+    "name": "Izpadni korak nazaj z lastno težo",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Roke na bokih. Stopi nazaj, spusti koleno proti tlom in se vrni na začetek.",
+    "alternatives": [
+      "reverse-lunge",
+      "step-up",
+      "walking-lunge"
+    ],
+    "images": [
+      "img/ex/bw-reverse-lunge-0.jpg",
+      "img/ex/bw-reverse-lunge-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "split-squat",
+    "name": "Statični izpadni korak",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Stopala v razkoraku, spuščaj zadnje koleno navpično proti tlom in se dvigni, stopala ostanejo na mestu.",
+    "alternatives": [
+      "reverse-lunge",
+      "step-up",
+      "walking-lunge"
+    ],
+    "images": [
+      "img/ex/split-squat-0.jpg",
+      "img/ex/split-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "barbell-lunge",
+    "name": "Izpadni korak z drogom",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 3,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Drog na hrbtu. Stopi naprej, spusti zadnje koleno skoraj do tal in se vrni. Trup pokončen.",
+    "alternatives": [
+      "walking-lunge",
+      "bulgarian-split-squat",
+      "lateral-lunge"
+    ],
+    "images": [
+      "img/ex/barbell-lunge-0.jpg",
+      "img/ex/barbell-lunge-1.jpg"
+    ]
+  },
+  {
+    "id": "lateral-lunge",
+    "name": "Stranski izpadni korak",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "lunge",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Stopi široko v stran, boke potisni nazaj nad pokrčeno nogo, druga ostane iztegnjena. Vrni se na sredino.",
+    "alternatives": [
+      "walking-lunge",
+      "bulgarian-split-squat",
+      "reverse-lunge"
+    ],
+    "images": [
+      "img/ex/lateral-lunge-0.jpg",
+      "img/ex/lateral-lunge-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "bench-press",
+    "name": "Potisk s prsi z drogom",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Leži na klopi, lopatice stisnjene. Drog spusti do spodnjega dela prsi s komolci pod kotom ~45° in ga potisni navzgor.",
+    "alternatives": [
+      "dips",
+      "db-bench-press",
+      "incline-db-press"
+    ],
+    "images": [
+      "img/ex/bench-press-0.jpg",
+      "img/ex/bench-press-1.jpg"
+    ]
+  },
+  {
+    "id": "db-bench-press",
+    "name": "Potisk s prsi z ročkama",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Leži na klopi z ročkama nad prsmi. Spusti ju ob prsih z nadzorom in potisni navzgor ter rahlo skupaj.",
+    "alternatives": [
+      "push-up",
+      "bench-press",
+      "incline-bench-press"
+    ],
+    "images": [
+      "img/ex/db-bench-press-0.jpg",
+      "img/ex/db-bench-press-1.jpg"
+    ]
+  },
+  {
+    "id": "incline-db-press",
+    "name": "Potisk na poševni klopi z ročkama",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Klop na 30°. Ročki spusti do zgornjega dela prsi in potisni navzgor.",
+    "alternatives": [
+      "push-up",
+      "bench-press",
+      "incline-bench-press"
+    ],
+    "images": [
+      "img/ex/incline-db-press-0.jpg",
+      "img/ex/incline-db-press-1.jpg"
+    ]
+  },
+  {
+    "id": "incline-bench-press",
+    "name": "Potisk na poševni klopi z drogom",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Klop na 30°, drog spusti do zgornjega dela prsi in ga potisni nazaj nad ramena.",
+    "alternatives": [
+      "dips",
+      "db-bench-press",
+      "incline-db-press"
+    ],
+    "images": [
+      "img/ex/incline-bench-press-0.jpg",
+      "img/ex/incline-bench-press-1.jpg"
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Potisk s prsi na stroju",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ročaji v višini sredine prsi. Potisni naprej brez zaklepanja komolcev in se počasi vrni.",
+    "alternatives": [
+      "incline-push-up",
+      "band-chest-press",
+      "db-bench-press"
+    ],
+    "images": [
+      "img/ex/machine-chest-press-0.jpg",
+      "img/ex/machine-chest-press-1.jpg"
+    ]
+  },
+  {
+    "id": "push-up",
+    "name": "Sklece",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "wrist"
+    ],
+    "instructions": "Dlani malo širše od ramen, telo v ravni črti. Spusti prsi skoraj do tal in se potisni navzgor.",
+    "alternatives": [
+      "db-bench-press",
+      "incline-db-press",
+      "bench-press"
+    ],
+    "images": [
+      "img/ex/push-up-0.jpg",
+      "img/ex/push-up-1.jpg"
+    ]
+  },
+  {
+    "id": "incline-push-up",
+    "name": "Sklece z rokami na povišanem",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "wrist"
+    ],
+    "instructions": "Dlani na klopi ali mizi. Telo ravno, spusti prsi do roba in se potisni nazaj.",
+    "alternatives": [
+      "machine-chest-press",
+      "band-chest-press",
+      "db-bench-press"
+    ],
+    "images": [
+      "img/ex/incline-push-up-0.jpg",
+      "img/ex/incline-push-up-1.jpg"
+    ]
+  },
+  {
+    "id": "dips",
+    "name": "Potiski na bradlji",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Na bradlji se rahlo nagni naprej, spusti se, dokler so nadlakti vzporedne s tlemi, in se potisni navzgor.",
+    "alternatives": [
+      "bench-press",
+      "incline-bench-press",
+      "db-bench-press"
+    ],
+    "images": [
+      "img/ex/dips-0.jpg",
+      "img/ex/dips-1.jpg"
+    ]
+  },
+  {
+    "id": "band-chest-press",
+    "name": "Potisk s prsi z elastiko",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "push_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika za hrbtom v višini prsi. Potisni roki naprej do izteka in se počasi vrni.",
+    "alternatives": [
+      "machine-chest-press",
+      "incline-push-up",
+      "db-bench-press"
+    ],
+    "images": [
+      "img/ex/band-chest-press-0.jpg",
+      "img/ex/band-chest-press-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "overhead-press",
+    "name": "Potisk nad glavo z drogom",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps",
+      "upper_back",
+      "abs"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [
+      "shoulder",
+      "lower_back"
+    ],
+    "instructions": "Stoje, drog na sprednjih ramenih. Stisni zadnjico in trebuh, potisni drog navpično nad glavo in glavo potisni skozi roke.",
+    "alternatives": [
+      "db-shoulder-press",
+      "arnold-press",
+      "pike-push-up"
+    ],
+    "images": [
+      "img/ex/overhead-press-0.jpg",
+      "img/ex/overhead-press-1.jpg"
+    ]
+  },
+  {
+    "id": "db-shoulder-press",
+    "name": "Potisk nad glavo z ročkama",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Sede ali stoje, ročki v višini ramen. Potisni navzgor, dokler roki nista iztegnjeni, in se počasi spusti.",
+    "alternatives": [
+      "landmine-press",
+      "pike-push-up",
+      "kb-press"
+    ],
+    "images": [
+      "img/ex/db-shoulder-press-0.jpg",
+      "img/ex/db-shoulder-press-1.jpg"
+    ]
+  },
+  {
+    "id": "machine-shoulder-press",
+    "name": "Potisk nad glavo na stroju",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Ročaji v višini ramen. Potisni navzgor brez usločenja hrbta in se nadzorovano vrni.",
+    "alternatives": [
+      "band-overhead-press",
+      "db-shoulder-press",
+      "arnold-press"
+    ],
+    "images": [
+      "img/ex/machine-shoulder-press-0.jpg",
+      "img/ex/machine-shoulder-press-1.jpg"
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "name": "Arnoldov potisk",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Začni z dlanmi proti sebi pred obrazom. Med potiskom navzgor zavrti dlani naprej, pri spuščanju nazaj.",
+    "alternatives": [
+      "landmine-press",
+      "pike-push-up",
+      "kb-press"
+    ],
+    "images": [
+      "img/ex/arnold-press-0.jpg",
+      "img/ex/arnold-press-1.jpg"
+    ]
+  },
+  {
+    "id": "landmine-press",
+    "name": "Enoročni potisk z drogom v kotu",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "chest",
+      "triceps",
+      "abs"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "En konec droga v kotu, drugega drži pri rami. Potisni navzgor in naprej, trup ostane stabilen.",
+    "alternatives": [
+      "db-shoulder-press",
+      "arnold-press",
+      "pike-push-up"
+    ],
+    "images": [
+      "img/ex/landmine-press-0.jpg",
+      "img/ex/landmine-press-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "pike-push-up",
+    "name": "Sklece v piki",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "shoulder",
+      "wrist"
+    ],
+    "instructions": "Boki visoko, telo v obliki obrnjenega V. Spusti glavo proti tlom med dlani in se potisni nazaj.",
+    "alternatives": [
+      "db-shoulder-press",
+      "arnold-press",
+      "landmine-press"
+    ],
+    "images": [
+      "img/ex/pike-push-up-0.jpg",
+      "img/ex/pike-push-up-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "band-overhead-press",
+    "name": "Potisk nad glavo z elastiko",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Stoj na elastiki, ročaja pri ramenih. Potisni navzgor do izteka in se vrni.",
+    "alternatives": [
+      "machine-shoulder-press",
+      "db-shoulder-press",
+      "arnold-press"
+    ],
+    "images": [
+      "img/ex/band-overhead-press-0.jpg",
+      "img/ex/band-overhead-press-1.jpg"
+    ]
+  },
+  {
+    "id": "kb-press",
+    "name": "Potisk nad glavo s kettlebellom",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [
+      "triceps",
+      "abs"
+    ],
+    "equipment": "kettlebell",
+    "type": "compound",
+    "pattern": "push_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Kettlebell na podlakti pri rami. Potisni navpično navzgor, zapestje ravno, in se počasi spusti.",
+    "alternatives": [
+      "db-shoulder-press",
+      "arnold-press",
+      "landmine-press"
+    ],
+    "images": [
+      "img/ex/kb-press-0.jpg",
+      "img/ex/kb-press-1.jpg"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "name": "Veslanje z drogom",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Nagnjen naprej do ~45°, hrbet raven. Povleci drog proti trebuhu, stisni lopatice in ga nadzorovano spusti.",
+    "alternatives": [
+      "inverted-row",
+      "db-row",
+      "seated-cable-row"
+    ],
+    "images": [
+      "img/ex/barbell-row-0.jpg",
+      "img/ex/barbell-row-1.jpg"
+    ]
+  },
+  {
+    "id": "db-row",
+    "name": "Enoročno veslanje z ročko",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ena roka in koleno na klopi. Povleci ročko proti boku, komolec ob telesu, in jo spusti do izteka.",
+    "alternatives": [
+      "seated-cable-row",
+      "chest-supported-row",
+      "band-row"
+    ],
+    "images": [
+      "img/ex/db-row-0.jpg",
+      "img/ex/db-row-1.jpg"
+    ]
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Veslanje sede na škripcu",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "equipment": "cable",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Sedi pokončno, povleci ročaj proti trebuhu, stisni lopatice, nato iztegni roke brez zaokrožanja hrbta.",
+    "alternatives": [
+      "db-row",
+      "chest-supported-row",
+      "band-row"
+    ],
+    "images": [
+      "img/ex/seated-cable-row-0.jpg",
+      "img/ex/seated-cable-row-1.jpg"
+    ]
+  },
+  {
+    "id": "chest-supported-row",
+    "name": "Veslanje s podporo prsi",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Prsi na blazini. Povleci ročaje nazaj, komolci ob telesu, in se počasi vrni.",
+    "alternatives": [
+      "db-row",
+      "seated-cable-row",
+      "band-row"
+    ],
+    "images": [
+      "img/ex/chest-supported-row-0.jpg",
+      "img/ex/chest-supported-row-1.jpg"
+    ]
+  },
+  {
+    "id": "t-bar-row",
+    "name": "Veslanje s T-drogom",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "lower_back"
+    ],
+    "equipment": "barbell",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "lower_back"
+    ],
+    "instructions": "Nagnjen naprej z ravnim hrbtom, povleci ročaj proti prsim in ga spusti nadzorovano.",
+    "alternatives": [
+      "inverted-row",
+      "db-row",
+      "seated-cable-row"
+    ],
+    "images": [
+      "img/ex/t-bar-row-0.jpg",
+      "img/ex/t-bar-row-1.jpg"
+    ]
+  },
+  {
+    "id": "inverted-row",
+    "name": "Obrnjeno veslanje",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps",
+      "abs"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Pod nizkim drogom ali robom trdne mize, telo ravno. Povleci prsi do droga in se spusti.",
+    "alternatives": [
+      "t-bar-row",
+      "barbell-row",
+      "db-row"
+    ],
+    "images": [
+      "img/ex/inverted-row-0.jpg",
+      "img/ex/inverted-row-1.jpg"
+    ]
+  },
+  {
+    "id": "band-row",
+    "name": "Veslanje z elastiko",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "lats",
+      "biceps"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika pritrjena pred tabo v višini prsi. Povleci ročaja k telesu in stisni lopatice.",
+    "alternatives": [
+      "db-row",
+      "seated-cable-row",
+      "chest-supported-row"
+    ],
+    "images": [
+      "img/ex/band-row-0.jpg",
+      "img/ex/band-row-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "kb-row",
+    "name": "Veslanje s kettlebellom",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "upper_back",
+      "biceps"
+    ],
+    "equipment": "kettlebell",
+    "type": "compound",
+    "pattern": "pull_h",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Opora z eno roko, kettlebell povleci proti boku in ga počasi spusti.",
+    "alternatives": [
+      "db-row",
+      "seated-cable-row",
+      "chest-supported-row"
+    ],
+    "images": [
+      "img/ex/kb-row-0.jpg",
+      "img/ex/kb-row-1.jpg"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Zgibi",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "pullup_bar",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [],
+    "instructions": "Primi drog nekoliko širše od ramen z dlanmi stran od sebe. Povleci se, dokler brada ni nad drogom, in se spusti do iztegnjenih rok.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "assisted-pull-up"
+    ],
+    "images": [
+      "img/ex/pull-up-0.jpg",
+      "img/ex/pull-up-1.jpg"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "name": "Zgibi s podprijemom",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps"
+    ],
+    "equipment": "pullup_bar",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 3,
+    "avoidFor": [],
+    "instructions": "Dlani obrnjene proti sebi v širini ramen. Povleci se do brade nad drogom in se počasi spusti.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "assisted-pull-up"
+    ],
+    "images": [
+      "img/ex/chin-up-0.jpg",
+      "img/ex/chin-up-1.jpg"
+    ]
+  },
+  {
+    "id": "band-pull-up",
+    "name": "Zgibi z elastiko",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "pullup_bar",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Elastiko zavij čez drog in vanjo postavi koleno ali stopalo. Izvedi zgib s pomočjo elastike.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "assisted-pull-up"
+    ],
+    "images": [
+      "img/ex/band-pull-up-0.jpg",
+      "img/ex/band-pull-up-1.jpg"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Poteg na škripcu do prsi",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "cable",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Primi drog širše od ramen, povleci ga do zgornjega dela prsi s prsmi naprej in ga počasi vrni.",
+    "alternatives": [
+      "assisted-pull-up",
+      "band-pulldown",
+      "band-pull-up"
+    ],
+    "images": [
+      "img/ex/lat-pulldown-0.jpg",
+      "img/ex/lat-pulldown-1.jpg"
+    ]
+  },
+  {
+    "id": "close-grip-pulldown",
+    "name": "Ozki poteg na škripcu",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps"
+    ],
+    "equipment": "cable",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ozek ročaj z dlanmi druga proti drugi. Povleci do prsi, komolci ob telesu.",
+    "alternatives": [
+      "assisted-pull-up",
+      "band-pulldown",
+      "band-pull-up"
+    ],
+    "images": [
+      "img/ex/close-grip-pulldown-0.jpg",
+      "img/ex/close-grip-pulldown-1.jpg"
+    ]
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "Zgibi s pomočjo stroja",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "machine",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Koleni na blazini stroja, ki odšteje del teže. Povleci se nad drog in se počasi spusti.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "band-pulldown"
+    ],
+    "images": [
+      "img/ex/assisted-pull-up-0.jpg",
+      "img/ex/assisted-pull-up-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "band-pulldown",
+    "name": "Poteg z elastiko navzdol",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps"
+    ],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika pritrjena visoko. Klečé povleci ročaja navzdol do ramen in stisni lopatice navzdol.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "assisted-pull-up"
+    ],
+    "images": [
+      "img/ex/band-pulldown-0.jpg",
+      "img/ex/band-pulldown-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "plank",
+    "name": "Deska",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [
+      "lower_back",
+      "shoulders"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Podlakti pod rameni, telo v ravni črti od glave do pet. Stisni trebuh in zadnjico. Ponovitve = sekunde/5.",
+    "alternatives": [
+      "cable-crunch",
+      "pallof-press",
+      "farmer-carry"
+    ],
+    "images": [
+      "img/ex/plank-0.jpg",
+      "img/ex/plank-1.jpg"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "name": "Stranska deska",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Na podlakti in boku stopal, boki dvignjeni v ravni črti. Zadrži, nato zamenjaj stran.",
+    "alternatives": [
+      "cable-crunch",
+      "pallof-press",
+      "farmer-carry"
+    ],
+    "images": [
+      "img/ex/side-plank-0.jpg",
+      "img/ex/side-plank-1.jpg"
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "name": "Mrtvi hrošč",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Leži na hrbtu, roke in kolena navzgor. Počasi iztegni nasprotno roko in nogo, spodnji del hrbta ostane na tleh.",
+    "alternatives": [
+      "cable-crunch",
+      "pallof-press",
+      "farmer-carry"
+    ],
+    "images": [
+      "img/ex/dead-bug-0.jpg",
+      "img/ex/dead-bug-1.jpg"
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "name": "Ptič-pes",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [
+      "lower_back",
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Na vseh štirih iztegni nasprotno roko in nogo v ravno linijo, zadrži in zamenjaj.",
+    "alternatives": [
+      "cable-crunch",
+      "pallof-press",
+      "farmer-carry"
+    ]
+  },
+  {
+    "id": "hollow-hold",
+    "name": "Votli položaj",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Leži na hrbtu, dvigni ramena in noge od tal, spodnji del hrbta pritisnjen ob tla. Zadrži.",
+    "alternatives": [
+      "hanging-knee-raise",
+      "cable-crunch",
+      "pallof-press"
+    ]
+  },
+  {
+    "id": "hanging-knee-raise",
+    "name": "Dvig kolen v visenju",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "pullup_bar",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Visi na drogu in dvigni kolena proti prsim s podvihom medenice, brez zamahovanja.",
+    "alternatives": [
+      "hollow-hold",
+      "plank",
+      "side-plank"
+    ],
+    "images": [
+      "img/ex/hanging-knee-raise-0.jpg",
+      "img/ex/hanging-knee-raise-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "cable-crunch",
+    "name": "Trebušnjaki na škripcu",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Kleče pred škripcem, vrv ob glavi. Zvij trup navzdol proti kolenom s trebušnimi mišicami.",
+    "alternatives": [
+      "plank",
+      "side-plank",
+      "dead-bug"
+    ],
+    "images": [
+      "img/ex/cable-crunch-0.jpg",
+      "img/ex/cable-crunch-1.jpg"
+    ]
+  },
+  {
+    "id": "pallof-press",
+    "name": "Pallof potisk z elastiko",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Bočno ob pritrjeni elastiki, roki pred prsmi. Potisni naprej in upri se zasuku trupa.",
+    "alternatives": [
+      "plank",
+      "side-plank",
+      "dead-bug"
+    ],
+    "images": [
+      "img/ex/pallof-press-0.jpg",
+      "img/ex/pallof-press-1.jpg"
+    ]
+  },
+  {
+    "id": "farmer-carry",
+    "name": "Kmečka hoja",
+    "primaryMuscle": "forearms",
+    "secondaryMuscles": [
+      "abs",
+      "upper_back"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Težki ročki ob telesu, ramena nazaj. Hodi s kratkimi koraki in pokončnim trupom. Ponovitve = koraki/10.",
+    "alternatives": [
+      "plank",
+      "side-plank",
+      "dead-bug"
+    ],
+    "images": [
+      "img/ex/farmer-carry-0.jpg",
+      "img/ex/farmer-carry-1.jpg"
+    ]
+  },
+  {
+    "id": "db-curl",
+    "name": "Upogib z ročkama",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Komolci ob telesu, dvigni ročki do ramen z rotacijo dlani navzgor in ju počasi spusti.",
+    "alternatives": [
+      "cable-curl",
+      "band-curl",
+      "barbell-curl"
+    ],
+    "images": [
+      "img/ex/db-curl-0.jpg",
+      "img/ex/db-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "Upogib z drogom",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "wrist"
+    ],
+    "instructions": "Drog v podprijemu v širini ramen. Dvigni ga s komolci ob telesu in spusti brez zamaha.",
+    "alternatives": [
+      "db-curl",
+      "hammer-curl",
+      "cable-curl"
+    ],
+    "images": [
+      "img/ex/barbell-curl-0.jpg",
+      "img/ex/barbell-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Kladivni upogib",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Dlani obrnjene druga proti drugi. Dvigni ročki do ramen in počasi spusti.",
+    "alternatives": [
+      "cable-curl",
+      "band-curl",
+      "barbell-curl"
+    ],
+    "images": [
+      "img/ex/hammer-curl-0.jpg",
+      "img/ex/hammer-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "cable-curl",
+    "name": "Upogib na škripcu",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Nizek škripec, ročaj v podprijemu. Dvigni do ramen, komolci mirujejo.",
+    "alternatives": [
+      "db-curl",
+      "hammer-curl",
+      "band-curl"
+    ],
+    "images": [
+      "img/ex/cable-curl-0.jpg",
+      "img/ex/cable-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "band-curl",
+    "name": "Upogib z elastiko",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Stoj na elastiki, dvigni ročaja do ramen in ju počasi spusti.",
+    "alternatives": [
+      "db-curl",
+      "hammer-curl",
+      "cable-curl"
+    ],
+    "images": [
+      "img/ex/band-curl-0.jpg",
+      "img/ex/band-curl-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "triceps-pushdown",
+    "name": "Iztegovanje rok na škripcu",
+    "primaryMuscle": "triceps",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Komolci ob telesu, potisni ročaj navzdol do izteka in ga počasi vrni do 90°.",
+    "alternatives": [
+      "overhead-triceps-extension",
+      "bench-dip",
+      "band-pushdown"
+    ],
+    "images": [
+      "img/ex/triceps-pushdown-0.jpg",
+      "img/ex/triceps-pushdown-1.jpg"
+    ]
+  },
+  {
+    "id": "overhead-triceps-extension",
+    "name": "Iztegovanje nad glavo z ročko",
+    "primaryMuscle": "triceps",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Ročko drži z obema rokama nad glavo, spusti jo za glavo in iztegni roke.",
+    "alternatives": [
+      "triceps-pushdown",
+      "bench-dip",
+      "band-pushdown"
+    ],
+    "images": [
+      "img/ex/overhead-triceps-extension-0.jpg",
+      "img/ex/overhead-triceps-extension-1.jpg"
+    ]
+  },
+  {
+    "id": "skull-crusher",
+    "name": "Francoski potisk z drogom",
+    "primaryMuscle": "triceps",
+    "secondaryMuscles": [],
+    "equipment": "barbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 2,
+    "avoidFor": [
+      "wrist"
+    ],
+    "instructions": "Leže na klopi, drog nad čelom. Pokrči komolce, da gre drog proti čelu, in iztegni.",
+    "alternatives": [
+      "triceps-pushdown",
+      "overhead-triceps-extension",
+      "bench-dip"
+    ],
+    "images": [
+      "img/ex/skull-crusher-0.jpg",
+      "img/ex/skull-crusher-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "bench-dip",
+    "name": "Potiski s klopi",
+    "primaryMuscle": "triceps",
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "equipment": "bodyweight",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "shoulder",
+      "wrist"
+    ],
+    "instructions": "Dlani na robu klopi za sabo, spusti boke s pokrčenjem komolcev do 90° in se potisni nazaj.",
+    "alternatives": [
+      "triceps-pushdown",
+      "overhead-triceps-extension",
+      "band-pushdown"
+    ],
+    "images": [
+      "img/ex/bench-dip-0.jpg",
+      "img/ex/bench-dip-1.jpg"
+    ]
+  },
+  {
+    "id": "band-pushdown",
+    "name": "Iztegovanje rok z elastiko",
+    "primaryMuscle": "triceps",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika pritrjena visoko, komolci ob telesu. Potisni navzdol do izteka.",
+    "alternatives": [
+      "triceps-pushdown",
+      "overhead-triceps-extension",
+      "bench-dip"
+    ],
+    "images": [
+      "img/ex/band-pushdown-0.jpg",
+      "img/ex/band-pushdown-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Odročenje z ročkama",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Rahlo pokrčene roke dvigni v stran do višine ramen in jih počasi spusti.",
+    "alternatives": [
+      "cable-lateral-raise",
+      "band-lateral-raise"
+    ],
+    "images": [
+      "img/ex/lateral-raise-0.jpg",
+      "img/ex/lateral-raise-1.jpg"
+    ]
+  },
+  {
+    "id": "cable-lateral-raise",
+    "name": "Odročenje na škripcu",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Nizek škripec ob boku, z nasprotno roko dvigni ročaj v stran do višine ramen.",
+    "alternatives": [
+      "lateral-raise",
+      "band-lateral-raise"
+    ],
+    "images": [
+      "img/ex/cable-lateral-raise-0.jpg",
+      "img/ex/cable-lateral-raise-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "band-lateral-raise",
+    "name": "Odročenje z elastiko",
+    "primaryMuscle": "shoulders",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Stoj na elastiki, dvigni roki v stran do višine ramen.",
+    "alternatives": [
+      "lateral-raise",
+      "cable-lateral-raise"
+    ],
+    "images": [
+      "img/ex/band-lateral-raise-0.jpg",
+      "img/ex/band-lateral-raise-1.jpg"
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Poteg k obrazu",
+    "primaryMuscle": "rear_delts",
+    "secondaryMuscles": [
+      "upper_back"
+    ],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Vrv v višini oči. Povleci proti obrazu, komolci visoko, in na koncu zavrti roke navzven.",
+    "alternatives": [
+      "rear-delt-fly",
+      "band-pull-apart"
+    ],
+    "images": [
+      "img/ex/face-pull-0.jpg",
+      "img/ex/face-pull-1.jpg"
+    ]
+  },
+  {
+    "id": "rear-delt-fly",
+    "name": "Zadnje odročenje v predklonu",
+    "primaryMuscle": "rear_delts",
+    "secondaryMuscles": [
+      "upper_back"
+    ],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "V predklonu z ravnim hrbtom dvigni ročki v stran z rahlo pokrčenimi komolci.",
+    "alternatives": [
+      "face-pull",
+      "band-pull-apart"
+    ],
+    "images": [
+      "img/ex/rear-delt-fly-0.jpg",
+      "img/ex/rear-delt-fly-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "band-pull-apart",
+    "name": "Raztezanje elastike",
+    "primaryMuscle": "rear_delts",
+    "secondaryMuscles": [
+      "upper_back"
+    ],
+    "equipment": "band",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika pred prsmi, roki iztegnjeni. Raztegni jo do prsi s stiskom lopatic.",
+    "alternatives": [
+      "face-pull",
+      "rear-delt-fly"
+    ],
+    "images": [
+      "img/ex/band-pull-apart-0.jpg",
+      "img/ex/band-pull-apart-1.jpg"
+    ]
+  },
+  {
+    "id": "db-shrug",
+    "name": "Dvigovanje ramen z ročkama",
+    "primaryMuscle": "upper_back",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ročki ob telesu, dvigni ramena proti ušesom, zadrži in spusti.",
+    "alternatives": [],
+    "images": [
+      "img/ex/db-shrug-0.jpg",
+      "img/ex/db-shrug-1.jpg"
+    ]
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "Poteg z iztegnjenimi rokami",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Pred visokim škripcem z iztegnjenimi rokami potisni drog navzdol do stegen, lopatice navzdol.",
+    "alternatives": [],
+    "images": [
+      "img/ex/straight-arm-pulldown-0.jpg",
+      "img/ex/straight-arm-pulldown-1.jpg"
+    ]
+  },
+  {
+    "id": "cable-fly",
+    "name": "Križanje na škripcu",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ročaja iz visokih škripcev povleci v loku pred prsi in se počasi vrni.",
+    "alternatives": [
+      "db-fly",
+      "pec-deck"
+    ],
+    "images": [
+      "img/ex/cable-fly-0.jpg",
+      "img/ex/cable-fly-1.jpg"
+    ]
+  },
+  {
+    "id": "db-fly",
+    "name": "Razpiranje z ročkama",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [
+      "shoulder"
+    ],
+    "instructions": "Leže na klopi, rahlo pokrčene roke spusti v loku v stran in ju vrni nad prsi.",
+    "alternatives": [
+      "cable-fly",
+      "pec-deck"
+    ],
+    "images": [
+      "img/ex/db-fly-0.jpg",
+      "img/ex/db-fly-1.jpg"
+    ]
+  },
+  {
+    "id": "pec-deck",
+    "name": "Metuljček na stroju",
+    "primaryMuscle": "chest",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Komolci v višini ramen, stisni ročaja skupaj pred prsmi in se počasi vrni.",
+    "alternatives": [
+      "cable-fly",
+      "db-fly"
+    ],
+    "images": [
+      "img/ex/pec-deck-0.jpg",
+      "img/ex/pec-deck-1.jpg"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Iztegovanje nog na stroju",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Iztegni noge do vodoravne, na vrhu zadrži in počasi spusti.",
+    "alternatives": [],
+    "images": [
+      "img/ex/leg-extension-0.jpg",
+      "img/ex/leg-extension-1.jpg"
+    ]
+  },
+  {
+    "id": "leg-curl",
+    "name": "Upogibanje nog na stroju",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Pete povleci proti zadnjici in jih nadzorovano vrni.",
+    "alternatives": [
+      "sliding-leg-curl",
+      "db-leg-curl"
+    ],
+    "images": [
+      "img/ex/leg-curl-0.jpg",
+      "img/ex/leg-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "sliding-leg-curl",
+    "name": "Drsno upogibanje nog",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [
+      "glutes"
+    ],
+    "equipment": "bodyweight",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Leže na hrbtu z dvignjenimi boki, pete na krpi. Povleci pete k zadnjici in jih potisni nazaj.",
+    "alternatives": [
+      "db-leg-curl",
+      "leg-curl"
+    ],
+    "images": [
+      "img/ex/sliding-leg-curl-0.jpg",
+      "img/ex/sliding-leg-curl-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "db-leg-curl",
+    "name": "Upogibanje nog z ročko",
+    "primaryMuscle": "hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 2,
+    "avoidFor": [],
+    "instructions": "Leže na trebuhu na klopi, ročko med stopali. Pokrči kolena in počasi spusti.",
+    "alternatives": [
+      "sliding-leg-curl",
+      "leg-curl"
+    ],
+    "images": [
+      "img/ex/db-leg-curl-0.jpg",
+      "img/ex/db-leg-curl-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "Dvig na prste na stroju",
+    "primaryMuscle": "calves",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Ramena pod blazinami, prsti na robu. Dvigni se čim višje in se spusti v poln razteg.",
+    "alternatives": [
+      "db-calf-raise",
+      "bw-calf-raise",
+      "seated-calf-raise"
+    ],
+    "images": [
+      "img/ex/standing-calf-raise-0.jpg",
+      "img/ex/standing-calf-raise-1.jpg"
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "Dvig na prste sede",
+    "primaryMuscle": "calves",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Kolena pod blazino, dvigni pete čim višje in jih spusti pod rob.",
+    "alternatives": [
+      "db-calf-raise",
+      "bw-calf-raise",
+      "standing-calf-raise"
+    ],
+    "images": [
+      "img/ex/seated-calf-raise-0.jpg",
+      "img/ex/seated-calf-raise-1.jpg"
+    ]
+  },
+  {
+    "id": "db-calf-raise",
+    "name": "Dvig na prste z ročko",
+    "primaryMuscle": "calves",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Z ročko v roki stoj na robu stopnice, dvigni se na prste in se počasi spusti.",
+    "alternatives": [
+      "standing-calf-raise",
+      "seated-calf-raise",
+      "bw-calf-raise"
+    ],
+    "images": [
+      "img/ex/db-calf-raise-0.jpg",
+      "img/ex/db-calf-raise-1.jpg"
+    ]
+  },
+  {
+    "id": "bw-calf-raise",
+    "name": "Dvig na prste",
+    "primaryMuscle": "calves",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Stoj na robu stopnice, dvigni se na prste, zadrži in spusti pete pod rob.",
+    "alternatives": [
+      "standing-calf-raise",
+      "seated-calf-raise",
+      "db-calf-raise"
+    ],
+    "images": [
+      "img/ex/bw-calf-raise-0.jpg",
+      "img/ex/bw-calf-raise-1.jpg"
+    ],
+    "imageApprox": true
+  },
+  {
+    "id": "cable-kickback",
+    "name": "Odnoženje nazaj na škripcu",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Manšeta na gležnju, z iztegnjeno nogo potisni nazaj in stisni zadnjico.",
+    "alternatives": [
+      "hip-abduction",
+      "band-lateral-walk"
+    ],
+    "images": [
+      "img/ex/cable-kickback-0.jpg",
+      "img/ex/cable-kickback-1.jpg"
+    ]
+  },
+  {
+    "id": "hip-abduction",
+    "name": "Odmikanje nog na stroju",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Sede razpri kolena proti blazinam in se počasi vrni.",
+    "alternatives": [
+      "cable-kickback",
+      "band-lateral-walk"
+    ],
+    "images": [
+      "img/ex/hip-abduction-0.jpg",
+      "img/ex/hip-abduction-1.jpg"
+    ]
+  },
+  {
+    "id": "band-lateral-walk",
+    "name": "Stranska hoja z elastiko",
+    "primaryMuscle": "glutes",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastika nad koleni, rahel počep. Stopaj v stran z napeto elastiko.",
+    "alternatives": [
+      "cable-kickback",
+      "hip-abduction"
+    ],
+    "images": [
+      "img/ex/band-lateral-walk-0.jpg",
+      "img/ex/band-lateral-walk-1.jpg"
+    ]
+  }
+]

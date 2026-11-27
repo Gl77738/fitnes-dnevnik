@@ -1,0 +1,25 @@
+{
+  "goal": {
+    "strength": "Strength",
+    "hypertrophy": "Muscle",
+    "fatloss": "Fat loss",
+    "conditioning": "Conditioning",
+    "health": "General health"
+  },
+  "level": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "access": {
+    "home": "Home",
+    "weights": "Free weights",
+    "gym": "Full gym"
+  },
+  "nav": {
+    "today": "Today",
+    "program": "Program",
+    "history": "History",
+    "progress": "Progress"
+  }
+}

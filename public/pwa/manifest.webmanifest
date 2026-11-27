@@ -1,0 +1,17 @@
+{
+  "name": "Fitnes dnevnik",
+  "short_name": "Fitnes",
+  "description": "Program treninga, vnos serij, časovnik počitka in napredek.",
+  "lang": "sl",
+  "start_url": "../index.html#/today",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10131a",
+  "theme_color": "#10131a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Postavitev: en stolpec do 640 px, od 1024 px seznam + podrobnosti; vse dosegljivo s palcem. */
+:root {
+  /* Temna tema je privzeta (telovadnica). Barve so RGB trojčki za Tailwind. */
+  --bg: 16 19 25;          /* grafit */
+  --surface: 24 28 36;
+  --raised: 34 39 50;
+  --line: 50 57 71;
+  --fg: 236 239 244;       /* kreda */
+  --muted: 150 158 173;
+  --accent: 242 193 78;    /* rumena utežna plošča (15 kg) */
+  --accent-fg: 26 22 10;
+  --ok: 78 200 140;
+  --warn: 240 160 60;
+  --bad: 232 92 92;        /* rdeča plošča (25 kg) */
+  --nav-h: 64px;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overscroll-behavior-y: none;
+}
+
+@layer components {
+  .gutter {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .num {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase text-muted;
+    letter-spacing: 0.08em;
+  }
+  .btn {
+    @apply inline-flex min-h-tap min-w-tap items-center justify-center gap-2 rounded-xl px-4 font-semibold transition-colors select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg active:brightness-90 disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply btn bg-raised text-fg active:bg-line;
+  }
+  .btn-quiet {
+    @apply btn text-muted active:text-fg;
+  }
+  .card {
+    @apply rounded-2xl bg-surface;
+  }
+  .chip {
+    @apply inline-flex min-h-[40px] items-center rounded-full border border-line px-4 text-sm font-medium text-muted;
+  }
+  .chip[aria-pressed='true'] {
+    @apply border-accent bg-accent/15 text-fg;
+  }
+  .heading {
+    font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+    @apply font-semibold uppercase;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* Spodnja vrstica (navigacija ali glavni gumb) – nad varnim robom telefona */
+.bottom-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

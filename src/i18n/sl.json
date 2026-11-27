@@ -1,0 +1,85 @@
+{
+  "goal": {
+    "strength": "Moč",
+    "hypertrophy": "Mišična masa",
+    "fatloss": "Hujšanje",
+    "conditioning": "Kondicija",
+    "health": "Splošno zdravje"
+  },
+  "goalHint": {
+    "strength": "Težje, manj ponovitev (3–6)",
+    "hypertrophy": "Srednje težko, 6–10 ponovitev",
+    "fatloss": "Več ponovitev, krajši počitki",
+    "conditioning": "Vzdržljivost, hitro tempo",
+    "health": "Lahkotno, redno, celo telo"
+  },
+  "level": { "beginner": "Začetnik", "intermediate": "Srednji", "advanced": "Napreden" },
+  "levelHint": {
+    "beginner": "Treniram manj kot pol leta",
+    "intermediate": "Redno treniram 6 mesecev do 2 leti",
+    "advanced": "Treniram več kot 2 leti"
+  },
+  "access": { "home": "Doma", "weights": "Proste uteži", "gym": "Polna telovadnica" },
+  "accessHint": {
+    "home": "Lastna teža in elastike",
+    "weights": "Ročke, drog, kettlebell, klop, drog za zgibe",
+    "gym": "Vse zgoraj in stroji ter škripci"
+  },
+  "limitation": {
+    "knee": "Koleno",
+    "lower_back": "Spodnji del hrbta",
+    "shoulder": "Rama",
+    "wrist": "Zapestje"
+  },
+  "limitationHint": {
+    "knee": "Brez počepov in izpadnih korakov",
+    "lower_back": "Brez težkih mrtvih dvigov in veslanja v predklonu",
+    "shoulder": "Brez potiskov nad glavo z drogom",
+    "wrist": "Brez sklec in upogibov z ravnim drogom"
+  },
+  "equipment": {
+    "bodyweight": "Lastna teža",
+    "band": "Elastika",
+    "dumbbell": "Ročke",
+    "kettlebell": "Kettlebell",
+    "barbell": "Drog",
+    "pullup_bar": "Drog za zgibe",
+    "machine": "Stroj",
+    "cable": "Škripec"
+  },
+  "pattern": {
+    "squat": "Počep",
+    "hinge": "Predklon v kolku",
+    "push_h": "Vodoravni potisk",
+    "push_v": "Navpični potisk",
+    "pull_h": "Vodoravni poteg",
+    "pull_v": "Navpični poteg",
+    "lunge": "Izpadni korak",
+    "core": "Trup",
+    "isolation": "Izolacijska"
+  },
+  "muscle": {
+    "chest": "Prsi",
+    "lats": "Široke hrbtne",
+    "upper_back": "Zgornji hrbet",
+    "shoulders": "Ramena",
+    "rear_delts": "Zadnje rame",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Podlakti",
+    "quads": "Sprednje stegno",
+    "hamstrings": "Zadnja loža",
+    "glutes": "Zadnjica",
+    "calves": "Meča",
+    "abs": "Trebuh",
+    "lower_back": "Spodnji hrbet"
+  },
+  "type": { "compound": "Sestavljena", "isolation": "Izolacijska" },
+  "nav": { "today": "Danes", "program": "Program", "history": "Zgodovina", "progress": "Napredek" },
+  "reason": {
+    "first": "Prvič: izberi lahko težo, 2–3 ponovitve v rezervi",
+    "increase": "Vse serije na vrhu razpona: povečaj težo",
+    "decrease": "Dvakrat pod razponom: teža −10 %",
+    "repeat": "Ista teža, poskusi več ponovitev"
+  }
+}
