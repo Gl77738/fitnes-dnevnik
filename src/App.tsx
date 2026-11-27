@@ -54,7 +54,7 @@ export function App() {
 
   if (status === 'loading') {
     return (
-      <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-3 text-muted" role="status">
+      <div className="flex min-h-[calc(100dvh-env(safe-area-inset-top,0px))] flex-col items-center justify-center gap-3 text-muted" role="status">
         <span className="h-10 w-10 animate-spin rounded-full border-4 border-raised border-t-accent" />
         Nalagam tvoje treninge …
       </div>
@@ -62,7 +62,7 @@ export function App() {
   }
   if (status === 'error') {
     return (
-      <div className="gutter mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center gap-3">
+      <div className="gutter mx-auto flex min-h-[calc(100dvh-env(safe-area-inset-top,0px))] max-w-md flex-col justify-center gap-3">
         <h1 className="heading text-3xl">Podatkov ni bilo mogoče naložiti</h1>
         <p className="text-muted">Preveri internetno povezavo in odpri stran znova.</p>
         <p className="text-xs text-muted">{error}</p>

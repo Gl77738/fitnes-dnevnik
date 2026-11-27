@@ -3,7 +3,7 @@ import { StickyAction } from '../../components/Screen';
 
 export function Welcome() {
   return (
-    <div className="gutter mx-auto flex min-h-[100dvh] max-w-3xl flex-col pb-[calc(110px+env(safe-area-inset-bottom,0px))] pt-10">
+    <div className="gutter mx-auto flex min-h-[calc(100dvh-env(safe-area-inset-top,0px))] max-w-3xl flex-col pb-[calc(110px+env(safe-area-inset-bottom,0px))] pt-10">
       <p className="eyebrow">Fitnes dnevnik</p>
       <h1 className="heading mt-3 text-[44px] leading-[0.95]">
         Tvoj cilj.

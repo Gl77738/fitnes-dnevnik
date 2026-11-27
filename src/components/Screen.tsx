@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from './Icon';
 
@@ -22,33 +22,53 @@ const PAD = {
 
 export function Screen({ title, eyebrow, back, actions, children, bottom = 'nav', wide }: Props) {
   const nav = useNavigate();
+  const scrolled = useScrolled();
+  const width = wide ? 'max-w-6xl' : 'max-w-3xl';
   return (
-    <div className={`gutter mx-auto w-full ${wide ? 'max-w-6xl' : 'max-w-3xl'} ${PAD[bottom]}`}>
-      <header className="flex min-h-[64px] items-center gap-2 pt-2">
-        {back && (
-          <button
-            type="button"
-            aria-label="Nazaj"
-            className="btn-quiet -ml-3 px-2"
-            onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}
-          >
-            <Icon name="back" />
-          </button>
-        )}
-        <div className="min-w-0 flex-1">
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className="heading truncate text-[28px] leading-tight">{title}</h1>
+    <>
+      {/* Lepljiva glava pod statusno vrstico telefona; ob drsenju dobi rob. */}
+      <header
+        className={`gutter sticky top-[env(safe-area-inset-top,0px)] z-20 border-b bg-bg/90 backdrop-blur-md transition-colors ${
+          scrolled ? 'border-line/70' : 'border-transparent'
+        }`}
+      >
+        <div className={`mx-auto flex min-h-[60px] w-full items-center gap-1 py-1.5 ${width}`}>
+          {back && (
+            <button
+              type="button"
+              aria-label="Nazaj"
+              className="btn-quiet -ml-3 shrink-0 px-2"
+              onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}
+            >
+              <Icon name="back" />
+            </button>
+          )}
+          <div className="min-w-0 flex-1">
+            {eyebrow && <p className="eyebrow truncate text-[11px] leading-4">{eyebrow}</p>}
+            <h1 className="heading truncate text-[24px] leading-7">{title}</h1>
+          </div>
+          {actions && <div className="flex shrink-0 items-center">{actions}</div>}
         </div>
-        {actions}
       </header>
-      {children}
-    </div>
+      <div className={`gutter mx-auto w-full pt-2 ${width} ${PAD[bottom]}`}>{children}</div>
+    </>
   );
+}
+
+function useScrolled(threshold = 4) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > threshold);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [threshold]);
+  return scrolled;
 }
 
 export function SettingsLink() {
   return (
-    <Link to="/settings" aria-label="Nastavitve" className="btn-quiet -mr-3 px-2">
+    <Link to="/settings" aria-label="Nastavitve" className="btn-quiet -mr-3 px-3">
       <Icon name="settings" />
     </Link>
   );

@@ -27,10 +27,27 @@ body {
   color: rgb(var(--fg));
 }
 body {
+  /* Dokument vedno zapolni zaslon: iOS sicer na kratkih straneh napačno postavi spodnjo vrstico. */
+  min-height: 100vh;
+  min-height: 100dvh;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.45;
   overscroll-behavior-y: none;
+}
+
+/* Nameščena aplikacija (PWA): vsebina se začne pod statusno vrstico telefona,
+   pas za statusno vrstico pa je pobarvan v barvo ozadja, da vsebina ne drsi pod uro. */
+.standalone body {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.standalone body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: rgb(var(--bg));
+  z-index: 40;
 }
 
 @layer components {
