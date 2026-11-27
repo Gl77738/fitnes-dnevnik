@@ -1,6 +1,7 @@
 import { ExerciseImages } from '../../components/ExerciseImages';
 import { FavoriteButton } from '../../components/FavoriteButton';
 import { MuscleMap } from '../../components/MuscleMap';
+import { requirementsOf } from '../../domain/generator';
 import type { Exercise } from '../../domain/types';
 import { label } from '../../i18n';
 
@@ -30,6 +31,14 @@ export function ExerciseInfo({ ex, exById }: { ex: Exercise; exById: Record<stri
         <h3 className="eyebrow mb-1">Izvedba</h3>
         <p className="max-w-[65ch] leading-relaxed">{ex.instructions}</p>
       </div>
+      {requirementsOf(ex).length > 0 && (
+        <p className="text-sm">
+          <span className="text-muted">Potrebuješ: </span>
+          {requirementsOf(ex)
+            .map((group) => group.map((g) => label('gear', g).toLowerCase()).join(' ali '))
+            .join(' + ')}
+        </p>
+      )}
       {ex.avoidFor.length > 0 && (
         <p className="text-sm text-muted">
           Ni predlagana pri težavah: {ex.avoidFor.map((l) => label('limitation', l).toLowerCase()).join(', ')}.

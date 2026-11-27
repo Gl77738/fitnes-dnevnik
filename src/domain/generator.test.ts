@@ -149,6 +149,50 @@ describe('generateProgram', () => {
   });
 });
 
+describe('oprema doma', () => {
+  const home = (gear: ProfileInput['gear']): ProfileInput => ({ ...base, equipment: ['home'], gear });
+  const ids = (p: ReturnType<typeof generateProgram>) => p.days.flatMap((d) => d.exercises.map((e) => e.exerciseId));
+
+  it('brez opreme: samo vaje z lastno težo', () => {
+    for (const id of ids(generateProgram(home([]), exercises))) expect(byId.get(id)!.requires).toEqual([]);
+  });
+
+  it('ročke brez klopi: ni potiska na klopi, so pa vaje z ročkami', () => {
+    const profile = home(['dumbbell']);
+    expect(isAllowed(byId.get('db-bench-press')!, profile)).toBe(false);
+    expect(isAllowed(byId.get('db-row')!, profile)).toBe(true);
+    const used = ids(generateProgram(profile, exercises));
+    expect(used.some((id) => byId.get(id)!.equipment === 'dumbbell')).toBe(true);
+    for (const id of used) expect(['bodyweight', 'dumbbell']).toContain(byId.get(id)!.equipment);
+  });
+
+  it('ročke + klop omogočita potisk s prsi z ročkama', () => {
+    expect(isAllowed(byId.get('db-bench-press')!, home(['dumbbell', 'bench']))).toBe(true);
+  });
+
+  it('drog brez stojala: ni počepa z drogom; s stojalom je', () => {
+    expect(isAllowed(byId.get('back-squat')!, home(['barbell']))).toBe(false);
+    expect(isAllowed(byId.get('back-squat')!, home(['barbell', 'rack']))).toBe(true);
+    expect(isAllowed(byId.get('romanian-deadlift')!, home(['barbell']))).toBe(true);
+  });
+
+  it('švedske lestve ali drog za zgibe omogočita dvig kolen v visenju', () => {
+    expect(isAllowed(byId.get('hanging-knee-raise')!, home([]))).toBe(false);
+    expect(isAllowed(byId.get('hanging-knee-raise')!, home(['wall_bars']))).toBe(true);
+    expect(isAllowed(byId.get('hanging-knee-raise')!, home(['pullup_bar']))).toBe(true);
+    expect(isAllowed(byId.get('pull-up')!, home(['wall_bars']))).toBe(false);
+  });
+
+  it('telovadnica ima vso opremo ne glede na seznam', () => {
+    expect(isAllowed(byId.get('leg-press')!, { ...base, equipment: ['gym'], gear: [] })).toBe(true);
+  });
+
+  it('stari profili brez seznama opreme delujejo kot prej', () => {
+    expect(isAllowed(byId.get('back-squat')!, { ...base, equipment: ['weights'] })).toBe(true);
+    expect(isAllowed(byId.get('leg-press')!, { ...base, equipment: ['weights'] })).toBe(false);
+  });
+});
+
 describe('priljubljene vaje', () => {
   it('generator izbere priljubljeno vajo, če ustreza opremi in omejitvam', () => {
     const p0 = generateProgram(base, exercises);

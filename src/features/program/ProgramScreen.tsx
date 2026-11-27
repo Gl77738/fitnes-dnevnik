@@ -39,7 +39,11 @@ export function ProgramScreen() {
     <Screen title={program.name.split(',')[0]} eyebrow={`Teden ${Math.min(week, program.weeks)} od ${program.weeks}`} actions={<SettingsLink />} wide>
       <p className="text-muted">
         {label('goal', gi.goal)} · {label('level', gi.level).toLowerCase()} · {gi.daysPerWeek} dni · {gi.sessionMinutes} min ·{' '}
-        {gi.equipment.map((e) => label('access', e).toLowerCase()).join(', ')}
+        {gi.equipment.includes('gym')
+          ? label('access', 'gym').toLowerCase()
+          : gi.gear
+            ? `doma: ${gi.gear.length ? gi.gear.map((g) => label('gear', g).toLowerCase()).join(', ') : 'brez opreme'}`
+            : gi.equipment.map((e) => label('access', e).toLowerCase()).join(', ')}
       </p>
       <div className="mt-4 flex gap-2">
         <Link to="/library" className="btn-ghost flex-1">

@@ -23,6 +23,14 @@
       "goblet-squat",
       "kb-goblet-squat"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ]
+    ],
     "images": [
       "img/ex/back-squat-0.jpg",
       "img/ex/back-squat-1.jpg"
@@ -51,6 +59,14 @@
       "goblet-squat",
       "kb-goblet-squat"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ]
+    ],
     "images": [
       "img/ex/front-squat-0.jpg",
       "img/ex/front-squat-1.jpg"
@@ -78,6 +94,11 @@
       "leg-press",
       "smith-squat"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/goblet-squat-0.jpg",
       "img/ex/goblet-squat-1.jpg"
@@ -104,6 +125,11 @@
       "goblet-squat",
       "leg-press",
       "smith-squat"
+    ],
+    "requires": [
+      [
+        "kettlebell"
+      ]
     ],
     "images": [
       "img/ex/kb-goblet-squat-0.jpg",
@@ -133,6 +159,11 @@
       "kb-goblet-squat",
       "bw-squat"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/leg-press-0.jpg",
       "img/ex/leg-press-1.jpg"
@@ -158,6 +189,11 @@
       "back-squat",
       "front-squat",
       "goblet-squat"
+    ],
+    "requires": [
+      [
+        "machine"
+      ]
     ],
     "images": [
       "img/ex/hack-squat-0.jpg",
@@ -185,6 +221,11 @@
       "kb-goblet-squat",
       "bw-squat"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/smith-squat-0.jpg",
       "img/ex/smith-squat-1.jpg"
@@ -211,6 +252,7 @@
       "kb-goblet-squat",
       "leg-press"
     ],
+    "requires": [],
     "images": [
       "img/ex/bw-squat-0.jpg",
       "img/ex/bw-squat-1.jpg"
@@ -236,6 +278,11 @@
       "goblet-squat",
       "kb-goblet-squat",
       "leg-press"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-squat-0.jpg",
@@ -266,6 +313,11 @@
       "kb-swing",
       "db-romanian-deadlift"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/deadlift-0.jpg",
       "img/ex/deadlift-1.jpg"
@@ -294,6 +346,11 @@
       "kb-swing",
       "db-romanian-deadlift"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/trap-bar-deadlift-0.jpg",
       "img/ex/trap-bar-deadlift-1.jpg"
@@ -321,6 +378,11 @@
       "kb-swing",
       "db-romanian-deadlift"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/romanian-deadlift-0.jpg",
       "img/ex/romanian-deadlift-1.jpg"
@@ -346,6 +408,11 @@
       "glute-bridge",
       "band-glute-bridge",
       "back-extension"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/db-romanian-deadlift-0.jpg",
@@ -373,6 +440,11 @@
       "romanian-deadlift",
       "hip-thrust"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/single-leg-rdl-0.jpg",
       "img/ex/single-leg-rdl-1.jpg"
@@ -398,6 +470,14 @@
       "kb-swing",
       "db-romanian-deadlift"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "bench"
+      ]
+    ],
     "images": [
       "img/ex/hip-thrust-0.jpg",
       "img/ex/hip-thrust-1.jpg"
@@ -421,6 +501,14 @@
       "glute-bridge",
       "band-glute-bridge",
       "back-extension"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ],
+      [
+        "bench"
+      ]
     ],
     "images": [
       "img/ex/db-hip-thrust-0.jpg",
@@ -447,6 +535,7 @@
       "db-hip-thrust",
       "band-glute-bridge"
     ],
+    "requires": [],
     "images": [
       "img/ex/glute-bridge-0.jpg",
       "img/ex/glute-bridge-1.jpg"
@@ -470,6 +559,11 @@
       "db-romanian-deadlift",
       "db-hip-thrust",
       "glute-bridge"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-glute-bridge-0.jpg",
@@ -499,6 +593,11 @@
       "romanian-deadlift",
       "single-leg-rdl"
     ],
+    "requires": [
+      [
+        "kettlebell"
+      ]
+    ],
     "images": [
       "img/ex/kb-swing-0.jpg",
       "img/ex/kb-swing-1.jpg"
@@ -527,6 +626,14 @@
       "kb-swing",
       "db-romanian-deadlift"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ]
+    ],
     "images": [
       "img/ex/good-morning-0.jpg",
       "img/ex/good-morning-1.jpg"
@@ -552,6 +659,11 @@
       "db-hip-thrust",
       "glute-bridge"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/back-extension-0.jpg",
       "img/ex/back-extension-1.jpg"
@@ -575,6 +687,11 @@
       "db-romanian-deadlift",
       "db-hip-thrust",
       "glute-bridge"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/cable-pull-through-0.jpg",
@@ -603,6 +720,11 @@
       "bw-reverse-lunge",
       "split-squat"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/walking-lunge-0.jpg",
       "img/ex/walking-lunge-1.jpg"
@@ -629,6 +751,11 @@
       "split-squat",
       "lateral-lunge"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/reverse-lunge-0.jpg",
       "img/ex/reverse-lunge-1.jpg"
@@ -654,6 +781,11 @@
       "lateral-lunge",
       "bw-reverse-lunge",
       "split-squat"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/bulgarian-split-squat-0.jpg",
@@ -682,6 +814,11 @@
       "split-squat",
       "lateral-lunge"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/step-up-0.jpg",
       "img/ex/step-up-1.jpg"
@@ -708,6 +845,7 @@
       "step-up",
       "walking-lunge"
     ],
+    "requires": [],
     "images": [
       "img/ex/bw-reverse-lunge-0.jpg",
       "img/ex/bw-reverse-lunge-1.jpg"
@@ -735,6 +873,7 @@
       "step-up",
       "walking-lunge"
     ],
+    "requires": [],
     "images": [
       "img/ex/split-squat-0.jpg",
       "img/ex/split-squat-1.jpg"
@@ -762,6 +901,14 @@
       "bulgarian-split-squat",
       "lateral-lunge"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ]
+    ],
     "images": [
       "img/ex/barbell-lunge-0.jpg",
       "img/ex/barbell-lunge-1.jpg"
@@ -788,6 +935,7 @@
       "bulgarian-split-squat",
       "reverse-lunge"
     ],
+    "requires": [],
     "images": [
       "img/ex/lateral-lunge-0.jpg",
       "img/ex/lateral-lunge-1.jpg"
@@ -816,6 +964,17 @@
       "db-bench-press",
       "incline-db-press"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ],
+      [
+        "bench"
+      ]
+    ],
     "images": [
       "img/ex/bench-press-0.jpg",
       "img/ex/bench-press-1.jpg"
@@ -841,6 +1000,14 @@
       "bench-press",
       "incline-bench-press"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ],
+      [
+        "bench"
+      ]
+    ],
     "images": [
       "img/ex/db-bench-press-0.jpg",
       "img/ex/db-bench-press-1.jpg"
@@ -865,6 +1032,14 @@
       "push-up",
       "bench-press",
       "incline-bench-press"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ],
+      [
+        "bench"
+      ]
     ],
     "images": [
       "img/ex/incline-db-press-0.jpg",
@@ -893,6 +1068,17 @@
       "db-bench-press",
       "incline-db-press"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ],
+      [
+        "bench"
+      ]
+    ],
     "images": [
       "img/ex/incline-bench-press-0.jpg",
       "img/ex/incline-bench-press-1.jpg"
@@ -917,6 +1103,11 @@
       "incline-push-up",
       "band-chest-press",
       "db-bench-press"
+    ],
+    "requires": [
+      [
+        "machine"
+      ]
     ],
     "images": [
       "img/ex/machine-chest-press-0.jpg",
@@ -946,6 +1137,7 @@
       "incline-db-press",
       "bench-press"
     ],
+    "requires": [],
     "images": [
       "img/ex/push-up-0.jpg",
       "img/ex/push-up-1.jpg"
@@ -973,6 +1165,7 @@
       "band-chest-press",
       "db-bench-press"
     ],
+    "requires": [],
     "images": [
       "img/ex/incline-push-up-0.jpg",
       "img/ex/incline-push-up-1.jpg"
@@ -1000,6 +1193,11 @@
       "incline-bench-press",
       "db-bench-press"
     ],
+    "requires": [
+      [
+        "dip_station"
+      ]
+    ],
     "images": [
       "img/ex/dips-0.jpg",
       "img/ex/dips-1.jpg"
@@ -1023,6 +1221,11 @@
       "machine-chest-press",
       "incline-push-up",
       "db-bench-press"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-chest-press-0.jpg",
@@ -1054,6 +1257,14 @@
       "arnold-press",
       "pike-push-up"
     ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "rack"
+      ]
+    ],
     "images": [
       "img/ex/overhead-press-0.jpg",
       "img/ex/overhead-press-1.jpg"
@@ -1079,6 +1290,11 @@
       "landmine-press",
       "pike-push-up",
       "kb-press"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/db-shoulder-press-0.jpg",
@@ -1106,6 +1322,11 @@
       "db-shoulder-press",
       "arnold-press"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/machine-shoulder-press-0.jpg",
       "img/ex/machine-shoulder-press-1.jpg"
@@ -1132,6 +1353,11 @@
       "pike-push-up",
       "kb-press"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/arnold-press-0.jpg",
       "img/ex/arnold-press-1.jpg"
@@ -1157,6 +1383,11 @@
       "db-shoulder-press",
       "arnold-press",
       "pike-push-up"
+    ],
+    "requires": [
+      [
+        "barbell"
+      ]
     ],
     "images": [
       "img/ex/landmine-press-0.jpg",
@@ -1186,6 +1417,7 @@
       "arnold-press",
       "landmine-press"
     ],
+    "requires": [],
     "images": [
       "img/ex/pike-push-up-0.jpg",
       "img/ex/pike-push-up-1.jpg"
@@ -1213,6 +1445,11 @@
       "db-shoulder-press",
       "arnold-press"
     ],
+    "requires": [
+      [
+        "band"
+      ]
+    ],
     "images": [
       "img/ex/band-overhead-press-0.jpg",
       "img/ex/band-overhead-press-1.jpg"
@@ -1239,6 +1476,11 @@
       "db-shoulder-press",
       "arnold-press",
       "landmine-press"
+    ],
+    "requires": [
+      [
+        "kettlebell"
+      ]
     ],
     "images": [
       "img/ex/kb-press-0.jpg",
@@ -1268,6 +1510,11 @@
       "db-row",
       "seated-cable-row"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/barbell-row-0.jpg",
       "img/ex/barbell-row-1.jpg"
@@ -1292,6 +1539,11 @@
       "seated-cable-row",
       "chest-supported-row",
       "band-row"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/db-row-0.jpg",
@@ -1318,6 +1570,11 @@
       "chest-supported-row",
       "band-row"
     ],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/seated-cable-row-0.jpg",
       "img/ex/seated-cable-row-1.jpg"
@@ -1342,6 +1599,11 @@
       "db-row",
       "seated-cable-row",
       "band-row"
+    ],
+    "requires": [
+      [
+        "machine"
+      ]
     ],
     "images": [
       "img/ex/chest-supported-row-0.jpg",
@@ -1371,6 +1633,11 @@
       "db-row",
       "seated-cable-row"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/t-bar-row-0.jpg",
       "img/ex/t-bar-row-1.jpg"
@@ -1397,6 +1664,7 @@
       "barbell-row",
       "db-row"
     ],
+    "requires": [],
     "images": [
       "img/ex/inverted-row-0.jpg",
       "img/ex/inverted-row-1.jpg"
@@ -1421,6 +1689,11 @@
       "db-row",
       "seated-cable-row",
       "chest-supported-row"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-row-0.jpg",
@@ -1448,6 +1721,11 @@
       "seated-cable-row",
       "chest-supported-row"
     ],
+    "requires": [
+      [
+        "kettlebell"
+      ]
+    ],
     "images": [
       "img/ex/kb-row-0.jpg",
       "img/ex/kb-row-1.jpg"
@@ -1473,6 +1751,11 @@
       "close-grip-pulldown",
       "assisted-pull-up"
     ],
+    "requires": [
+      [
+        "pullup_bar"
+      ]
+    ],
     "images": [
       "img/ex/pull-up-0.jpg",
       "img/ex/pull-up-1.jpg"
@@ -1496,6 +1779,11 @@
       "lat-pulldown",
       "close-grip-pulldown",
       "assisted-pull-up"
+    ],
+    "requires": [
+      [
+        "pullup_bar"
+      ]
     ],
     "images": [
       "img/ex/chin-up-0.jpg",
@@ -1522,6 +1810,11 @@
       "close-grip-pulldown",
       "assisted-pull-up"
     ],
+    "requires": [
+      [
+        "pullup_bar"
+      ]
+    ],
     "images": [
       "img/ex/band-pull-up-0.jpg",
       "img/ex/band-pull-up-1.jpg"
@@ -1547,6 +1840,11 @@
       "band-pulldown",
       "band-pull-up"
     ],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/lat-pulldown-0.jpg",
       "img/ex/lat-pulldown-1.jpg"
@@ -1570,6 +1868,11 @@
       "assisted-pull-up",
       "band-pulldown",
       "band-pull-up"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/close-grip-pulldown-0.jpg",
@@ -1596,6 +1899,11 @@
       "close-grip-pulldown",
       "band-pulldown"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/assisted-pull-up-0.jpg",
       "img/ex/assisted-pull-up-1.jpg"
@@ -1620,6 +1928,11 @@
       "lat-pulldown",
       "close-grip-pulldown",
       "assisted-pull-up"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-pulldown-0.jpg",
@@ -1647,6 +1960,7 @@
       "pallof-press",
       "farmer-carry"
     ],
+    "requires": [],
     "images": [
       "img/ex/plank-0.jpg",
       "img/ex/plank-1.jpg"
@@ -1671,6 +1985,7 @@
       "pallof-press",
       "farmer-carry"
     ],
+    "requires": [],
     "images": [
       "img/ex/side-plank-0.jpg",
       "img/ex/side-plank-1.jpg"
@@ -1693,6 +2008,7 @@
       "pallof-press",
       "farmer-carry"
     ],
+    "requires": [],
     "images": [
       "img/ex/dead-bug-0.jpg",
       "img/ex/dead-bug-1.jpg"
@@ -1717,7 +2033,8 @@
       "cable-crunch",
       "pallof-press",
       "farmer-carry"
-    ]
+    ],
+    "requires": []
   },
   {
     "id": "hollow-hold",
@@ -1735,7 +2052,8 @@
       "hanging-knee-raise",
       "cable-crunch",
       "pallof-press"
-    ]
+    ],
+    "requires": []
   },
   {
     "id": "hanging-knee-raise",
@@ -1753,6 +2071,12 @@
       "hollow-hold",
       "plank",
       "side-plank"
+    ],
+    "requires": [
+      [
+        "pullup_bar",
+        "wall_bars"
+      ]
     ],
     "images": [
       "img/ex/hanging-knee-raise-0.jpg",
@@ -1777,6 +2101,11 @@
       "side-plank",
       "dead-bug"
     ],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/cable-crunch-0.jpg",
       "img/ex/cable-crunch-1.jpg"
@@ -1798,6 +2127,11 @@
       "plank",
       "side-plank",
       "dead-bug"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/pallof-press-0.jpg",
@@ -1824,6 +2158,11 @@
       "side-plank",
       "dead-bug"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/farmer-carry-0.jpg",
       "img/ex/farmer-carry-1.jpg"
@@ -1847,6 +2186,11 @@
       "cable-curl",
       "band-curl",
       "barbell-curl"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/db-curl-0.jpg",
@@ -1874,6 +2218,11 @@
       "hammer-curl",
       "cable-curl"
     ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
     "images": [
       "img/ex/barbell-curl-0.jpg",
       "img/ex/barbell-curl-1.jpg"
@@ -1898,6 +2247,11 @@
       "band-curl",
       "barbell-curl"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/hammer-curl-0.jpg",
       "img/ex/hammer-curl-1.jpg"
@@ -1919,6 +2273,11 @@
       "db-curl",
       "hammer-curl",
       "band-curl"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/cable-curl-0.jpg",
@@ -1942,6 +2301,11 @@
       "hammer-curl",
       "cable-curl"
     ],
+    "requires": [
+      [
+        "band"
+      ]
+    ],
     "images": [
       "img/ex/band-curl-0.jpg",
       "img/ex/band-curl-1.jpg"
@@ -1964,6 +2328,11 @@
       "overhead-triceps-extension",
       "bench-dip",
       "band-pushdown"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/triceps-pushdown-0.jpg",
@@ -1989,6 +2358,11 @@
       "bench-dip",
       "band-pushdown"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/overhead-triceps-extension-0.jpg",
       "img/ex/overhead-triceps-extension-1.jpg"
@@ -2012,6 +2386,14 @@
       "triceps-pushdown",
       "overhead-triceps-extension",
       "bench-dip"
+    ],
+    "requires": [
+      [
+        "barbell"
+      ],
+      [
+        "bench"
+      ]
     ],
     "images": [
       "img/ex/skull-crusher-0.jpg",
@@ -2041,6 +2423,7 @@
       "overhead-triceps-extension",
       "band-pushdown"
     ],
+    "requires": [],
     "images": [
       "img/ex/bench-dip-0.jpg",
       "img/ex/bench-dip-1.jpg"
@@ -2062,6 +2445,11 @@
       "triceps-pushdown",
       "overhead-triceps-extension",
       "bench-dip"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-pushdown-0.jpg",
@@ -2085,6 +2473,11 @@
       "cable-lateral-raise",
       "band-lateral-raise"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/lateral-raise-0.jpg",
       "img/ex/lateral-raise-1.jpg"
@@ -2105,6 +2498,11 @@
     "alternatives": [
       "lateral-raise",
       "band-lateral-raise"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/cable-lateral-raise-0.jpg",
@@ -2127,6 +2525,11 @@
     "alternatives": [
       "lateral-raise",
       "cable-lateral-raise"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-lateral-raise-0.jpg",
@@ -2151,6 +2554,11 @@
       "rear-delt-fly",
       "band-pull-apart"
     ],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/face-pull-0.jpg",
       "img/ex/face-pull-1.jpg"
@@ -2173,6 +2581,11 @@
     "alternatives": [
       "face-pull",
       "band-pull-apart"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
     ],
     "images": [
       "img/ex/rear-delt-fly-0.jpg",
@@ -2198,6 +2611,11 @@
       "face-pull",
       "rear-delt-fly"
     ],
+    "requires": [
+      [
+        "band"
+      ]
+    ],
     "images": [
       "img/ex/band-pull-apart-0.jpg",
       "img/ex/band-pull-apart-1.jpg"
@@ -2218,6 +2636,11 @@
     "avoidFor": [],
     "instructions": "Ročki ob telesu, dvigni ramena proti ušesom, zadrži in spusti.",
     "alternatives": [],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/db-shrug-0.jpg",
       "img/ex/db-shrug-1.jpg"
@@ -2236,6 +2659,11 @@
     "avoidFor": [],
     "instructions": "Pred visokim škripcem z iztegnjenimi rokami potisni drog navzdol do stegen, lopatice navzdol.",
     "alternatives": [],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/straight-arm-pulldown-0.jpg",
       "img/ex/straight-arm-pulldown-1.jpg"
@@ -2258,6 +2686,11 @@
     "alternatives": [
       "db-fly",
       "pec-deck"
+    ],
+    "requires": [
+      [
+        "cable"
+      ]
     ],
     "images": [
       "img/ex/cable-fly-0.jpg",
@@ -2282,6 +2715,14 @@
       "cable-fly",
       "pec-deck"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ],
+      [
+        "bench"
+      ]
+    ],
     "images": [
       "img/ex/db-fly-0.jpg",
       "img/ex/db-fly-1.jpg"
@@ -2303,6 +2744,11 @@
       "cable-fly",
       "db-fly"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/pec-deck-0.jpg",
       "img/ex/pec-deck-1.jpg"
@@ -2323,6 +2769,11 @@
     ],
     "instructions": "Iztegni noge do vodoravne, na vrhu zadrži in počasi spusti.",
     "alternatives": [],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/leg-extension-0.jpg",
       "img/ex/leg-extension-1.jpg"
@@ -2343,6 +2794,11 @@
     "alternatives": [
       "sliding-leg-curl",
       "db-leg-curl"
+    ],
+    "requires": [
+      [
+        "machine"
+      ]
     ],
     "images": [
       "img/ex/leg-curl-0.jpg",
@@ -2367,6 +2823,7 @@
       "db-leg-curl",
       "leg-curl"
     ],
+    "requires": [],
     "images": [
       "img/ex/sliding-leg-curl-0.jpg",
       "img/ex/sliding-leg-curl-1.jpg"
@@ -2388,6 +2845,14 @@
     "alternatives": [
       "sliding-leg-curl",
       "leg-curl"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ],
+      [
+        "bench"
+      ]
     ],
     "images": [
       "img/ex/db-leg-curl-0.jpg",
@@ -2412,6 +2877,11 @@
       "bw-calf-raise",
       "seated-calf-raise"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/standing-calf-raise-0.jpg",
       "img/ex/standing-calf-raise-1.jpg"
@@ -2433,6 +2903,11 @@
       "db-calf-raise",
       "bw-calf-raise",
       "standing-calf-raise"
+    ],
+    "requires": [
+      [
+        "machine"
+      ]
     ],
     "images": [
       "img/ex/seated-calf-raise-0.jpg",
@@ -2456,6 +2931,11 @@
       "seated-calf-raise",
       "bw-calf-raise"
     ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
     "images": [
       "img/ex/db-calf-raise-0.jpg",
       "img/ex/db-calf-raise-1.jpg"
@@ -2478,6 +2958,7 @@
       "seated-calf-raise",
       "db-calf-raise"
     ],
+    "requires": [],
     "images": [
       "img/ex/bw-calf-raise-0.jpg",
       "img/ex/bw-calf-raise-1.jpg"
@@ -2500,6 +2981,11 @@
       "hip-abduction",
       "band-lateral-walk"
     ],
+    "requires": [
+      [
+        "cable"
+      ]
+    ],
     "images": [
       "img/ex/cable-kickback-0.jpg",
       "img/ex/cable-kickback-1.jpg"
@@ -2521,6 +3007,11 @@
       "cable-kickback",
       "band-lateral-walk"
     ],
+    "requires": [
+      [
+        "machine"
+      ]
+    ],
     "images": [
       "img/ex/hip-abduction-0.jpg",
       "img/ex/hip-abduction-1.jpg"
@@ -2541,6 +3032,11 @@
     "alternatives": [
       "cable-kickback",
       "hip-abduction"
+    ],
+    "requires": [
+      [
+        "band"
+      ]
     ],
     "images": [
       "img/ex/band-lateral-walk-0.jpg",

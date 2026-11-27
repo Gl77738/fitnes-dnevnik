@@ -13,17 +13,25 @@
     "conditioning": "Vzdržljivost, hitro tempo",
     "health": "Lahkotno, redno, celo telo"
   },
-  "level": { "beginner": "Začetnik", "intermediate": "Srednji", "advanced": "Napreden" },
+  "level": {
+    "beginner": "Začetnik",
+    "intermediate": "Srednji",
+    "advanced": "Napreden"
+  },
   "levelHint": {
     "beginner": "Treniram manj kot pol leta",
     "intermediate": "Redno treniram 6 mesecev do 2 leti",
     "advanced": "Treniram več kot 2 leti"
   },
-  "access": { "home": "Doma", "weights": "Proste uteži", "gym": "Polna telovadnica" },
+  "access": {
+    "home": "Doma",
+    "weights": "Proste uteži",
+    "gym": "Polna telovadnica"
+  },
   "accessHint": {
-    "home": "Lastna teža in elastike",
+    "home": "Izberi opremo, ki jo imaš doma",
     "weights": "Ročke, drog, kettlebell, klop, drog za zgibe",
-    "gym": "Vse zgoraj in stroji ter škripci"
+    "gym": "Prosti uteži, stroji in škripci"
   },
   "limitation": {
     "knee": "Koleno",
@@ -74,12 +82,46 @@
     "abs": "Trebuh",
     "lower_back": "Spodnji hrbet"
   },
-  "type": { "compound": "Sestavljena", "isolation": "Izolacijska" },
-  "nav": { "today": "Danes", "program": "Program", "history": "Zgodovina", "progress": "Napredek" },
+  "type": {
+    "compound": "Sestavljena",
+    "isolation": "Izolacijska"
+  },
+  "nav": {
+    "today": "Danes",
+    "program": "Program",
+    "history": "Zgodovina",
+    "progress": "Napredek"
+  },
   "reason": {
     "first": "Prvič: izberi lahko težo, 2–3 ponovitve v rezervi",
     "increase": "Vse serije na vrhu razpona: povečaj težo",
     "decrease": "Dvakrat pod razponom: teža −10 %",
     "repeat": "Ista teža, poskusi več ponovitev"
+  },
+  "gear": {
+    "dumbbell": "Ročke",
+    "kettlebell": "Kettlebell",
+    "barbell": "Drog z utežmi",
+    "rack": "Stojalo za počep",
+    "bench": "Klop",
+    "pullup_bar": "Drog za zgibe",
+    "wall_bars": "Švedske lestve (ripstol)",
+    "band": "Elastike",
+    "dip_station": "Bradlja / postaja za potiske",
+    "cable": "Škripec (kabelska naprava)",
+    "machine": "Stroji (npr. nožna preša)"
+  },
+  "gearHint": {
+    "dumbbell": "Tudi nastavljive ročke",
+    "kettlebell": "Ruska utež z ročajem",
+    "barbell": "Olimpijski ali krajši drog s ploščami",
+    "rack": "Za počep in potisk s prsi z drogom",
+    "bench": "Ravna ali nastavljiva klop",
+    "pullup_bar": "Na podboju vrat ali steni",
+    "wall_bars": "Za dvige nog v visenju",
+    "band": "Odporne elastike ali trakovi",
+    "dip_station": "Za potiske na bradlji",
+    "cable": "Domača naprava s škripcem",
+    "machine": "Domači fitnes stroj"
   }
 }

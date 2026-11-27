@@ -1,10 +1,11 @@
 // Generator programa: čista, deterministična funkcija.
 // generateProgram(profile, exercises) → isti vhod vedno da isti program.
 
+import { ALL_GEAR } from './types';
 import type {
   DayType,
-  Equipment,
   EquipmentAccess,
+  Gear,
   Exercise,
   Goal,
   Level,
@@ -154,20 +155,36 @@ export function trimSlots(slots: Slot[], count: number): Slot[] {
 }
 
 // ── Korak 4: izbira vaj ──────────────────────────────────────────────────────
-const ACCESS: Record<EquipmentAccess, Equipment[]> = {
-  home: ['bodyweight', 'band'],
-  weights: ['bodyweight', 'band', 'dumbbell', 'kettlebell', 'barbell', 'pullup_bar'],
-  gym: ['bodyweight', 'band', 'dumbbell', 'kettlebell', 'barbell', 'pullup_bar', 'machine', 'cable'],
+// Oprema, ki jo prinaša posamezna izbira »kje treniraš«, ko uporabnik ni izbral posameznih kosov.
+const ACCESS_GEAR: Record<EquipmentAccess, Gear[]> = {
+  home: ['band'],
+  weights: ['band', 'dumbbell', 'kettlebell', 'barbell', 'rack', 'bench', 'pullup_bar'],
+  gym: ALL_GEAR,
 };
 
-export function allowedEquipment(access: EquipmentAccess[]): Set<Equipment> {
-  const s = new Set<Equipment>(['bodyweight']);
-  for (const a of access) for (const e of ACCESS[a] ?? []) s.add(e);
+type GearProfile = Pick<ProfileInput, 'equipment' | 'limitations'> & { gear?: Gear[] };
+
+/** Oprema, ki jo ima uporabnik (lastna teža je vedno na voljo). */
+export function availableGear(profile: Pick<GearProfile, 'equipment' | 'gear'>): Set<Gear> {
+  if (profile.equipment.includes('gym')) return new Set(ALL_GEAR);
+  if (profile.gear) return new Set(profile.gear);
+  const s = new Set<Gear>();
+  for (const a of profile.equipment) for (const g of ACCESS_GEAR[a] ?? []) s.add(g);
   return s;
 }
 
-export function isAllowed(ex: Exercise, profile: Pick<ProfileInput, 'equipment' | 'limitations'>): boolean {
-  if (!allowedEquipment(profile.equipment).has(ex.equipment)) return false;
+/** Potrebna oprema vaje; starejši zapisi brez `requires` se izpeljejo iz glavne opreme. */
+export function requirementsOf(ex: Pick<Exercise, 'equipment' | 'requires'>): Gear[][] {
+  if (ex.requires) return ex.requires;
+  return ex.equipment === 'bodyweight' ? [] : [[ex.equipment as Gear]];
+}
+
+export function hasGearFor(ex: Pick<Exercise, 'equipment' | 'requires'>, gear: Set<Gear>): boolean {
+  return requirementsOf(ex).every((group) => group.some((g) => gear.has(g)));
+}
+
+export function isAllowed(ex: Exercise, profile: GearProfile): boolean {
+  if (!hasGearFor(ex, availableGear(profile))) return false;
   return !ex.avoidFor.some((l) => profile.limitations.includes(l));
 }
 

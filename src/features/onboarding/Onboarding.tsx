@@ -2,13 +2,13 @@ import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { StickyAction } from '../../components/Screen';
-import type { EquipmentAccess, Goal, Level, Limitation, ProfileInput } from '../../domain/types';
+import { ALL_GEAR, type EquipmentAccess, type Gear, type Goal, type Level, type Limitation, type ProfileInput } from '../../domain/types';
 import { label } from '../../i18n';
 import { useApp } from '../../store/app';
 
 const GOALS: Goal[] = ['strength', 'hypertrophy', 'fatloss', 'conditioning', 'health'];
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced'];
-const ACCESS: EquipmentAccess[] = ['home', 'weights', 'gym'];
+const ACCESS: EquipmentAccess[] = ['home', 'gym'];
 const LIMITS: Limitation[] = ['knee', 'lower_back', 'shoulder', 'wrist'];
 const MINUTES = [30, 45, 60, 90] as const;
 
@@ -70,16 +70,28 @@ export function Onboarding() {
     level: existing?.level ?? 'beginner',
     daysPerWeek: existing?.daysPerWeek ?? 3,
     sessionMinutes: existing?.sessionMinutes ?? 60,
-    equipment: existing?.equipment ?? ['gym'],
+    // stara izbira »proste uteži« postane »doma« z ustrezno opremo
+    equipment: existing?.equipment?.[0] === 'weights' ? ['home'] : (existing?.equipment ?? ['gym']),
+    gear:
+      existing?.gear ??
+      (existing?.equipment?.[0] === 'weights'
+        ? ['dumbbell', 'kettlebell', 'barbell', 'rack', 'bench', 'pullup_bar', 'band']
+        : existing?.equipment?.[0] === 'home'
+          ? ['band']
+          : []),
     limitations: existing?.limitations ?? [],
     unit: existing?.unit ?? 'kg',
     bodyweight: existing?.bodyweight,
   }));
   const up = (patch: Partial<ProfileInput>) => setP((x) => ({ ...x, ...patch }));
 
+  const toggleGear = (g: Gear) =>
+    up({ gear: (p.gear ?? []).includes(g) ? (p.gear ?? []).filter((x) => x !== g) : [...(p.gear ?? []), g] });
+
   const next = () => {
     if (step < STEPS.length - 1) return setStep(step + 1);
-    createDraft(p);
+    // v telovadnici je na voljo vsa oprema; seznam velja le za dom
+    createDraft(p.equipment[0] === 'gym' ? { ...p, gear: undefined } : { ...p, gear: p.gear ?? [] });
     nav('/proposal');
   };
   const back = () => (step === 0 ? nav(-1) : setStep(step - 1));
@@ -167,11 +179,51 @@ export function Onboarding() {
       {step === 3 && (
         <>
           <h1 className="heading mb-5 mt-1 text-[32px] leading-tight">Kje treniraš?</h1>
-          <Group label="Oprema">
+          <Group label="Kje treniraš">
             {ACCESS.map((a) => (
               <Option key={a} selected={p.equipment[0] === a} title={label('access', a)} hint={label('accessHint', a)} onClick={() => up({ equipment: [a] })} />
             ))}
           </Group>
+          {p.equipment[0] === 'home' && (
+            <div className="mt-6">
+              <p className="font-semibold">Katero opremo imaš doma?</p>
+              <p className="mb-3 text-sm text-muted">Označi vse, kar imaš. Vaje z lastno težo so vedno vključene.</p>
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Oprema doma">
+                {ALL_GEAR.map((g) => {
+                  const on = (p.gear ?? []).includes(g);
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      role="checkbox"
+                      aria-checked={on}
+                      onClick={() => toggleGear(g)}
+                      className={`flex min-h-[64px] items-start gap-2 rounded-xl border-2 bg-surface p-2.5 text-left transition-colors ${
+                        on ? 'border-accent' : 'border-transparent'
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 ${
+                          on ? 'border-accent bg-accent text-accent-fg' : 'border-line'
+                        }`}
+                      >
+                        {on && <Icon name="check" size={14} />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">{label('gear', g)}</span>
+                        <span className="mt-0.5 block text-xs leading-snug text-muted">{label('gearHint', g)}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-3 text-sm text-muted" aria-live="polite">
+                {(p.gear ?? []).length === 0
+                  ? 'Brez opreme: program bo sestavljen iz vaj z lastno težo.'
+                  : `Izbrano: ${(p.gear ?? []).map((g) => label('gear', g).toLowerCase()).join(', ')}.`}
+              </p>
+            </div>
+          )}
           <p className="mb-2 mt-6 font-semibold">Enote</p>
           <div className="flex gap-2">
             {(['kg', 'lb'] as const).map((u) => (

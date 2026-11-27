@@ -3,7 +3,34 @@
 export type Goal = 'strength' | 'hypertrophy' | 'fatloss' | 'conditioning' | 'health';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 /** Oprema, ki jo ima uporabnik na voljo (vprašalnik). */
+/** Kje uporabnik trenira. »weights« je stara izbira (pred izbiro posamezne opreme). */
 export type EquipmentAccess = 'home' | 'weights' | 'gym';
+/** Posamezen kos opreme, ki ga ima uporabnik doma. */
+export type Gear =
+  | 'dumbbell'
+  | 'kettlebell'
+  | 'barbell'
+  | 'rack'
+  | 'bench'
+  | 'pullup_bar'
+  | 'wall_bars'
+  | 'band'
+  | 'dip_station'
+  | 'cable'
+  | 'machine';
+export const ALL_GEAR: Gear[] = [
+  'dumbbell',
+  'kettlebell',
+  'barbell',
+  'rack',
+  'bench',
+  'pullup_bar',
+  'wall_bars',
+  'band',
+  'dip_station',
+  'cable',
+  'machine',
+];
 /** Oprema, ki jo vaja potrebuje. */
 export type Equipment =
   | 'bodyweight'
@@ -56,6 +83,8 @@ export interface ProfileInput {
   daysPerWeek: number; // 2–6
   sessionMinutes: 30 | 45 | 60 | 90;
   equipment: EquipmentAccess[];
+  /** Oprema doma (le pri equipment = ['home']). Lastna teža je vedno na voljo. */
+  gear?: Gear[];
   limitations: Limitation[];
   unit: Unit;
   bodyweight?: number;
@@ -77,6 +106,11 @@ export interface Exercise {
   isLower: boolean;
   /** 1 = stabilna različica (stroj, ročke), 3 = zahtevna (prosti drog). */
   difficulty: 1 | 2 | 3;
+  /**
+   * Potrebna oprema: vsaka skupina mora biti izpolnjena, znotraj skupine zadošča en kos.
+   * Npr. [['barbell'], ['rack'], ['bench']] ali [['pullup_bar', 'wall_bars']]. Prazno = lastna teža.
+   */
+  requires?: Gear[][];
   /** Omejitve, pri katerih se vaja ne predlaga. */
   avoidFor: Limitation[];
   instructions: string;

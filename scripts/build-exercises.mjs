@@ -143,6 +143,30 @@ for (const e of list) {
   e.alternatives = same.slice(0, 3).map((o) => o.id);
 }
 
+// Potrebna oprema (za izbiro opreme doma). Skupine: vse morajo biti izpolnjene, znotraj skupine zadošča ena.
+const BASE_REQ = {
+  bodyweight: [],
+  band: [['band']],
+  dumbbell: [['dumbbell']],
+  kettlebell: [['kettlebell']],
+  barbell: [['barbell']],
+  pullup_bar: [['pullup_bar']],
+  machine: [['machine']],
+  cable: [['cable']],
+};
+const NEEDS_RACK = ['back-squat', 'front-squat', 'bench-press', 'incline-bench-press', 'overhead-press', 'good-morning', 'barbell-lunge'];
+const NEEDS_BENCH = ['bench-press', 'incline-bench-press', 'db-bench-press', 'incline-db-press', 'hip-thrust', 'db-hip-thrust', 'skull-crusher', 'db-fly', 'db-leg-curl'];
+const OVERRIDE = {
+  dips: [['dip_station']],
+  'hanging-knee-raise': [['pullup_bar', 'wall_bars']],
+};
+for (const e of list) {
+  let req = OVERRIDE[e.id] ?? BASE_REQ[e.equipment].map((g) => [...g]);
+  if (NEEDS_RACK.includes(e.id)) req.push(['rack']);
+  if (NEEDS_BENCH.includes(e.id)) req.push(['bench']);
+  e.requires = req;
+}
+
 // Slike izvedbe (free-exercise-db, javna domena): začetni in končni položaj
 const images = JSON.parse(readFileSync(new URL('./exercise-images.json', import.meta.url), 'utf8'));
 for (const e of list) {
