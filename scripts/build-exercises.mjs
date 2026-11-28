@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const SRC = `
 back-squat|Počep z drogom|quads|glutes,hamstrings,lower_back|barbell|c|squat|1|3|knee,lower_back|Drog na zgornjem delu hrbta, stopala v širini ramen. Spusti boke nazaj in navzdol do vzporednice, kolena sledijo prstom, nato se potisni navzgor skozi cela stopala.
-front-squat|Sprednji počep|quads|glutes,abs|barbell|c|squat|1|3|knee,wrist|Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.
+front-squat|Sprednji počep|quads|glutes,abs|barbell|c|squat|1|3|knee,wrist,lower_back|Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.
 leg-press|Nožna preša|quads|glutes,hamstrings|machine|c|squat|1|1|knee|Stopala v sredini plošče v širini bokov. Spuščaj, dokler spodnji del hrbta ostane na naslonjalu, nato potisni brez zaklepanja kolen.
 goblet-squat|Goblet počep z ročko|quads|glutes,abs|dumbbell|c|squat|1|1|knee|Ročko drži navpično pred prsmi. Spusti se med kolena s pokončnim trupom, komolci gredo med kolena, nato vstani.
 kb-goblet-squat|Goblet počep s kettlebellom|quads|glutes,abs|kettlebell|c|squat|1|1|knee|Kettlebell drži za ročaj pred prsmi. Spusti se globoko, hrbet raven, in se potisni navzgor.
@@ -162,7 +162,10 @@ const OVERRIDE = {
   'hanging-knee-raise': [['pullup_bar', 'wall_bars']],
 };
 const TIMED = ['plank', 'side-plank', 'hollow-hold'];
+// Enonožne/enoročne vaje: ne pod 6 ponovitev (stabilnost, čas pod obremenitvijo na stran)
+const UNILATERAL = ['single-leg-rdl', 'walking-lunge', 'reverse-lunge', 'bulgarian-split-squat', 'step-up', 'bw-reverse-lunge', 'split-squat', 'barbell-lunge', 'lateral-lunge', 'db-row', 'kb-row', 'landmine-press', 'kb-press'];
 for (const e of list) {
+  if (UNILATERAL.includes(e.id)) e.unilateral = true;
   if (TIMED.includes(e.id)) {
     e.timed = true;
     e.instructions = e.instructions.replace(/ Ponovitve = sekunde\/5\./, '');

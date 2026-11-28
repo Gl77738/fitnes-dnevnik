@@ -115,6 +115,8 @@ export interface Exercise {
   avoidFor: Limitation[];
   instructions: string;
   alternatives: string[];
+  /** Enonožna ali enoročna vaja (ne pod 6 ponovitev). */
+  unilateral?: boolean;
   /** Vaja se meri v sekundah (deska …): ponovitve pomenijo sekunde. */
   timed?: boolean;
   /** Slike izvedbe: [začetni položaj, končni položaj] (relativne poti). */

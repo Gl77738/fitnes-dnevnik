@@ -211,6 +211,97 @@ describe('vse razdelitve: pokritost mišic (mišična masa, 60 min)', () => {
   });
 });
 
+describe('strokovna pravila izbire vaj', () => {
+  const goals: Goal[] = ['strength', 'hypertrophy', 'fatloss', 'conditioning', 'health'];
+  const levels: Level[] = ['beginner', 'intermediate', 'advanced'];
+  const all = (f: (p: ProgramDraft, profile: ProfileInput) => void, extra: Partial<ProfileInput> = {}) => {
+    for (const goal of goals)
+      for (const level of levels)
+        for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+          const profile = { ...base, goal, level, daysPerWeek, ...extra };
+          f(generateProgram(profile, exercises), profile);
+        }
+  };
+  const light = (e: Exercise) => (e.equipment === 'bodyweight' || e.equipment === 'band') && e.pattern !== 'core';
+
+  it('v telovadnici ni vaj z lastno težo ali elastiko (razen trupa)', () => {
+    all((p, pr) => {
+      for (const id of ids(p)) expect(light(byId.get(id)!), `${pr.goal}/${pr.level}/${pr.daysPerWeek}: ${id}`).toBe(false);
+    });
+  });
+
+  it('doma z ročkami in klopjo imajo osnovni gibi zunanjo obremenitev (če je za gib na voljo)', () => {
+    all(
+      (p, pr) => {
+        for (const d of p.days)
+          for (const pe of d.exercises) {
+            const e = byId.get(pe.exerciseId)!;
+            if (!['push_h', 'push_v', 'squat', 'hinge', 'lunge', 'pull_h'].includes(e.pattern) || !light(e)) continue;
+            // lažja vaja je dovoljena le, če so vse obremenjene vaje za ta gib ta dan že uporabljene
+            const loadedOptions = exercises.filter((x) => x.pattern === e.pattern && !light(x) && isAllowed(x, pr));
+            const inDay = new Set(d.exercises.map((x) => x.exerciseId));
+            expect(loadedOptions.every((x) => inDay.has(x.id)), `${pr.goal}/${pr.level}/${pr.daysPerWeek} ${d.name}: ${e.id}`).toBe(true);
+          }
+      },
+      { equipment: ['home'], gear: ['dumbbell', 'bench'] },
+    );
+  });
+
+  it('začetnik se glavnih vaj uči v višjem območju ponovitev', () => {
+    for (const goal of goals) {
+      const p = generateProgram({ ...base, goal, level: 'beginner' }, exercises);
+      const first = p.days[0].exercises[0];
+      expect(first.repMin, goal).toBe(ROLE_PARAMS[goal].secondary.reps[0]);
+    }
+  });
+
+  it('moč: glavne vaje z drogom že na srednji ravni', () => {
+    const p = generateProgram({ ...base, goal: 'strength', level: 'intermediate', daysPerWeek: 3 }, exercises);
+    expect(byId.get(p.days[0].exercises[0].exerciseId)!.equipment).toBe('barbell');
+    expect(byId.get(p.days[2].exercises[0].exerciseId)!.equipment).toBe('barbell');
+  });
+
+  it('enonožne in enoročne vaje nikoli pod 6 ponovitev', () => {
+    all((p) => {
+      for (const d of p.days) for (const pe of d.exercises) if (byId.get(pe.exerciseId)!.unilateral) expect(pe.repMin).toBeGreaterThanOrEqual(6);
+    });
+  });
+
+  it('koleno: dan za noge ima vseeno vaje za spodnji del (kolk, zadnja loža, zadnjica, meča)', () => {
+    const lower = new Set<Muscle>(['hamstrings', 'glutes', 'calves', 'quads']);
+    for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const p = generateProgram({ ...base, daysPerWeek, limitations: ['knee'] }, exercises);
+      for (const d of p.days.filter((x) => ['emph_legs', 'lower', 'legs'].includes(x.dayType))) {
+        const n = d.exercises.filter((pe) => lower.has(byId.get(pe.exerciseId)!.primaryMuscle)).length;
+        expect(n, `${daysPerWeek} dni, ${d.name}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('križ: nobene vaje, ki težko obremeni hrbtenico (tudi sprednji počep ne)', () => {
+    all(
+      (p) => {
+        for (const id of ids(p)) expect(loadsSpine(byId.get(id)!), id).toBe(false);
+      },
+      { limitations: ['lower_back'] },
+    );
+  });
+
+  it('trening do 4 dni porabi vsaj dve tretjini izbranega časa (telovadnica in dom z ročkami)', () => {
+    for (const extra of [{}, { equipment: ['home'], gear: ['dumbbell', 'bench'] }] as Partial<ProfileInput>[])
+      for (const goal of goals)
+        for (const level of levels)
+          for (const daysPerWeek of [2, 3, 4])
+            for (const sessionMinutes of [45, 60] as const) {
+              const p = generateProgram({ ...base, goal, level, daysPerWeek, sessionMinutes, ...extra }, exercises);
+              for (const d of p.days)
+                expect(estimateMinutes(d, byId), `${extra.equipment ?? 'gym'} ${goal}/${level}/${daysPerWeek}/${sessionMinutes} ${d.name}`).toBeGreaterThanOrEqual(
+                  (2 / 3) * sessionMinutes - 0.01,
+                );
+            }
+  });
+});
+
 describe('čas treninga', () => {
   const goals: Goal[] = ['strength', 'hypertrophy', 'fatloss', 'conditioning', 'health'];
   const levels: Level[] = ['beginner', 'intermediate', 'advanced'];

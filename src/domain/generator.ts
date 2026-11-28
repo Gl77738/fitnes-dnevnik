@@ -76,6 +76,8 @@ export const WARMUP_MIN = 5;
 const MIN_SETS = 2;
 /** Vaje s prioriteto do te meje so ključne in dobijo polne serije pred dodatnimi vajami. */
 const CORE_PRIO = 6;
+/** Pod tem deležem izbranega časa trening dobi dodatne serije. */
+const UNDERFILL = 0.8;
 const RAMP_MIN = 3;
 
 // ── Razdelitev glede na dneve ────────────────────────────────────────────────
@@ -173,7 +175,7 @@ export const DAY_TEMPLATES: Record<DayType, Partial<Record<Variant, Slot[]>>> = 
   // 2 dni: vsak dan celo telo – sprednja in zadnja stran nog, potisk, poteg, roke/ramena; meča in trup enkrat.
   full: {
     A: [main('squat', 1), main('push_h', 2), sec('pull_h', 3), sec('hinge', 4), acc('biceps', 5), acc('shoulders', 6), acc('calves', 7), sec('push_v', 9), acc('triceps', 10)],
-    B: [main('hinge', 1), main('pull_v', 2), sec('push_h', 3), sec('squat', 4), sec('pull_h', 6), acc('triceps', 5), acc('rear_delts', 8), core(7), acc('biceps', 10)],
+    B: [main('hinge', 1), main('pull_v', 2), sec('push_h', 3), sec('squat', 4), sec('pull_h', 6), acc('triceps', 5), acc('rear_delts', 7), core(8), acc('biceps', 10)],
   },
   // 3 dni: celo telo s poudarki. Vsaka večja skupina dobi delo vsaj 2-krat na teden.
   emph_push: {
@@ -221,12 +223,22 @@ export function loadsSpine(ex: Pick<Exercise, 'avoidFor'>): boolean {
 
 export function prescriptionFor(
   role: Role,
-  ex: Pick<Exercise, 'timed'>,
+  ex: Pick<Exercise, 'timed' | 'unilateral'>,
   profile: Pick<ProfileInput, 'goal' | 'level'>,
 ): Omit<PlannedExerciseDraft, 'exerciseId' | 'order'> {
-  const p = ROLE_PARAMS[profile.goal][role];
-  const [repMin, repMax] = ex.timed ? TIMED_REPS[profile.level] : p.reps;
-  return { sets: p.sets[profile.level], repMin, repMax, restSec: p.restSec };
+  const params = ROLE_PARAMS[profile.goal];
+  const p = params[role];
+  let reps = p.reps;
+  let restSec = p.restSec;
+  // začetnik se glavnih vaj uči v višjem območju ponovitev (tehnika, manjše tveganje)
+  if (role === 'main' && profile.level === 'beginner') {
+    reps = params.secondary.reps;
+    restSec = Math.max(params.secondary.restSec, p.restSec - 30);
+  }
+  // enonožne/enoročne vaje ne pod 6 ponovitev
+  if (ex.unilateral && reps[0] < 6) reps = [6, Math.max(10, reps[1])];
+  const [repMin, repMax] = ex.timed ? TIMED_REPS[profile.level] : reps;
+  return { sets: p.sets[profile.level], repMin, repMax, restSec };
 }
 
 /** Ocena trajanja ene vaje v minutah. */
@@ -288,12 +300,29 @@ function slotMatches(ex: Exercise, slot: Slot): boolean {
 const TARGET_DIFFICULTY: Record<Level, number> = { beginner: 1, intermediate: 2, advanced: 3 };
 
 /** Glavne vaje sledijo ravni (napreden → drog), pomožne raje stabilne različice, izolacijske najstabilnejše. */
-function targetDifficulty(role: Role, level: Level): number {
+function targetDifficulty(role: Role, level: Level, goal?: Goal): number {
   const t = TARGET_DIFFICULTY[level];
-  if (role === 'main') return t;
+  if (role === 'main') return goal === 'strength' && level !== 'beginner' ? 3 : t;
   if (role === 'secondary') return Math.min(t, 2);
   return 1;
 }
+
+/** Oprema, s katero se da dodajati težo (za napredovanje). */
+const LOADED_GEAR: Gear[] = ['dumbbell', 'kettlebell', 'barbell', 'machine', 'cable'];
+function hasLoadedGear(profile: Pick<ProfileInput, 'equipment' | 'gear'>): boolean {
+  const g = availableGear(profile);
+  return LOADED_GEAR.some((x) => g.has(x));
+}
+/** Vaja z lastno težo ali elastiko (razen trupa): pri napredovanju omejena, zato ima obremenjena prednost. */
+function isLight(ex: Pick<Exercise, 'equipment' | 'pattern'>): boolean {
+  return (ex.equipment === 'bodyweight' || ex.equipment === 'band') && ex.pattern !== 'core';
+}
+
+/** Nadomestni slot, ko za vzorec ni nobene vaje (npr. koleno → brez počepov): vaje za kolk. */
+const FALLBACK: Partial<Record<Exclude<Pattern, 'isolation'>, (s: Slot) => Slot>> = {
+  squat: (s) => ({ ...s, pattern: 'hinge', spine: 'low' }),
+  lunge: (s) => ({ role: 'accessory', muscle: 'glutes', prio: s.prio }),
+};
 
 /** Slot za vajo (za zamenjave). */
 export function slotFor(ex: Exercise): Slot {
@@ -312,21 +341,25 @@ export function rankCandidates(
   profile: ProfileInput,
   favorites: readonly string[] = [],
 ): Exercise[] {
-  const target = targetDifficulty(slot.role, profile.level);
+  const target = targetDifficulty(slot.role, profile.level, profile.goal);
   const fav = new Set(favorites);
   const lowSpine = !spineAllowed(slot);
+  const loaded = hasLoadedGear(profile);
   return exercises
     .map((ex, idx) => ({
       ex,
       idx,
       f: fav.has(ex.id) ? 0 : 1,
       sp: lowSpine && loadsSpine(ex) ? 1 : 0,
+      lt: loaded && isLight(ex) ? 1 : 0,
+      // glavna vaja dneva: raje dvonožna/dvoročna (večja obremenitev, lažje napredovanje)
+      uni: slot.role === 'main' && ex.unilateral ? 1 : 0,
       d: Math.abs(ex.difficulty - target),
       // ob enaki oddaljenosti: glavne vaje raje zahtevnejše (prosti drog), ostale raje stabilnejše
       tie: slot.role === 'main' ? -ex.difficulty : ex.difficulty,
     }))
     .filter(({ ex }) => slotMatches(ex, slot) && isAllowed(ex, profile))
-    .sort((a, b) => a.sp - b.sp || a.f - b.f || a.d - b.d || a.tie - b.tie || a.idx - b.idx)
+    .sort((a, b) => a.sp - b.sp || a.f - b.f || a.lt - b.lt || a.uni - b.uni || a.d - b.d || a.tie - b.tie || a.idx - b.idx)
     .map(({ ex }) => ex);
 }
 
@@ -383,18 +416,31 @@ export function generateProgram(
     const byPrio = template.map((slot, pos) => ({ slot, pos })).sort((a, b) => a.slot.prio - b.slot.prio || a.pos - b.pos);
     for (const tier of [byPrio.filter((x) => x.slot.prio <= CORE_PRIO), byPrio.filter((x) => x.slot.prio > CORE_PRIO)]) {
       const added: Pick[] = [];
-      for (const { slot, pos } of tier) {
-        const ranked = rankCandidates(slot, exercises, profile, options.favorites);
+      for (const item of tier) {
+        const { pos } = item;
+        let slot = item.slot;
+        let ranked = rankCandidates(slot, exercises, profile, options.favorites);
+        const fb = slot.pattern ? FALLBACK[slot.pattern] : undefined;
+        if (ranked.length === 0 && fb) {
+          slot = fb(slot);
+          ranked = rankCandidates(slot, exercises, profile, options.favorites);
+        }
         if (ranked.length === 0) continue;
         // variant zamakne le znotraj najboljše skupine, da ostane izbira smiselna
-        const t = targetDifficulty(slot.role, profile.level);
+        const t = targetDifficulty(slot.role, profile.level, profile.goal);
         const lowSpine = !spineAllowed(slot);
+        const loaded = hasLoadedGear(profile);
         const key = (e: Exercise) =>
-          `${lowSpine && loadsSpine(e) ? 1 : 0}:${fav.has(e.id) ? 0 : 1}:${Math.abs(e.difficulty - t)}:${e.difficulty}`;
+          `${lowSpine && loadsSpine(e) ? 1 : 0}:${fav.has(e.id) ? 0 : 1}:${loaded && isLight(e) ? 1 : 0}:${slot.role === 'main' && e.unilateral ? 1 : 0}:${Math.abs(e.difficulty - t)}:${e.difficulty}`;
         const top = ranked.filter((e) => key(e) === key(ranked[0]));
         const ordered = [...rotate(top, variant + (variant ? dayIdx + pos : 0)), ...ranked.slice(top.length)];
+        // raje ponovi obremenjeno vajo z drugega dne kot da izbere lažjo z lastno težo
+        const heavy = (e: Exercise) => !(loaded && isLight(e));
         const pick =
-          ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ?? ordered.find((e) => !usedInDay.has(e.id));
+          ordered.find((e) => heavy(e) && !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ??
+          ordered.find((e) => heavy(e) && !usedInDay.has(e.id)) ??
+          ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ??
+          ordered.find((e) => !usedInDay.has(e.id));
         if (!pick) continue;
 
         const full = { exerciseId: pick.id, ...prescriptionFor(slot.role, pick, profile) };
@@ -414,6 +460,12 @@ export function generateProgram(
     //    pri 5–6 dneh je obseg že dovolj velik, več serij bi bilo odvečno.
     if (budget >= 75 && plan.days.length <= 4)
       raise(chosen, (c) => (c.role === 'main' || c.role === 'secondary' ? Math.min(5, c.target + 1) : c.target));
+    // 4) če je trening še vedno precej krajši od izbranega (malo opreme, kratki počitki), dodaj serije vsem vajam
+    //    (le do 4 dni; pri 5–6 dneh je tedenski obseg dovolj velik tudi s krajšim treningom)
+    const cap = (c: Pick, extra: number) => Math.min(c.role === 'main' || c.role === 'secondary' ? 5 : 4, c.target + extra);
+    if (plan.days.length <= 4 && minutes < UNDERFILL * budget) raise(chosen, (c) => cap(c, 1));
+    if (plan.days.length <= 4 && minutes < UNDERFILL * budget) raise(chosen, (c) => cap(c, 2));
+    if (plan.days.length <= 4 && minutes < UNDERFILL * budget) raise(chosen, (c) => Math.min(5, c.target + 3));
 
     const planned: PlannedExerciseDraft[] = chosen
       .sort((a, b) => a.pos - b.pos)

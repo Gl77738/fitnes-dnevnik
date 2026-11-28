@@ -51,7 +51,8 @@
     "difficulty": 3,
     "avoidFor": [
       "knee",
-      "wrist"
+      "wrist",
+      "lower_back"
     ],
     "instructions": "Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.",
     "alternatives": [
@@ -440,6 +441,7 @@
       "romanian-deadlift",
       "hip-thrust"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -720,6 +722,7 @@
       "bw-reverse-lunge",
       "split-squat"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -751,6 +754,7 @@
       "split-squat",
       "lateral-lunge"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -782,6 +786,7 @@
       "bw-reverse-lunge",
       "split-squat"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -814,6 +819,7 @@
       "split-squat",
       "lateral-lunge"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -845,6 +851,7 @@
       "step-up",
       "walking-lunge"
     ],
+    "unilateral": true,
     "requires": [],
     "images": [
       "img/ex/bw-reverse-lunge-0.jpg",
@@ -873,6 +880,7 @@
       "step-up",
       "walking-lunge"
     ],
+    "unilateral": true,
     "requires": [],
     "images": [
       "img/ex/split-squat-0.jpg",
@@ -901,6 +909,7 @@
       "bulgarian-split-squat",
       "lateral-lunge"
     ],
+    "unilateral": true,
     "requires": [
       [
         "barbell"
@@ -935,6 +944,7 @@
       "bulgarian-split-squat",
       "reverse-lunge"
     ],
+    "unilateral": true,
     "requires": [],
     "images": [
       "img/ex/lateral-lunge-0.jpg",
@@ -1384,6 +1394,7 @@
       "arnold-press",
       "pike-push-up"
     ],
+    "unilateral": true,
     "requires": [
       [
         "barbell"
@@ -1477,6 +1488,7 @@
       "arnold-press",
       "landmine-press"
     ],
+    "unilateral": true,
     "requires": [
       [
         "kettlebell"
@@ -1540,6 +1552,7 @@
       "chest-supported-row",
       "band-row"
     ],
+    "unilateral": true,
     "requires": [
       [
         "dumbbell"
@@ -1721,6 +1734,7 @@
       "seated-cable-row",
       "chest-supported-row"
     ],
+    "unilateral": true,
     "requires": [
       [
         "kettlebell"
