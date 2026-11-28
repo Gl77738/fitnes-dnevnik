@@ -171,8 +171,16 @@ export function Onboarding() {
             ))}
           </div>
           <p className="mt-4 text-sm text-muted">
-            {p.daysPerWeek <= 3 ? 'Full body A/B' : p.daysPerWeek === 4 ? 'Upper/Lower × 2' : p.daysPerWeek === 5 ? 'Upper/Lower + Push/Pull/Legs' : 'Push/Pull/Legs × 2'}
-            , {({ 30: 4, 45: 5, 60: 6, 90: '7–8' } as Record<number, string | number>)[p.sessionMinutes]} vaj na trening.
+            {
+              {
+                2: 'Celo telo A/B',
+                3: 'Celo telo s poudarki: prsi in ramena · hrbet in biceps · noge',
+                4: 'Zgornji/spodnji del × 2',
+                5: 'Zgornji/spodnji del + potisk/poteg/noge',
+                6: 'Potisk/poteg/noge × 2',
+              }[p.daysPerWeek]
+            }
+            . Število vaj in serij se prilagodi času treninga.
           </p>
         </>
       )}

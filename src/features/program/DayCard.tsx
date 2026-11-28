@@ -53,6 +53,7 @@ export function DayCard({ title, subtitle, rows, exById, onSwap, onInfo, onAdd, 
               </button>
               <span className="num shrink-0 text-xl font-semibold">
                 {r.sets}×{r.repMin}–{r.repMax}
+                {ex?.timed && <span className="text-sm font-normal text-muted"> s</span>}
               </span>
               {onSwap && (
                 <button

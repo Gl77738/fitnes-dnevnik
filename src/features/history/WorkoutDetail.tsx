@@ -71,7 +71,9 @@ export function WorkoutDetail({ id }: { id: string }) {
               <ol className="mt-2 flex flex-wrap gap-2">
                 {g.sets.map((s) => (
                   <li key={s.id} className="num rounded-lg bg-raised px-3 py-1.5 text-lg font-semibold">
-                    {s.weight > 0 ? `${fmtNum(s.weight, 2)} × ${s.reps}` : `${s.reps} pon.`}
+                    {s.weight > 0
+                      ? `${fmtNum(s.weight, 2)} × ${s.reps}`
+                      : `${s.reps} ${exById[g.exId]?.timed ? 's' : 'pon.'}`}
                   </li>
                 ))}
               </ol>

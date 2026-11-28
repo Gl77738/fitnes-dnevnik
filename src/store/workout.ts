@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import { uuid } from '../db/repo';
 import { plannedFor } from '../domain/generator';
 import { suggestNext, type SetResult, type Suggestion } from '../domain/progression';
+import { deloadSets, isDeloadWeek } from '../domain/schedule';
 import type { Exercise, PlannedExercise, ProgramDay, Workout, WorkoutSet } from '../domain/types';
 import { exerciseHistory, todayISO, useApp } from './app';
 
@@ -124,25 +125,29 @@ async function buildEntry(
   workoutId: string,
   existing: WorkoutSet[] = [],
   extra?: { sets: number; repMin: number; repMax: number; restSec: number },
+  deload = false,
 ): Promise<Entry> {
   const { repo, workouts, profile, exById } = app();
   const ex: Exercise | undefined = exById[exerciseId];
   const unit = profile?.unit ?? 'kg';
   const hist = repo ? await exerciseHistory(repo, exerciseId, workouts, workoutId) : [];
   const history = hist.map((h) => h.sets.map(toResult));
+  const baseSets = planned?.sets ?? extra?.sets ?? 3;
   const target = {
-    sets: planned?.sets ?? extra?.sets ?? 3,
+    sets: deload ? deloadSets(baseSets) : baseSets,
     repMin: planned?.repMin ?? extra?.repMin ?? 8,
     repMax: planned?.repMax ?? extra?.repMax ?? 12,
     isLower: ex?.isLower ?? false,
     startWeight: planned?.startWeight,
   };
-  const suggestion = suggestNext(target, history, {
+  let suggestion = suggestNext(target, history, {
     upperStep: stepFor(unit, false),
     lowerStep: stepFor(unit, true),
     rounding: unit === 'lb' ? 5 : 2.5,
   });
   const lastWeight = history[0]?.find((s) => s.completed)?.weight ?? null;
+  // razbremenilni teden: ista teža kot zadnjič, ponovitve na spodnji meji
+  if (deload) suggestion = { weight: lastWeight ?? suggestion.weight, reps: target.repMin, reason: 'deload' };
   const prefillWeight = suggestion.weight ?? lastWeight;
 
   const sets: SetDraft[] =
@@ -229,8 +234,11 @@ export const useWorkout = create<WorkoutState>((set, get) => {
         date: todayISO(),
         startedAt: now,
         finishedAt: null,
+        ...(program && isDeloadWeek(program) ? { deload: true } : {}),
       };
-      const entries = await Promise.all(list.map((pe) => buildEntry(pe.exerciseId, pe, workout.id)));
+      const entries = await Promise.all(
+        list.map((pe) => buildEntry(pe.exerciseId, pe, workout.id, [], undefined, !!workout.deload)),
+      );
       workout.plan = planOf(entries);
       set({ active: { workout, day, entries }, rest: null });
       saveWorkoutDoc(workout);
@@ -253,6 +261,8 @@ export const useWorkout = create<WorkoutState>((set, get) => {
             p.plannedExerciseId ? plannedById.get(p.plannedExerciseId) : undefined,
             workout.id,
             sets.filter((s) => s.exerciseId === p.exerciseId),
+            undefined,
+            !!workout.deload,
           ),
         ),
       );
@@ -349,7 +359,7 @@ export const useWorkout = create<WorkoutState>((set, get) => {
           jobs.delete(`set:${s.id}`);
           enqueue(`del:${s.id}`, () => repo.delete('sets', s.id));
         }
-      const fresh = await buildEntry(exerciseId, e.planned, a.workout.id, [], e.target);
+      const fresh = await buildEntry(exerciseId, e.planned, a.workout.id, [], e.target, !!a.workout.deload);
       const cur = get().active!;
       const entries = cur.entries.map((x) => (x.key === key ? { ...fresh, key } : x));
       const workout = { ...cur.workout, plan: planOf(entries) };
@@ -364,7 +374,7 @@ export const useWorkout = create<WorkoutState>((set, get) => {
       const ex = exById[exerciseId];
       // dodatna vaja dobi serije/ponovitve po pravilih cilja, a ni del programa
       const params = ex && profile ? plannedFor(ex, profile) : null;
-      const fresh = await buildEntry(exerciseId, undefined, a.workout.id, [], params ?? undefined);
+      const fresh = await buildEntry(exerciseId, undefined, a.workout.id, [], params ?? undefined, !!a.workout.deload);
       const cur = get().active!;
       const entries = [...cur.entries, fresh];
       const workout = { ...cur.workout, plan: planOf(entries) };

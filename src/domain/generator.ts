@@ -17,46 +17,99 @@ import type {
   Split,
 } from './types';
 
-// ── Korak 1: parametri glede na cilj ─────────────────────────────────────────
-export interface GoalParams {
-  compoundReps: [number, number];
-  isolationReps: [number, number];
-  sets: [number, number];
-  restSec: [number, number];
+// ── Vloge vaj in predpis glede na cilj ───────────────────────────────────────
+/** main = glavna vaja dneva, secondary = pomožna osnovna, accessory = izolacijska, core = trup. */
+export type Role = 'main' | 'secondary' | 'accessory' | 'core';
+
+export interface Prescription {
+  reps: [number, number];
+  sets: Record<Level, number>;
+  restSec: number;
 }
 
-export const GOAL_PARAMS: Record<Goal, GoalParams> = {
-  strength: { compoundReps: [3, 6], isolationReps: [8, 12], sets: [4, 5], restSec: [150, 180] },
-  hypertrophy: { compoundReps: [6, 10], isolationReps: [10, 15], sets: [3, 4], restSec: [90, 120] },
-  fatloss: { compoundReps: [8, 12], isolationReps: [12, 15], sets: [3, 3], restSec: [60, 90] },
-  conditioning: { compoundReps: [10, 15], isolationReps: [12, 20], sets: [2, 3], restSec: [45, 60] },
-  health: { compoundReps: [10, 15], isolationReps: [12, 20], sets: [2, 3], restSec: [45, 60] },
+const L = (beginner: number, intermediate: number, advanced: number): Record<Level, number> => ({
+  beginner,
+  intermediate,
+  advanced,
+});
+
+export const ROLE_PARAMS: Record<Goal, Record<Role, Prescription>> = {
+  strength: {
+    main: { reps: [3, 5], sets: L(3, 4, 4), restSec: 180 },
+    secondary: { reps: [5, 8], sets: L(3, 3, 3), restSec: 150 },
+    accessory: { reps: [8, 12], sets: L(2, 2, 3), restSec: 75 },
+    core: { reps: [8, 12], sets: L(2, 2, 2), restSec: 60 },
+  },
+  hypertrophy: {
+    main: { reps: [5, 8], sets: L(3, 3, 3), restSec: 150 },
+    secondary: { reps: [8, 12], sets: L(3, 3, 3), restSec: 90 },
+    accessory: { reps: [10, 15], sets: L(2, 3, 3), restSec: 60 },
+    core: { reps: [10, 15], sets: L(2, 2, 2), restSec: 45 },
+  },
+  fatloss: {
+    main: { reps: [8, 10], sets: L(3, 3, 3), restSec: 90 },
+    secondary: { reps: [10, 12], sets: L(2, 3, 3), restSec: 75 },
+    accessory: { reps: [12, 15], sets: L(2, 2, 3), restSec: 45 },
+    core: { reps: [12, 15], sets: L(2, 2, 2), restSec: 45 },
+  },
+  conditioning: {
+    main: { reps: [10, 12], sets: L(2, 3, 3), restSec: 60 },
+    secondary: { reps: [12, 15], sets: L(2, 3, 3), restSec: 45 },
+    accessory: { reps: [15, 20], sets: L(2, 2, 3), restSec: 45 },
+    core: { reps: [15, 20], sets: L(2, 2, 3), restSec: 30 },
+  },
+  health: {
+    main: { reps: [8, 12], sets: L(2, 3, 3), restSec: 90 },
+    secondary: { reps: [10, 15], sets: L(2, 3, 3), restSec: 60 },
+    accessory: { reps: [12, 15], sets: L(2, 2, 2), restSec: 60 },
+    core: { reps: [10, 15], sets: L(2, 2, 2), restSec: 45 },
+  },
 };
 
-// ── Korak 2: razdelitev glede na dneve ───────────────────────────────────────
+/** Vaje, ki se merijo v sekundah (deska …): ponovitve so sekunde. */
+const TIMED_REPS: Record<Level, [number, number]> = { beginner: [20, 30], intermediate: [30, 45], advanced: [30, 45] };
+
+// Ocena časa: delo na serijo (s), ogrevanje na začetku in stopnjevanje teže pri glavnih vajah (min).
+const WORK_SEC: Record<Role, number> = { main: 50, secondary: 40, accessory: 35, core: 35 };
+export const WARMUP_MIN = 5;
+const RAMP_MIN = 3;
+
+// ── Razdelitev glede na dneve ────────────────────────────────────────────────
+export type Variant = 'A' | 'B' | 'C';
 export interface SplitPlan {
   split: Split;
-  days: { name: string; dayType: DayType; variant: 'A' | 'B' }[];
+  days: { name: string; dayType: DayType; variant: Variant }[];
 }
 
 export function chooseSplit(daysPerWeek: number): SplitPlan {
   const d = Math.min(6, Math.max(2, Math.round(daysPerWeek)));
-  if (d <= 3) {
-    const days: SplitPlan['days'] = [];
-    for (let i = 0; i < d; i++) {
-      const v = i % 2 === 0 ? 'A' : 'B';
-      days.push({ name: `Full body ${v}`, dayType: 'full', variant: v });
-    }
-    return { split: 'full_body', days };
+  if (d === 2) {
+    return {
+      split: 'full_body',
+      days: [
+        { name: 'Celo telo A', dayType: 'full', variant: 'A' },
+        { name: 'Celo telo B', dayType: 'full', variant: 'B' },
+      ],
+    };
+  }
+  if (d === 3) {
+    return {
+      split: 'full_emphasis',
+      days: [
+        { name: 'A · Prsi, ramena, triceps', dayType: 'emph_push', variant: 'A' },
+        { name: 'B · Hrbet in biceps', dayType: 'emph_pull', variant: 'A' },
+        { name: 'C · Noge in zadnjica', dayType: 'emph_legs', variant: 'A' },
+      ],
+    };
   }
   if (d === 4) {
     return {
       split: 'upper_lower',
       days: [
-        { name: 'Upper A', dayType: 'upper', variant: 'A' },
-        { name: 'Lower A', dayType: 'lower', variant: 'A' },
-        { name: 'Upper B', dayType: 'upper', variant: 'B' },
-        { name: 'Lower B', dayType: 'lower', variant: 'B' },
+        { name: 'Zgornji del A', dayType: 'upper', variant: 'A' },
+        { name: 'Spodnji del A', dayType: 'lower', variant: 'A' },
+        { name: 'Zgornji del B', dayType: 'upper', variant: 'B' },
+        { name: 'Spodnji del B', dayType: 'lower', variant: 'B' },
       ],
     };
   }
@@ -64,94 +117,127 @@ export function chooseSplit(daysPerWeek: number): SplitPlan {
     return {
       split: 'ul_ppl',
       days: [
-        { name: 'Upper', dayType: 'upper', variant: 'A' },
-        { name: 'Lower', dayType: 'lower', variant: 'A' },
-        { name: 'Push', dayType: 'push', variant: 'A' },
-        { name: 'Pull', dayType: 'pull', variant: 'A' },
-        { name: 'Legs', dayType: 'legs', variant: 'A' },
+        { name: 'Zgornji del', dayType: 'upper', variant: 'A' },
+        { name: 'Spodnji del', dayType: 'lower', variant: 'A' },
+        { name: 'Potisk', dayType: 'push', variant: 'A' },
+        { name: 'Poteg', dayType: 'pull', variant: 'A' },
+        { name: 'Noge', dayType: 'legs', variant: 'B' },
       ],
     };
   }
   return {
     split: 'ppl',
     days: [
-      { name: 'Push A', dayType: 'push', variant: 'A' },
-      { name: 'Pull A', dayType: 'pull', variant: 'A' },
-      { name: 'Legs A', dayType: 'legs', variant: 'A' },
-      { name: 'Push B', dayType: 'push', variant: 'B' },
-      { name: 'Pull B', dayType: 'pull', variant: 'B' },
-      { name: 'Legs B', dayType: 'legs', variant: 'B' },
+      { name: 'Potisk A', dayType: 'push', variant: 'A' },
+      { name: 'Poteg A', dayType: 'pull', variant: 'A' },
+      { name: 'Noge A', dayType: 'legs', variant: 'A' },
+      { name: 'Potisk B', dayType: 'push', variant: 'B' },
+      { name: 'Poteg B', dayType: 'pull', variant: 'B' },
+      { name: 'Noge B', dayType: 'legs', variant: 'B' },
     ],
   };
 }
 
 export const SPLIT_LABEL: Record<Split, string> = {
-  full_body: 'Full body',
-  upper_lower: 'Upper/Lower',
-  ul_ppl: 'Upper/Lower + PPL',
-  ppl: 'Push/Pull/Legs',
+  full_body: 'Celo telo',
+  full_emphasis: 'Celo telo s poudarki',
+  upper_lower: 'Zgornji/spodnji del',
+  ul_ppl: 'Zgornji/spodnji + potisk/poteg/noge',
+  ppl: 'Potisk/poteg/noge',
 };
 
-// ── Korak 3: vzorci gibanja na dan (po prioriteti) ───────────────────────────
-export type Slot =
-  | { kind: 'compound'; pattern: Exclude<Pattern, 'isolation'> }
-  | { kind: 'isolation'; muscle: Muscle };
-
-const c = (pattern: Exclude<Pattern, 'isolation'>): Slot => ({ kind: 'compound', pattern });
-const iso = (muscle: Muscle): Slot => ({ kind: 'isolation', muscle });
-
-export const DAY_SLOTS: Record<DayType, { A: Slot[]; B: Slot[] }> = {
-  full: {
-    A: [c('squat'), c('push_h'), c('pull_h'), c('push_v'), c('hinge'), c('core'), iso('shoulders'), iso('biceps')],
-    B: [c('hinge'), c('pull_v'), c('push_h'), c('lunge'), c('pull_h'), c('core'), iso('triceps'), iso('calves')],
-  },
-  upper: {
-    A: [c('push_h'), c('pull_h'), c('push_v'), c('pull_v'), iso('shoulders'), iso('biceps'), iso('triceps'), iso('rear_delts')],
-    B: [c('push_v'), c('pull_v'), c('push_h'), c('pull_h'), iso('triceps'), iso('biceps'), iso('shoulders'), iso('rear_delts')],
-  },
-  lower: {
-    A: [c('squat'), c('hinge'), c('lunge'), c('core'), iso('hamstrings'), iso('calves'), iso('quads'), iso('glutes')],
-    B: [c('hinge'), c('squat'), c('lunge'), c('core'), iso('quads'), iso('calves'), iso('hamstrings'), iso('glutes')],
-  },
-  push: {
-    A: [c('push_h'), c('push_v'), c('push_h'), iso('chest'), iso('shoulders'), iso('triceps'), c('core'), iso('triceps')],
-    B: [c('push_v'), c('push_h'), c('push_h'), iso('shoulders'), iso('chest'), iso('triceps'), c('core'), iso('shoulders')],
-  },
-  pull: {
-    A: [c('pull_v'), c('pull_h'), c('pull_v'), iso('rear_delts'), iso('biceps'), c('core'), iso('biceps'), iso('upper_back')],
-    B: [c('pull_h'), c('pull_v'), c('pull_h'), iso('biceps'), iso('rear_delts'), c('core'), iso('lats'), iso('biceps')],
-  },
-  legs: {
-    A: [c('squat'), c('hinge'), c('lunge'), iso('quads'), iso('hamstrings'), iso('calves'), c('core'), iso('glutes')],
-    B: [c('hinge'), c('squat'), c('lunge'), iso('hamstrings'), iso('glutes'), iso('calves'), c('core'), iso('quads')],
-  },
-};
-
-// ── Korak 5: obseg glede na čas ──────────────────────────────────────────────
-export function exerciseCount(minutes: number, level: Level): number {
-  if (minutes <= 30) return 4;
-  if (minutes <= 45) return 5;
-  if (minutes <= 60) return 6;
-  return level === 'beginner' ? 7 : 8;
+// ── Predloge dni ─────────────────────────────────────────────────────────────
+/**
+ * Slot v predlogi. Vrstni red v predlogi = vrstni red na treningu; `prio` (1 = najpomembnejše)
+ * določa, kaj ostane, ko zmanjka časa. `spine: 'low'` izbere vajo brez težke obremenitve hrbtenice
+ * (če obstaja), da je težak počep/predklon le pri glavnih vajah dni za noge.
+ */
+export interface Slot {
+  role: Role;
+  pattern?: Exclude<Pattern, 'isolation'>;
+  muscle?: Muscle;
+  prio: number;
+  spine?: 'ok' | 'low';
 }
 
-/** Odreže sloti na `count`: najprej odvečne izolacijske (od zadnje), nato najnižje po prioriteti. */
-export function trimSlots(slots: Slot[], count: number): Slot[] {
-  const keep = slots.map(() => true);
-  let n = slots.length;
-  for (let i = slots.length - 1; i >= 0 && n > count; i--) {
-    if (slots[i].kind === 'isolation') {
-      keep[i] = false;
-      n--;
-    }
-  }
-  for (let i = slots.length - 1; i >= 0 && n > count; i--) {
-    if (keep[i]) {
-      keep[i] = false;
-      n--;
-    }
-  }
-  return slots.filter((_, i) => keep[i]);
+const main = (pattern: Exclude<Pattern, 'isolation'>, prio: number): Slot => ({ role: 'main', pattern, prio });
+const sec = (pattern: Exclude<Pattern, 'isolation'>, prio: number): Slot => ({ role: 'secondary', pattern, prio });
+const acc = (muscle: Muscle, prio: number): Slot => ({ role: 'accessory', muscle, prio });
+const core = (prio: number): Slot => ({ role: 'core', pattern: 'core', prio });
+
+export const DAY_TEMPLATES: Record<DayType, Partial<Record<Variant, Slot[]>>> = {
+  full: {
+    A: [main('squat', 1), main('push_h', 2), sec('pull_h', 3), sec('hinge', 5), sec('push_v', 6), acc('biceps', 4), acc('shoulders', 7), core(9), acc('calves', 8)],
+    B: [main('hinge', 1), main('pull_v', 2), sec('push_h', 3), sec('lunge', 5), sec('pull_h', 6), acc('triceps', 4), acc('rear_delts', 7), core(9), acc('hamstrings', 8)],
+  },
+  // 3 dni: celo telo s poudarki. Vsaka večja skupina dobi delo vsaj 2-krat na teden.
+  emph_push: {
+    A: [main('push_h', 1), sec('push_h', 3), sec('squat', 2), sec('push_v', 4), sec('pull_h', 6), acc('triceps', 5), acc('shoulders', 7), core(8)],
+  },
+  emph_pull: {
+    A: [main('pull_v', 1), sec('pull_h', 2), sec('push_h', 4), acc('hamstrings', 5), acc('biceps', 3), acc('rear_delts', 6), acc('biceps', 8), core(7)],
+  },
+  emph_legs: {
+    A: [main('squat', 1), main('hinge', 2), sec('lunge', 4), acc('calves', 3), sec('pull_v', 5), acc('shoulders', 6), acc('hamstrings', 8), core(7)],
+  },
+  upper: {
+    A: [main('push_h', 1), sec('pull_h', 2), sec('pull_v', 3), sec('push_v', 4), acc('shoulders', 5), acc('biceps', 6), acc('triceps', 7), acc('rear_delts', 8)],
+    B: [main('pull_v', 1), sec('push_h', 2), sec('pull_h', 3), sec('push_v', 4), acc('triceps', 5), acc('biceps', 6), acc('shoulders', 7), acc('chest', 8)],
+  },
+  lower: {
+    A: [main('squat', 1), sec('hinge', 2), sec('lunge', 4), acc('hamstrings', 3), acc('calves', 5), core(6), acc('quads', 7)],
+    B: [main('hinge', 1), sec('squat', 2), acc('hamstrings', 3), acc('calves', 4), acc('glutes', 5), core(6), sec('lunge', 7)],
+  },
+  push: {
+    A: [main('push_h', 1), sec('push_v', 2), sec('push_h', 3), acc('shoulders', 4), acc('chest', 5), acc('triceps', 6), core(7), acc('triceps', 8)],
+    B: [main('push_v', 1), sec('push_h', 2), sec('push_h', 3), acc('triceps', 4), acc('shoulders', 5), acc('chest', 6), core(7), acc('shoulders', 8)],
+  },
+  pull: {
+    A: [main('pull_v', 1), sec('pull_h', 2), sec('pull_v', 3), acc('rear_delts', 4), acc('biceps', 5), core(6), acc('biceps', 7), acc('upper_back', 8)],
+    B: [main('pull_h', 1), sec('pull_v', 2), sec('pull_h', 3), acc('biceps', 4), acc('rear_delts', 5), core(6), acc('lats', 7), acc('biceps', 8)],
+  },
+  legs: {
+    A: [main('squat', 1), sec('hinge', 2), sec('lunge', 3), acc('quads', 4), acc('calves', 5), acc('hamstrings', 6), core(7), acc('glutes', 8)],
+    B: [main('hinge', 1), sec('squat', 2), sec('lunge', 3), acc('hamstrings', 4), acc('calves', 5), acc('glutes', 6), core(7), acc('quads', 8)],
+  },
+};
+
+/** Ali slot dovoli težko obremenitev hrbtenice (le glavni počep in predklon). */
+function spineAllowed(slot: Slot): boolean {
+  if (slot.spine) return slot.spine === 'ok';
+  return slot.role === 'main' && (slot.pattern === 'squat' || slot.pattern === 'hinge');
+}
+
+/** Vaja težko obremeni hrbtenico (v knjižnici označena kot neprimerna pri težavah s križem). */
+export function loadsSpine(ex: Pick<Exercise, 'avoidFor'>): boolean {
+  return ex.avoidFor.includes('lower_back');
+}
+
+export function prescriptionFor(
+  role: Role,
+  ex: Pick<Exercise, 'timed'>,
+  profile: Pick<ProfileInput, 'goal' | 'level'>,
+): Omit<PlannedExerciseDraft, 'exerciseId' | 'order'> {
+  const p = ROLE_PARAMS[profile.goal][role];
+  const [repMin, repMax] = ex.timed ? TIMED_REPS[profile.level] : p.reps;
+  return { sets: p.sets[profile.level], repMin, repMax, restSec: p.restSec };
+}
+
+/** Ocena trajanja ene vaje v minutah. */
+export function exerciseMinutes(role: Role, pe: Pick<PlannedExerciseDraft, 'sets' | 'restSec' | 'repMax'>, timed = false): number {
+  const work = timed ? pe.repMax + 10 : WORK_SEC[role];
+  return (role === 'main' ? RAMP_MIN : 0) + (pe.sets * (work + pe.restSec)) / 60;
+}
+
+/** Ocena trajanja treninga (z ogrevanjem) v minutah. */
+export function estimateMinutes(
+  day: { exercises: (PlannedExerciseDraft & { role?: Role })[] },
+  exById: Map<string, Pick<Exercise, 'timed'>>,
+): number {
+  return (
+    WARMUP_MIN +
+    day.exercises.reduce((n, pe) => n + exerciseMinutes(pe.role ?? 'secondary', pe, !!exById.get(pe.exerciseId)?.timed), 0)
+  );
 }
 
 // ── Korak 4: izbira vaj ──────────────────────────────────────────────────────
@@ -189,15 +275,30 @@ export function isAllowed(ex: Exercise, profile: GearProfile): boolean {
 }
 
 function slotMatches(ex: Exercise, slot: Slot): boolean {
-  if (slot.kind === 'compound') return ex.pattern === slot.pattern;
-  return ex.pattern === 'isolation' && ex.primaryMuscle === slot.muscle;
+  if (slot.role === 'accessory') return ex.pattern === 'isolation' && ex.primaryMuscle === slot.muscle;
+  return ex.pattern === slot.pattern;
 }
 
 const TARGET_DIFFICULTY: Record<Level, number> = { beginner: 1, intermediate: 2, advanced: 3 };
 
+/** Glavne vaje sledijo ravni (napreden → drog), pomožne raje stabilne različice, izolacijske najstabilnejše. */
+function targetDifficulty(role: Role, level: Level): number {
+  const t = TARGET_DIFFICULTY[level];
+  if (role === 'main') return t;
+  if (role === 'secondary') return Math.min(t, 2);
+  return 1;
+}
+
+/** Slot za vajo (za zamenjave). */
+export function slotFor(ex: Exercise): Slot {
+  if (ex.pattern === 'isolation') return { role: 'accessory', muscle: ex.primaryMuscle, prio: 1 };
+  if (ex.pattern === 'core') return { role: 'core', pattern: 'core', prio: 1 };
+  return { role: 'secondary', pattern: ex.pattern, prio: 1, spine: 'ok' };
+}
+
 /**
- * Kandidati za slot: najprej priljubljene, nato po primernosti za raven (stabilnost/zahtevnost),
- * nato po vrstnem redu v knjižnici.
+ * Kandidati za slot: najprej priljubljene, nato (pri `spine: 'low'`) vaje brez težke obremenitve hrbtenice,
+ * nato po primernosti za vlogo in raven, nato po vrstnem redu v knjižnici.
  */
 export function rankCandidates(
   slot: Slot,
@@ -205,15 +306,21 @@ export function rankCandidates(
   profile: ProfileInput,
   favorites: readonly string[] = [],
 ): Exercise[] {
-  const target = TARGET_DIFFICULTY[profile.level];
+  const target = targetDifficulty(slot.role, profile.level);
   const fav = new Set(favorites);
+  const lowSpine = !spineAllowed(slot);
   return exercises
-    .map((ex, idx) => ({ ex, idx, f: fav.has(ex.id) ? 0 : 1 }))
+    .map((ex, idx) => ({
+      ex,
+      idx,
+      f: fav.has(ex.id) ? 0 : 1,
+      sp: lowSpine && loadsSpine(ex) ? 1 : 0,
+      d: Math.abs(ex.difficulty - target),
+      // ob enaki oddaljenosti: glavne vaje raje zahtevnejše (prosti drog), ostale raje stabilnejše
+      tie: slot.role === 'main' ? -ex.difficulty : ex.difficulty,
+    }))
     .filter(({ ex }) => slotMatches(ex, slot) && isAllowed(ex, profile))
-    .sort(
-      (a, b) =>
-        a.f - b.f || Math.abs(a.ex.difficulty - target) - Math.abs(b.ex.difficulty - target) || a.idx - b.idx,
-    )
+    .sort((a, b) => a.sp - b.sp || a.f - b.f || a.d - b.d || a.tie - b.tie || a.idx - b.idx)
     .map(({ ex }) => ex);
 }
 
@@ -223,8 +330,11 @@ function rotate<T>(arr: T[], k: number): T[] {
   return arr.slice(s).concat(arr.slice(0, s));
 }
 
-export function weeksFor(level: Level): number {
-  return level === 'beginner' ? 8 : level === 'intermediate' ? 6 : 4;
+/** Trajanje programa v tednih in razbremenilni (deload) teden na koncu (začetniki ga ne potrebujejo). */
+export function weeksFor(level: Level): { weeks: number; deloadWeek?: number } {
+  if (level === 'beginner') return { weeks: 8 };
+  if (level === 'intermediate') return { weeks: 6, deloadWeek: 6 };
+  return { weeks: 5, deloadWeek: 5 };
 }
 
 export interface GenerateOptions {
@@ -241,58 +351,72 @@ export function generateProgram(
 ): ProgramDraft {
   const variant = options.variant ?? 0;
   const fav = new Set(options.favorites ?? []);
-  const params = GOAL_PARAMS[profile.goal];
   const plan = chooseSplit(profile.daysPerWeek);
-  const count = exerciseCount(profile.sessionMinutes, profile.level);
-  const advanced = profile.level === 'advanced';
-  const compoundSets = advanced ? params.sets[1] : params.sets[0];
-  const isolationSets = Math.min(compoundSets, 3);
-
-  // Vaje, uporabljene kjerkoli v programu – A/B dnevi naj se ne ponavljajo.
+  const budget = profile.sessionMinutes;
+  // Vaje, uporabljene kjerkoli v programu – enaki vzorci na različnih dneh dobijo različne vaje.
   const usedInProgram = new Set<string>();
 
   const days = plan.days.map((d, dayIdx) => {
-    const slots = trimSlots(DAY_SLOTS[d.dayType][d.variant], count);
+    const template = DAY_TEMPLATES[d.dayType][d.variant] ?? DAY_TEMPLATES[d.dayType].A ?? [];
     const usedInDay = new Set<string>();
-    const planned: PlannedExerciseDraft[] = [];
+    const chosen: { pos: number; pe: Omit<PlannedExerciseDraft, 'order'> }[] = [];
+    let minutes = WARMUP_MIN;
 
-    slots.forEach((slot, slotIdx) => {
+    // Izbira po prioriteti: kar ne gre v čas, odpade (ali dobi serijo manj).
+    const byPrio = template.map((slot, pos) => ({ slot, pos })).sort((a, b) => a.slot.prio - b.slot.prio || a.pos - b.pos);
+    for (const { slot, pos } of byPrio) {
       const ranked = rankCandidates(slot, exercises, profile, options.favorites);
-      if (ranked.length === 0) return;
-      // variant zamakne le znotraj najboljše skupine (priljubljenost + primernost), da ostane izbira smiselna
-      const groupKey = (e: Exercise) =>
-        `${fav.has(e.id) ? 0 : 1}:${Math.abs(e.difficulty - TARGET_DIFFICULTY[profile.level])}`;
-      const top = ranked.filter((e) => groupKey(e) === groupKey(ranked[0]));
-      const ordered = [...rotate(top, variant + (variant ? dayIdx + slotIdx : 0)), ...ranked.slice(top.length)];
+      if (ranked.length === 0) continue;
+      // variant zamakne le znotraj najboljše skupine, da ostane izbira smiselna
+      const t = targetDifficulty(slot.role, profile.level);
+      const lowSpine = !spineAllowed(slot);
+      const key = (e: Exercise) =>
+        `${lowSpine && loadsSpine(e) ? 1 : 0}:${fav.has(e.id) ? 0 : 1}:${Math.abs(e.difficulty - t)}:${e.difficulty}`;
+      const top = ranked.filter((e) => key(e) === key(ranked[0]));
+      const ordered = [...rotate(top, variant + (variant ? dayIdx + pos : 0)), ...ranked.slice(top.length)];
       const pick =
-        ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ??
-        ordered.find((e) => !usedInDay.has(e.id));
-      if (!pick) return;
+        ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ?? ordered.find((e) => !usedInDay.has(e.id));
+      if (!pick) continue;
+
+      const pe = { exerciseId: pick.id, ...prescriptionFor(slot.role, pick, profile) };
+      let cost = exerciseMinutes(slot.role, pe, !!pick.timed);
+      const first = chosen.length === 0;
+      if (!first && minutes + cost > budget) {
+        // poskusi s serijo manj (ne pod 2)
+        if (pe.sets > 2) {
+          const fewer = { ...pe, sets: pe.sets - 1 };
+          const c2 = exerciseMinutes(slot.role, fewer, !!pick.timed);
+          if (minutes + c2 <= budget) {
+            pe.sets = fewer.sets;
+            cost = c2;
+          } else continue;
+        } else continue;
+      }
+      minutes += cost;
       usedInProgram.add(pick.id);
       usedInDay.add(pick.id);
+      chosen.push({ pos, pe });
+    }
 
-      const isCompound = pick.type === 'compound';
-      const [repMin, repMax] = isCompound ? params.compoundReps : params.isolationReps;
-      planned.push({
-        exerciseId: pick.id,
-        order: planned.length,
-        sets: isCompound ? compoundSets : isolationSets,
-        repMin,
-        repMax,
-        restSec: isCompound ? params.restSec[1] : params.restSec[0],
-      });
-    });
-
+    const planned: PlannedExerciseDraft[] = chosen
+      .sort((a, b) => a.pos - b.pos)
+      .map((c, i) => ({ ...c.pe, order: i }));
     return { order: dayIdx, name: d.name, dayType: d.dayType, exercises: planned };
   });
 
-  const weeks = weeksFor(profile.level);
+  const { weeks, deloadWeek } = weeksFor(profile.level);
   return {
     name: `${SPLIT_LABEL[plan.split]}, ${plan.days.length} dni, ${weeks} tednov`,
     split: plan.split,
     weeks,
+    ...(deloadWeek ? { deloadWeek } : {}),
     days,
   };
+}
+
+/** Vloga vaje glede na tip: izolacijska → accessory, trup → core, sicer pomožna osnovna. */
+export function roleOf(ex: Pick<Exercise, 'pattern'>): Role {
+  return ex.pattern === 'isolation' ? 'accessory' : ex.pattern === 'core' ? 'core' : 'secondary';
 }
 
 /** Serije, ponovitve in počitek za vajo, ki jo uporabnik doda sam (enaka pravila kot generator). */
@@ -300,16 +424,7 @@ export function plannedFor(
   ex: Exercise,
   profile: Pick<ProfileInput, 'goal' | 'level'>,
 ): Omit<PlannedExerciseDraft, 'exerciseId' | 'order'> {
-  const params = GOAL_PARAMS[profile.goal];
-  const compoundSets = profile.level === 'advanced' ? params.sets[1] : params.sets[0];
-  const isCompound = ex.type === 'compound';
-  const [repMin, repMax] = isCompound ? params.compoundReps : params.isolationReps;
-  return {
-    sets: isCompound ? compoundSets : Math.min(compoundSets, 3),
-    repMin,
-    repMax,
-    restSec: isCompound ? params.restSec[1] : params.restSec[0],
-  };
+  return prescriptionFor(roleOf(ex), ex, profile);
 }
 
 /** Uredi seznam vaj tako, da so priljubljene na vrhu (sicer ohrani vrstni red). */
@@ -326,10 +441,7 @@ export function findAlternatives(
   exclude: string[] = [],
   favorites: readonly string[] = [],
 ): Exercise[] {
-  const slot: Slot =
-    exercise.pattern === 'isolation'
-      ? { kind: 'isolation', muscle: exercise.primaryMuscle }
-      : { kind: 'compound', pattern: exercise.pattern };
+  const slot = slotFor(exercise);
   const skip = new Set([exercise.id, ...exclude]);
   const byId = new Map(exercises.map((e) => [e.id, e]));
   const listed = exercise.alternatives

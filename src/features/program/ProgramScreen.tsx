@@ -4,6 +4,7 @@ import { ExercisePicker } from '../../components/ExercisePicker';
 import { Icon } from '../../components/Icon';
 import { Screen, SettingsLink } from '../../components/Screen';
 import { Sheet } from '../../components/Sheet';
+import { programWeek } from '../../domain/schedule';
 import { label } from '../../i18n';
 import { useApp } from '../../store/app';
 import { ExerciseInfo } from '../library/ExerciseInfo';
@@ -32,7 +33,7 @@ export function ProgramScreen() {
     );
   }
 
-  const week = Math.floor((Date.now() - new Date(program.startDate + 'T00:00:00').getTime()) / (7 * 864e5)) + 1;
+  const week = programWeek(program.startDate);
   const gi = program.generatorInput;
 
   return (

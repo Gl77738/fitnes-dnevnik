@@ -67,8 +67,8 @@ export type Muscle =
   | 'calves'
   | 'abs'
   | 'lower_back';
-export type Split = 'full_body' | 'upper_lower' | 'ul_ppl' | 'ppl';
-export type DayType = 'full' | 'upper' | 'lower' | 'push' | 'pull' | 'legs';
+export type Split = 'full_body' | 'full_emphasis' | 'upper_lower' | 'ul_ppl' | 'ppl';
+export type DayType = 'full' | 'emph_push' | 'emph_pull' | 'emph_legs' | 'upper' | 'lower' | 'push' | 'pull' | 'legs';
 export type Unit = 'kg' | 'lb';
 
 export interface Entity {
@@ -115,6 +115,8 @@ export interface Exercise {
   avoidFor: Limitation[];
   instructions: string;
   alternatives: string[];
+  /** Vaja se meri v sekundah (deska …): ponovitve pomenijo sekunde. */
+  timed?: boolean;
   /** Slike izvedbe: [začetni položaj, končni položaj] (relativne poti). */
   images?: string[];
   /** Slika prikazuje podoben gib, ne točno te različice. */
@@ -142,6 +144,8 @@ export interface ProgramDraft {
   name: string;
   split: Split;
   weeks: number;
+  /** Razbremenilni teden (polovica serij, ista teža). */
+  deloadWeek?: number;
   days: ProgramDayDraft[];
 }
 
@@ -153,6 +157,7 @@ export interface Program extends Entity {
   startDate: string; // YYYY-MM-DD
   isActive: boolean;
   generatorInput: ProfileInput;
+  deloadWeek?: number;
   /** Indeks naslednjega dneva v programu (premakne se ob zaključku ali preskoku). */
   nextDayIndex?: number;
 }
@@ -180,6 +185,8 @@ export interface Workout extends Entity {
   startedAt: string;
   finishedAt?: string | null;
   notes?: string;
+  /** Trening v razbremenilnem tednu. */
+  deload?: boolean;
   /** Vrstni red vaj na treningu (vključno z zamenjavami). */
   plan?: { plannedExerciseId?: string; exerciseId: string }[];
 }

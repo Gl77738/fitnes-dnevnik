@@ -137,6 +137,7 @@ export const useApp = create<AppState>((set, get) => ({
       name: draft.program.name,
       split: draft.program.split,
       weeks: draft.program.weeks,
+      ...(draft.program.deloadWeek ? { deloadWeek: draft.program.deloadWeek } : {}),
       startDate: todayISO(),
       isActive: true,
       generatorInput: draft.profile,

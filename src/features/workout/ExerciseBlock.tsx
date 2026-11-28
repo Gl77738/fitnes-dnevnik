@@ -63,7 +63,7 @@ export function ExerciseBlock({ entry, ex, unit, onSwap, onInfo }: Props) {
             {done > 0 && done >= entry.sets.length && <Icon name="check" size={20} className="shrink-0 text-ok" />}
           </span>
           <span className="block text-sm text-muted">
-            {p ? `${p.sets} × ${p.repMin}–${p.repMax}` : ''}
+            {p ? `${entry.sets.length} × ${p.repMin}–${p.repMax}${ex?.timed ? ' s' : ''}` : ''}
             {!entry.planned ? ' · dodatna' : ''}
             {p ? ` · počitek ${fmtRest(p.restSec)}` : ''}
             {ex ? ` · ${label('muscle', ex.primaryMuscle)}` : ''}
@@ -81,13 +81,14 @@ export function ExerciseBlock({ entry, ex, unit, onSwap, onInfo }: Props) {
             <span className="num text-base font-semibold">
               {prev[0].weight > 0 ? `${fmtNum(prev[0].weight, 2)} ${unit} × ` : ''}
               {prev.map((s) => s.reps).join(' · ')}
+              {ex?.timed ? ' s' : ''}
             </span>
           ) : (
             <span className="text-muted">še ni podatkov</span>
           )}
         </p>
         <p className={sug.reason === 'increase' ? 'text-ok' : sug.reason === 'decrease' ? 'text-warn' : 'text-muted'}>
-          {label('reason', sug.reason)}
+          {ex?.timed && sug.reason === 'first' ? 'Prvič: zadrži, kolikor zmoreš s pravilno držo' : label('reason', sug.reason)}
           {sug.weight !== null && sug.reason !== 'first' && sug.weight > 0 && (
             <span className="num ml-1 text-base font-semibold">
               → {fmtNum(sug.weight, 2)} {unit} × {sug.reps}
@@ -107,6 +108,7 @@ export function ExerciseBlock({ entry, ex, unit, onSwap, onInfo }: Props) {
             completed={s.completed}
             previous={prev && prev.length > 0 ? (prev[i] ?? null) : undefined}
             unit={unit}
+            repsUnit={ex?.timed ? 's' : 'pon.'}
             weightStep={weightStep}
             onWeight={(v) => updateSet(entry.key, i, { weight: v })}
             onReps={(v) => updateSet(entry.key, i, { reps: v })}

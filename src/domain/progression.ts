@@ -24,7 +24,7 @@ export interface ProgressionOptions {
   rounding?: number;
 }
 
-export type ProgressionReason = 'first' | 'increase' | 'decrease' | 'repeat';
+export type ProgressionReason = 'first' | 'increase' | 'decrease' | 'repeat' | 'deload';
 
 export interface Suggestion {
   weight: number | null; // null = uporabnik vnese prvič

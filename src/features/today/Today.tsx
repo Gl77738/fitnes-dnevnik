@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { Screen, SettingsLink, StickyAction } from '../../components/Screen';
+import { isDeloadWeek, programWeek } from '../../domain/schedule';
 import { fmtDate, fmtDuration, plural, weekStart } from '../../lib/format';
 import { useApp } from '../../store/app';
 import { useWorkout } from '../../store/workout';
@@ -24,8 +25,9 @@ export function Today() {
   const last = finished[0];
   const ws = weekStart().getTime();
   const thisWeek = finished.filter((w) => new Date(w.startedAt).getTime() >= ws).length;
-  const week = Math.floor((Date.now() - new Date(program.startDate + 'T00:00:00').getTime()) / (7 * 864e5)) + 1;
+  const week = programWeek(program.startDate);
   const expired = week > program.weeks;
+  const deload = isDeloadWeek(program);
 
   const begin = async () => {
     setBusy(true);
@@ -45,7 +47,11 @@ export function Today() {
   return (
     <Screen
       title="Danes"
-      eyebrow={expired ? `Program končan (${program.weeks} tednov)` : `Teden ${week} od ${program.weeks}`}
+      eyebrow={
+        expired
+          ? `Program končan (${program.weeks} tednov)`
+          : `Teden ${week} od ${program.weeks}${deload ? ' · razbremenilni' : ''}`
+      }
       actions={<SettingsLink />}
       bottom="both"
     >
@@ -58,6 +64,15 @@ export function Today() {
               <Link to="/onboarding" className="btn-ghost mt-3 w-full">
                 Nov program
               </Link>
+            </div>
+          )}
+          {deload && !expired && (
+            <div className="card border border-ok/50 p-4">
+              <p className="font-semibold">Razbremenilni teden</p>
+              <p className="mt-1 text-sm text-muted">
+                Ta teden naredi polovico serij z enako težo kot zadnjič in brez odpovedi. Telo si opomore, moč pa ostane. Naslednji
+                teden začneš nov program.
+              </p>
             </div>
           )}
           {resuming && (

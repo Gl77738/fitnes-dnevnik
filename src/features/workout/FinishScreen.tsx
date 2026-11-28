@@ -31,7 +31,7 @@ export function FinishScreen() {
           [sNow, ...e.history],
           { upperStep: unit === 'lb' ? 5 : 2.5, lowerStep: unit === 'lb' ? 10 : 5, rounding: unit === 'lb' ? 5 : 2.5 },
         );
-        return { id: e.exerciseId, name: ex?.name ?? e.exerciseId, sug };
+        return { id: e.exerciseId, name: ex?.name ?? e.exerciseId, sug, timed: !!ex?.timed };
       });
     return {
       sets: current.filter((s) => s.completed).length,
@@ -93,7 +93,7 @@ export function FinishScreen() {
               <li key={n.id} className="flex min-h-[52px] items-center gap-3 px-4 py-2">
                 <span className="min-w-0 flex-1 truncate">{n.name}</span>
                 <span className={`num text-lg font-semibold ${n.sug.reason === 'increase' ? 'text-ok' : n.sug.reason === 'decrease' ? 'text-warn' : ''}`}>
-                  {n.sug.weight ? `${fmtNum(n.sug.weight, 2)} ${unit} × ${n.sug.reps}` : `${n.sug.reps} pon.`}
+                  {n.sug.weight ? `${fmtNum(n.sug.weight, 2)} ${unit} × ${n.sug.reps}` : `${n.sug.reps} ${n.timed ? 's' : 'pon.'}`}
                 </span>
               </li>
             ))}

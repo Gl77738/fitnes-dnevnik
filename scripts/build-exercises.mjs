@@ -5,9 +5,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const SRC = `
 back-squat|Počep z drogom|quads|glutes,hamstrings,lower_back|barbell|c|squat|1|3|knee,lower_back|Drog na zgornjem delu hrbta, stopala v širini ramen. Spusti boke nazaj in navzdol do vzporednice, kolena sledijo prstom, nato se potisni navzgor skozi cela stopala.
 front-squat|Sprednji počep|quads|glutes,abs|barbell|c|squat|1|3|knee,wrist|Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.
+leg-press|Nožna preša|quads|glutes,hamstrings|machine|c|squat|1|1|knee|Stopala v sredini plošče v širini bokov. Spuščaj, dokler spodnji del hrbta ostane na naslonjalu, nato potisni brez zaklepanja kolen.
 goblet-squat|Goblet počep z ročko|quads|glutes,abs|dumbbell|c|squat|1|1|knee|Ročko drži navpično pred prsmi. Spusti se med kolena s pokončnim trupom, komolci gredo med kolena, nato vstani.
 kb-goblet-squat|Goblet počep s kettlebellom|quads|glutes,abs|kettlebell|c|squat|1|1|knee|Kettlebell drži za ročaj pred prsmi. Spusti se globoko, hrbet raven, in se potisni navzgor.
-leg-press|Nožna preša|quads|glutes,hamstrings|machine|c|squat|1|1|knee|Stopala v sredini plošče v širini bokov. Spuščaj, dokler spodnji del hrbta ostane na naslonjalu, nato potisni brez zaklepanja kolen.
 hack-squat|Hack počep|quads|glutes|machine|c|squat|1|2|knee|Hrbet ob naslonjalu, stopala na sredini. Spusti se nadzorovano do globine, ki jo kolena prenesejo, in potisni nazaj.
 smith-squat|Počep na Smith stroju|quads|glutes|machine|c|squat|1|1|knee|Drog na hrbtu, stopala rahlo pred drogom. Spusti se do vzporednice in vstani, trup napet.
 bw-squat|Počep z lastno težo|quads|glutes|bodyweight|c|squat|1|1|knee|Roke iztegnjene naprej, stopala v širini ramen. Spusti boke do vzporednice in vstani, pete ostanejo na tleh.
@@ -60,10 +60,10 @@ band-row|Veslanje z elastiko|upper_back|lats,biceps|band|c|pull_h|0|1||Elastika 
 kb-row|Veslanje s kettlebellom|lats|upper_back,biceps|kettlebell|c|pull_h|0|1||Opora z eno roko, kettlebell povleci proti boku in ga počasi spusti.
 pull-up|Zgibi|lats|biceps,upper_back|pullup_bar|c|pull_v|0|3||Primi drog nekoliko širše od ramen z dlanmi stran od sebe. Povleci se, dokler brada ni nad drogom, in se spusti do iztegnjenih rok.
 chin-up|Zgibi s podprijemom|lats|biceps|pullup_bar|c|pull_v|0|3||Dlani obrnjene proti sebi v širini ramen. Povleci se do brade nad drogom in se počasi spusti.
-band-pull-up|Zgibi z elastiko|lats|biceps,upper_back|pullup_bar|c|pull_v|0|2||Elastiko zavij čez drog in vanjo postavi koleno ali stopalo. Izvedi zgib s pomočjo elastike.
 lat-pulldown|Poteg na škripcu do prsi|lats|biceps,upper_back|cable|c|pull_v|0|1||Primi drog širše od ramen, povleci ga do zgornjega dela prsi s prsmi naprej in ga počasi vrni.
 close-grip-pulldown|Ozki poteg na škripcu|lats|biceps|cable|c|pull_v|0|1||Ozek ročaj z dlanmi druga proti drugi. Povleci do prsi, komolci ob telesu.
 assisted-pull-up|Zgibi s pomočjo stroja|lats|biceps,upper_back|machine|c|pull_v|0|1||Koleni na blazini stroja, ki odšteje del teže. Povleci se nad drog in se počasi spusti.
+band-pull-up|Zgibi z elastiko|lats|biceps,upper_back|pullup_bar|c|pull_v|0|1||Elastiko zavij čez drog in vanjo postavi koleno ali stopalo. Izvedi zgib s pomočjo elastike.
 band-pulldown|Poteg z elastiko navzdol|lats|biceps|band|c|pull_v|0|1||Elastika pritrjena visoko. Klečé povleci ročaja navzdol do ramen in stisni lopatice navzdol.
 plank|Deska|abs|lower_back,shoulders|bodyweight|c|core|0|1||Podlakti pod rameni, telo v ravni črti od glave do pet. Stisni trebuh in zadnjico. Ponovitve = sekunde/5.
 side-plank|Stranska deska|abs|glutes|bodyweight|c|core|0|1||Na podlakti in boku stopal, boki dvignjeni v ravni črti. Zadrži, nato zamenjaj stran.
@@ -158,9 +158,15 @@ const NEEDS_RACK = ['back-squat', 'front-squat', 'bench-press', 'incline-bench-p
 const NEEDS_BENCH = ['bench-press', 'incline-bench-press', 'db-bench-press', 'incline-db-press', 'hip-thrust', 'db-hip-thrust', 'skull-crusher', 'db-fly', 'db-leg-curl'];
 const OVERRIDE = {
   dips: [['dip_station']],
+  'band-pull-up': [['pullup_bar'], ['band']],
   'hanging-knee-raise': [['pullup_bar', 'wall_bars']],
 };
+const TIMED = ['plank', 'side-plank', 'hollow-hold'];
 for (const e of list) {
+  if (TIMED.includes(e.id)) {
+    e.timed = true;
+    e.instructions = e.instructions.replace(/ Ponovitve = sekunde\/5\./, '');
+  }
   let req = OVERRIDE[e.id] ?? BASE_REQ[e.equipment].map((g) => [...g]);
   if (NEEDS_RACK.includes(e.id)) req.push(['rack']);
   if (NEEDS_BENCH.includes(e.id)) req.push(['bench']);

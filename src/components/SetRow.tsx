@@ -11,6 +11,8 @@ interface Props {
   /** Ista serija na zadnjem treningu te vaje. */
   previous?: { weight: number; reps: number } | null;
   unit: string;
+  /** Enota ponovitev: »pon.« ali »s« (vaje na čas). */
+  repsUnit?: string;
   weightStep: number;
   onWeight: (v: number | null) => void;
   onReps: (v: number) => void;
@@ -70,7 +72,8 @@ export function SetRow(p: Props) {
       >
         <span className="num self-center text-center text-xl font-semibold text-muted">{p.setNumber}</span>
         <div className="grid min-w-0 gap-1.5 md:contents">
-        <PrevLine prev={p.previous} weight={p.weight} reps={p.reps} unit={p.unit} />
+        <PrevLine prev={p.previous} weight={p.weight} reps={p.reps} unit={p.unit} repsUnit={p.repsUnit ?? 'pon.'} />
+        {p.repsUnit !== 's' && (
         <NumberStepper
           id={`${p.idBase}-w`}
           label={`Teža, serija ${p.setNumber}`}
@@ -81,12 +84,13 @@ export function SetRow(p: Props) {
           placeholder="teža"
           onChange={p.onWeight}
         />
+        )}
         <NumberStepper
           id={`${p.idBase}-r`}
           label={`Ponovitve, serija ${p.setNumber}`}
           value={p.reps}
-          step={1}
-          unit="pon."
+          step={p.repsUnit === 's' ? 5 : 1}
+          unit={p.repsUnit ?? 'pon.'}
           onChange={(v) => p.onReps(v ?? 0)}
         />
         </div>
@@ -106,7 +110,19 @@ export function SetRow(p: Props) {
   );
 }
 
-function PrevLine({ prev, weight, reps, unit }: { prev?: { weight: number; reps: number } | null; weight: number | null; reps: number; unit: string }) {
+function PrevLine({
+  prev,
+  weight,
+  reps,
+  unit,
+  repsUnit,
+}: {
+  prev?: { weight: number; reps: number } | null;
+  weight: number | null;
+  reps: number;
+  unit: string;
+  repsUnit: string;
+}) {
   if (prev === undefined) return null; // vaja še ni bila opravljena
   if (!prev) {
     return <p className="-mb-0.5 px-1 text-xs text-muted md:col-span-2 md:-mb-1">Zadnjič: brez te serije</p>;
@@ -116,7 +132,7 @@ function PrevLine({ prev, weight, reps, unit }: { prev?: { weight: number; reps:
     <p className="-mb-0.5 flex items-baseline gap-1.5 px-1 text-xs text-muted md:order-first md:col-span-2 md:-mb-1">
       <span>Zadnjič:</span>
       <span className="num text-sm font-semibold text-fg/80">
-        {prev.weight > 0 ? `${fmt(prev.weight)} ${unit} × ${prev.reps}` : `${prev.reps} pon.`}
+        {prev.weight > 0 ? `${fmt(prev.weight)} ${unit} × ${prev.reps}${repsUnit === 's' ? ' s' : ''}` : `${prev.reps} ${repsUnit}`}
       </span>
       <span
         className={c > 0 ? 'text-ok' : c < 0 ? 'text-warn' : ''}

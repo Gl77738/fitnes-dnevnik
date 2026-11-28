@@ -96,7 +96,8 @@
     "first": "Prvič: izberi lahko težo, 2–3 ponovitve v rezervi",
     "increase": "Vse serije na vrhu razpona: povečaj težo",
     "decrease": "Dvakrat pod razponom: teža −10 %",
-    "repeat": "Ista teža, poskusi več ponovitev"
+    "repeat": "Ista teža, poskusi več ponovitev",
+    "deload": "Razbremenilni teden: polovica serij, ista teža, brez odpovedi"
   },
   "gear": {
     "dumbbell": "Ročke",

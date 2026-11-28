@@ -20,8 +20,8 @@
     "instructions": "Drog na zgornjem delu hrbta, stopala v širini ramen. Spusti boke nazaj in navzdol do vzporednice, kolena sledijo prstom, nato se potisni navzgor skozi cela stopala.",
     "alternatives": [
       "hack-squat",
-      "goblet-squat",
-      "kb-goblet-squat"
+      "leg-press",
+      "goblet-squat"
     ],
     "requires": [
       [
@@ -56,8 +56,8 @@
     "instructions": "Drog na sprednjem delu ramen, komolci visoko. Trup ostane pokončen, spusti se globoko in vstani skozi pete.",
     "alternatives": [
       "hack-squat",
-      "goblet-squat",
-      "kb-goblet-squat"
+      "leg-press",
+      "goblet-squat"
     ],
     "requires": [
       [
@@ -71,71 +71,6 @@
       "img/ex/front-squat-0.jpg",
       "img/ex/front-squat-1.jpg"
     ]
-  },
-  {
-    "id": "goblet-squat",
-    "name": "Goblet počep z ročko",
-    "primaryMuscle": "quads",
-    "secondaryMuscles": [
-      "glutes",
-      "abs"
-    ],
-    "equipment": "dumbbell",
-    "type": "compound",
-    "pattern": "squat",
-    "isLower": true,
-    "difficulty": 1,
-    "avoidFor": [
-      "knee"
-    ],
-    "instructions": "Ročko drži navpično pred prsmi. Spusti se med kolena s pokončnim trupom, komolci gredo med kolena, nato vstani.",
-    "alternatives": [
-      "kb-goblet-squat",
-      "leg-press",
-      "smith-squat"
-    ],
-    "requires": [
-      [
-        "dumbbell"
-      ]
-    ],
-    "images": [
-      "img/ex/goblet-squat-0.jpg",
-      "img/ex/goblet-squat-1.jpg"
-    ]
-  },
-  {
-    "id": "kb-goblet-squat",
-    "name": "Goblet počep s kettlebellom",
-    "primaryMuscle": "quads",
-    "secondaryMuscles": [
-      "glutes",
-      "abs"
-    ],
-    "equipment": "kettlebell",
-    "type": "compound",
-    "pattern": "squat",
-    "isLower": true,
-    "difficulty": 1,
-    "avoidFor": [
-      "knee"
-    ],
-    "instructions": "Kettlebell drži za ročaj pred prsmi. Spusti se globoko, hrbet raven, in se potisni navzgor.",
-    "alternatives": [
-      "goblet-squat",
-      "leg-press",
-      "smith-squat"
-    ],
-    "requires": [
-      [
-        "kettlebell"
-      ]
-    ],
-    "images": [
-      "img/ex/kb-goblet-squat-0.jpg",
-      "img/ex/kb-goblet-squat-1.jpg"
-    ],
-    "imageApprox": true
   },
   {
     "id": "leg-press",
@@ -168,6 +103,71 @@
       "img/ex/leg-press-0.jpg",
       "img/ex/leg-press-1.jpg"
     ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet počep z ročko",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "dumbbell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Ročko drži navpično pred prsmi. Spusti se med kolena s pokončnim trupom, komolci gredo med kolena, nato vstani.",
+    "alternatives": [
+      "leg-press",
+      "kb-goblet-squat",
+      "smith-squat"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "images": [
+      "img/ex/goblet-squat-0.jpg",
+      "img/ex/goblet-squat-1.jpg"
+    ]
+  },
+  {
+    "id": "kb-goblet-squat",
+    "name": "Goblet počep s kettlebellom",
+    "primaryMuscle": "quads",
+    "secondaryMuscles": [
+      "glutes",
+      "abs"
+    ],
+    "equipment": "kettlebell",
+    "type": "compound",
+    "pattern": "squat",
+    "isLower": true,
+    "difficulty": 1,
+    "avoidFor": [
+      "knee"
+    ],
+    "instructions": "Kettlebell drži za ročaj pred prsmi. Spusti se globoko, hrbet raven, in se potisni navzgor.",
+    "alternatives": [
+      "leg-press",
+      "goblet-squat",
+      "smith-squat"
+    ],
+    "requires": [
+      [
+        "kettlebell"
+      ]
+    ],
+    "images": [
+      "img/ex/kb-goblet-squat-0.jpg",
+      "img/ex/kb-goblet-squat-1.jpg"
+    ],
+    "imageApprox": true
   },
   {
     "id": "hack-squat",
@@ -248,9 +248,9 @@
     ],
     "instructions": "Roke iztegnjene naprej, stopala v širini ramen. Spusti boke do vzporednice in vstani, pete ostanejo na tleh.",
     "alternatives": [
+      "leg-press",
       "goblet-squat",
-      "kb-goblet-squat",
-      "leg-press"
+      "kb-goblet-squat"
     ],
     "requires": [],
     "images": [
@@ -275,9 +275,9 @@
     ],
     "instructions": "Stoj na elastiki, konca drži pri ramenih. Spusti se v počep in se potisni navzgor proti uporu elastike.",
     "alternatives": [
+      "leg-press",
       "goblet-squat",
-      "kb-goblet-squat",
-      "leg-press"
+      "kb-goblet-squat"
     ],
     "requires": [
       [
@@ -1791,36 +1791,6 @@
     ]
   },
   {
-    "id": "band-pull-up",
-    "name": "Zgibi z elastiko",
-    "primaryMuscle": "lats",
-    "secondaryMuscles": [
-      "biceps",
-      "upper_back"
-    ],
-    "equipment": "pullup_bar",
-    "type": "compound",
-    "pattern": "pull_v",
-    "isLower": false,
-    "difficulty": 2,
-    "avoidFor": [],
-    "instructions": "Elastiko zavij čez drog in vanjo postavi koleno ali stopalo. Izvedi zgib s pomočjo elastike.",
-    "alternatives": [
-      "lat-pulldown",
-      "close-grip-pulldown",
-      "assisted-pull-up"
-    ],
-    "requires": [
-      [
-        "pullup_bar"
-      ]
-    ],
-    "images": [
-      "img/ex/band-pull-up-0.jpg",
-      "img/ex/band-pull-up-1.jpg"
-    ]
-  },
-  {
     "id": "lat-pulldown",
     "name": "Poteg na škripcu do prsi",
     "primaryMuscle": "lats",
@@ -1837,8 +1807,8 @@
     "instructions": "Primi drog širše od ramen, povleci ga do zgornjega dela prsi s prsmi naprej in ga počasi vrni.",
     "alternatives": [
       "assisted-pull-up",
-      "band-pulldown",
-      "band-pull-up"
+      "band-pull-up",
+      "band-pulldown"
     ],
     "requires": [
       [
@@ -1866,8 +1836,8 @@
     "instructions": "Ozek ročaj z dlanmi druga proti drugi. Povleci do prsi, komolci ob telesu.",
     "alternatives": [
       "assisted-pull-up",
-      "band-pulldown",
-      "band-pull-up"
+      "band-pull-up",
+      "band-pulldown"
     ],
     "requires": [
       [
@@ -1897,7 +1867,7 @@
     "alternatives": [
       "lat-pulldown",
       "close-grip-pulldown",
-      "band-pulldown"
+      "band-pull-up"
     ],
     "requires": [
       [
@@ -1909,6 +1879,39 @@
       "img/ex/assisted-pull-up-1.jpg"
     ],
     "imageApprox": true
+  },
+  {
+    "id": "band-pull-up",
+    "name": "Zgibi z elastiko",
+    "primaryMuscle": "lats",
+    "secondaryMuscles": [
+      "biceps",
+      "upper_back"
+    ],
+    "equipment": "pullup_bar",
+    "type": "compound",
+    "pattern": "pull_v",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Elastiko zavij čez drog in vanjo postavi koleno ali stopalo. Izvedi zgib s pomočjo elastike.",
+    "alternatives": [
+      "lat-pulldown",
+      "close-grip-pulldown",
+      "assisted-pull-up"
+    ],
+    "requires": [
+      [
+        "pullup_bar"
+      ],
+      [
+        "band"
+      ]
+    ],
+    "images": [
+      "img/ex/band-pull-up-0.jpg",
+      "img/ex/band-pull-up-1.jpg"
+    ]
   },
   {
     "id": "band-pulldown",
@@ -1954,12 +1957,13 @@
     "isLower": false,
     "difficulty": 1,
     "avoidFor": [],
-    "instructions": "Podlakti pod rameni, telo v ravni črti od glave do pet. Stisni trebuh in zadnjico. Ponovitve = sekunde/5.",
+    "instructions": "Podlakti pod rameni, telo v ravni črti od glave do pet. Stisni trebuh in zadnjico.",
     "alternatives": [
       "cable-crunch",
       "pallof-press",
       "farmer-carry"
     ],
+    "timed": true,
     "requires": [],
     "images": [
       "img/ex/plank-0.jpg",
@@ -1985,6 +1989,7 @@
       "pallof-press",
       "farmer-carry"
     ],
+    "timed": true,
     "requires": [],
     "images": [
       "img/ex/side-plank-0.jpg",
@@ -2053,6 +2058,7 @@
       "cable-crunch",
       "pallof-press"
     ],
+    "timed": true,
     "requires": []
   },
   {
