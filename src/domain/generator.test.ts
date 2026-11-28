@@ -133,6 +133,84 @@ describe('3 dni: celo telo s poudarki (izkušen, mišična masa, 60 min)', () =>
   });
 });
 
+describe('vse razdelitve: pokritost mišic (mišična masa, 60 min)', () => {
+  const groups: Record<string, Muscle[]> = {
+    prsi: ['chest'],
+    hrbet: ['lats', 'upper_back'],
+    ramena: ['shoulders', 'rear_delts'],
+    biceps: ['biceps'],
+    triceps: ['triceps'],
+    kvadricepsi: ['quads'],
+    'zadnja loža in zadnjica': ['hamstrings', 'glutes'],
+    meča: ['calves'],
+  };
+  const sum = (v: Partial<Record<Muscle, number>>, ms: Muscle[]) => ms.reduce((n, m) => n + (v[m] ?? 0), 0);
+  // najmanj neposrednih serij na teden; pri 2 dneh je obseg nujno manjši
+  const MIN: Record<number, Record<string, number>> = {
+    2: { prsi: 6, hrbet: 6, ramena: 3, biceps: 3, triceps: 3, kvadricepsi: 6, 'zadnja loža in zadnjica': 6, meča: 2 },
+    3: { prsi: 9, hrbet: 9, ramena: 6, biceps: 3, triceps: 3, kvadricepsi: 9, 'zadnja loža in zadnjica': 6, meča: 3 },
+    4: { prsi: 9, hrbet: 9, ramena: 6, biceps: 3, triceps: 3, kvadricepsi: 9, 'zadnja loža in zadnjica': 9, meča: 3 },
+    5: { prsi: 9, hrbet: 9, ramena: 6, biceps: 6, triceps: 6, kvadricepsi: 9, 'zadnja loža in zadnjica': 9, meča: 3 },
+    6: { prsi: 12, hrbet: 12, ramena: 9, biceps: 6, triceps: 6, kvadricepsi: 12, 'zadnja loža in zadnjica': 12, meča: 3 },
+  };
+
+  for (const level of ['intermediate', 'advanced'] as Level[])
+    for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const p = generateProgram({ ...base, level, daysPerWeek }, exercises);
+      const v = weeklySets(p);
+
+      it(`${daysPerWeek} dni (${level}): vsaka skupina ima dovolj serij in ne preveč`, () => {
+        for (const [g, ms] of Object.entries(groups)) {
+          expect(sum(v, ms), `${g}`).toBeGreaterThanOrEqual(MIN[daysPerWeek][g]);
+          expect(sum(v, ms), `${g} preveč`).toBeLessThanOrEqual(24);
+        }
+      });
+
+      it(`${daysPerWeek} dni (${level}): večje skupine delajo vsaj 2 dni na teden`, () => {
+        for (const m of ['chest', 'lats', 'quads', 'hamstrings', 'shoulders'] as Muscle[])
+          expect(daysHit(p, m), m).toBeGreaterThanOrEqual(2);
+      });
+
+      it(`${daysPerWeek} dni (${level}): trup največ 3-krat na teden`, () => {
+        const coreDays = p.days.filter((d) => d.exercises.some((pe) => byId.get(pe.exerciseId)!.pattern === 'core')).length;
+        expect(coreDays).toBeLessThanOrEqual(3);
+      });
+
+      it(`${daysPerWeek} dni (${level}): težka obremenitev hrbtenice le na dnevih za noge`, () => {
+        for (const d of p.days) {
+          const spinal = d.exercises.filter((pe) => loadsSpine(byId.get(pe.exerciseId)!)).length;
+          if (['upper', 'push', 'pull', 'emph_push', 'emph_pull'].includes(d.dayType)) expect(spinal, d.name).toBe(0);
+          else expect(spinal, d.name).toBeLessThanOrEqual(2);
+        }
+      });
+    }
+
+  it('pri 2–4 dneh 90 min pomeni več obsega kot 60 min, pri 5–6 dneh ne pretiravamo', () => {
+    const total = (daysPerWeek: number, sessionMinutes: 60 | 90) =>
+      generateProgram({ ...base, daysPerWeek, sessionMinutes }, exercises).days.flatMap((d) => d.exercises).reduce((n, e) => n + e.sets, 0);
+    for (const d of [2, 3, 4]) expect(total(d, 90), String(d)).toBeGreaterThan(total(d, 60));
+    for (const d of [5, 6]) expect(total(d, 90), String(d)).toBe(total(d, 60));
+  });
+
+  it('pri 45 min ima vsaka razdelitev od 3 dni naprej delo za roke in noge', () => {
+    for (const daysPerWeek of [3, 4, 5, 6]) {
+      const v = weeklySets(generateProgram({ ...base, daysPerWeek, sessionMinutes: 45 }, exercises));
+      for (const g of ['biceps', 'triceps', 'kvadricepsi', 'zadnja loža in zadnjica'])
+        expect(sum(v, groups[g]), `${daysPerWeek} dni: ${g}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('doma z ročkami in klopjo (3 in 4 dni) je pokrito vse razen meč s strojem', () => {
+    for (const daysPerWeek of [3, 4]) {
+      const v = weeklySets(
+        generateProgram({ ...base, daysPerWeek, equipment: ['home'], gear: ['dumbbell', 'bench', 'pullup_bar'] }, exercises),
+      );
+      for (const g of ['prsi', 'hrbet', 'ramena', 'biceps', 'triceps', 'kvadricepsi', 'zadnja loža in zadnjica'])
+        expect(sum(v, groups[g]), `${daysPerWeek} dni doma: ${g}`).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe('čas treninga', () => {
   const goals: Goal[] = ['strength', 'hypertrophy', 'fatloss', 'conditioning', 'health'];
   const levels: Level[] = ['beginner', 'intermediate', 'advanced'];

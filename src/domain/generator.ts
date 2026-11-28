@@ -72,6 +72,10 @@ const TIMED_REPS: Record<Level, [number, number]> = { beginner: [20, 30], interm
 // Ocena časa: delo na serijo (s), ogrevanje na začetku in stopnjevanje teže pri glavnih vajah (min).
 const WORK_SEC: Record<Role, number> = { main: 50, secondary: 40, accessory: 35, core: 35 };
 export const WARMUP_MIN = 5;
+/** Najmanj serij na vajo, ko je časa malo. */
+const MIN_SETS = 2;
+/** Vaje s prioriteto do te meje so ključne in dobijo polne serije pred dodatnimi vajami. */
+const CORE_PRIO = 6;
 const RAMP_MIN = 3;
 
 // ── Razdelitev glede na dneve ────────────────────────────────────────────────
@@ -166,9 +170,10 @@ const acc = (muscle: Muscle, prio: number): Slot => ({ role: 'accessory', muscle
 const core = (prio: number): Slot => ({ role: 'core', pattern: 'core', prio });
 
 export const DAY_TEMPLATES: Record<DayType, Partial<Record<Variant, Slot[]>>> = {
+  // 2 dni: vsak dan celo telo – sprednja in zadnja stran nog, potisk, poteg, roke/ramena; meča in trup enkrat.
   full: {
-    A: [main('squat', 1), main('push_h', 2), sec('pull_h', 3), sec('hinge', 5), sec('push_v', 6), acc('biceps', 4), acc('shoulders', 7), core(9), acc('calves', 8)],
-    B: [main('hinge', 1), main('pull_v', 2), sec('push_h', 3), sec('lunge', 5), sec('pull_h', 6), acc('triceps', 4), acc('rear_delts', 7), core(9), acc('hamstrings', 8)],
+    A: [main('squat', 1), main('push_h', 2), sec('pull_h', 3), sec('hinge', 4), acc('biceps', 5), acc('shoulders', 6), acc('calves', 7), sec('push_v', 9), acc('triceps', 10)],
+    B: [main('hinge', 1), main('pull_v', 2), sec('push_h', 3), sec('squat', 4), sec('pull_h', 6), acc('triceps', 5), acc('rear_delts', 8), core(7), acc('biceps', 10)],
   },
   // 3 dni: celo telo s poudarki. Vsaka večja skupina dobi delo vsaj 2-krat na teden.
   emph_push: {
@@ -178,23 +183,24 @@ export const DAY_TEMPLATES: Record<DayType, Partial<Record<Variant, Slot[]>>> = 
     A: [main('pull_v', 1), sec('pull_h', 2), sec('push_h', 4), acc('hamstrings', 5), acc('biceps', 3), acc('rear_delts', 6), acc('biceps', 8), core(7)],
   },
   emph_legs: {
-    A: [main('squat', 1), main('hinge', 2), sec('lunge', 4), acc('calves', 3), sec('pull_v', 5), acc('shoulders', 6), acc('hamstrings', 8), core(7)],
+    A: [main('squat', 1), main('hinge', 2), sec('lunge', 4), acc('calves', 3), sec('pull_v', 5), acc('shoulders', 6), acc('triceps', 7), core(8), acc('hamstrings', 9)],
   },
   upper: {
     A: [main('push_h', 1), sec('pull_h', 2), sec('pull_v', 3), sec('push_v', 4), acc('shoulders', 5), acc('biceps', 6), acc('triceps', 7), acc('rear_delts', 8)],
-    B: [main('pull_v', 1), sec('push_h', 2), sec('pull_h', 3), sec('push_v', 4), acc('triceps', 5), acc('biceps', 6), acc('shoulders', 7), acc('chest', 8)],
+    B: [main('pull_v', 1), sec('push_h', 2), sec('pull_h', 3), sec('push_v', 4), acc('triceps', 5), acc('biceps', 6), acc('chest', 7), acc('shoulders', 8)],
   },
   lower: {
     A: [main('squat', 1), sec('hinge', 2), sec('lunge', 4), acc('hamstrings', 3), acc('calves', 5), core(6), acc('quads', 7)],
     B: [main('hinge', 1), sec('squat', 2), acc('hamstrings', 3), acc('calves', 4), acc('glutes', 5), core(6), sec('lunge', 7)],
   },
+  // Potisk/poteg brez trupa: trup je na dnevih za noge (2-3x na teden je dovolj).
   push: {
-    A: [main('push_h', 1), sec('push_v', 2), sec('push_h', 3), acc('shoulders', 4), acc('chest', 5), acc('triceps', 6), core(7), acc('triceps', 8)],
-    B: [main('push_v', 1), sec('push_h', 2), sec('push_h', 3), acc('triceps', 4), acc('shoulders', 5), acc('chest', 6), core(7), acc('shoulders', 8)],
+    A: [main('push_h', 1), sec('push_v', 2), sec('push_h', 3), acc('shoulders', 4), acc('triceps', 5), acc('chest', 6), acc('triceps', 7)],
+    B: [main('push_v', 1), sec('push_h', 2), sec('push_h', 3), acc('triceps', 4), acc('shoulders', 5), acc('chest', 6), acc('triceps', 7)],
   },
   pull: {
-    A: [main('pull_v', 1), sec('pull_h', 2), sec('pull_v', 3), acc('rear_delts', 4), acc('biceps', 5), core(6), acc('biceps', 7), acc('upper_back', 8)],
-    B: [main('pull_h', 1), sec('pull_v', 2), sec('pull_h', 3), acc('biceps', 4), acc('rear_delts', 5), core(6), acc('lats', 7), acc('biceps', 8)],
+    A: [main('pull_v', 1), sec('pull_h', 2), sec('pull_v', 3), acc('rear_delts', 4), acc('biceps', 5), acc('biceps', 6), acc('upper_back', 7)],
+    B: [main('pull_h', 1), sec('pull_v', 2), sec('pull_h', 3), acc('biceps', 4), acc('rear_delts', 5), acc('lats', 6), acc('biceps', 7)],
   },
   legs: {
     A: [main('squat', 1), sec('hinge', 2), sec('lunge', 3), acc('quads', 4), acc('calves', 5), acc('hamstrings', 6), core(7), acc('glutes', 8)],
@@ -359,44 +365,55 @@ export function generateProgram(
   const days = plan.days.map((d, dayIdx) => {
     const template = DAY_TEMPLATES[d.dayType][d.variant] ?? DAY_TEMPLATES[d.dayType].A ?? [];
     const usedInDay = new Set<string>();
-    const chosen: { pos: number; pe: Omit<PlannedExerciseDraft, 'order'> }[] = [];
+    type Pick = { pos: number; prio: number; role: Role; timed: boolean; pe: Omit<PlannedExerciseDraft, 'order'>; target: number };
+    const chosen: Pick[] = [];
     let minutes = WARMUP_MIN;
+    const perSet = (c: Pick) => ((c.timed ? c.pe.repMax + 10 : WORK_SEC[c.role]) + c.pe.restSec) / 60;
 
-    // Izbira po prioriteti: kar ne gre v čas, odpade (ali dobi serijo manj).
+    // Vaje po prioriteti v dveh stopnjah: najprej ključne (prio ≤ 6), nato dodatne.
+    // V vsaki stopnji: 1) pokritost – vsaka vaja z 2 serijama, dokler je časa;
+    // 2) obseg – serije do predpisa, po prioriteti (glavne vaje najprej v celoti).
+    const raise = (list: Pick[], limit: (c: Pick) => number) => {
+      for (const c of [...list].sort((a, b) => a.prio - b.prio || a.pos - b.pos))
+        while (c.pe.sets < limit(c) && minutes + perSet(c) <= budget) {
+          c.pe.sets++;
+          minutes += perSet(c);
+        }
+    };
     const byPrio = template.map((slot, pos) => ({ slot, pos })).sort((a, b) => a.slot.prio - b.slot.prio || a.pos - b.pos);
-    for (const { slot, pos } of byPrio) {
-      const ranked = rankCandidates(slot, exercises, profile, options.favorites);
-      if (ranked.length === 0) continue;
-      // variant zamakne le znotraj najboljše skupine, da ostane izbira smiselna
-      const t = targetDifficulty(slot.role, profile.level);
-      const lowSpine = !spineAllowed(slot);
-      const key = (e: Exercise) =>
-        `${lowSpine && loadsSpine(e) ? 1 : 0}:${fav.has(e.id) ? 0 : 1}:${Math.abs(e.difficulty - t)}:${e.difficulty}`;
-      const top = ranked.filter((e) => key(e) === key(ranked[0]));
-      const ordered = [...rotate(top, variant + (variant ? dayIdx + pos : 0)), ...ranked.slice(top.length)];
-      const pick =
-        ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ?? ordered.find((e) => !usedInDay.has(e.id));
-      if (!pick) continue;
+    for (const tier of [byPrio.filter((x) => x.slot.prio <= CORE_PRIO), byPrio.filter((x) => x.slot.prio > CORE_PRIO)]) {
+      const added: Pick[] = [];
+      for (const { slot, pos } of tier) {
+        const ranked = rankCandidates(slot, exercises, profile, options.favorites);
+        if (ranked.length === 0) continue;
+        // variant zamakne le znotraj najboljše skupine, da ostane izbira smiselna
+        const t = targetDifficulty(slot.role, profile.level);
+        const lowSpine = !spineAllowed(slot);
+        const key = (e: Exercise) =>
+          `${lowSpine && loadsSpine(e) ? 1 : 0}:${fav.has(e.id) ? 0 : 1}:${Math.abs(e.difficulty - t)}:${e.difficulty}`;
+        const top = ranked.filter((e) => key(e) === key(ranked[0]));
+        const ordered = [...rotate(top, variant + (variant ? dayIdx + pos : 0)), ...ranked.slice(top.length)];
+        const pick =
+          ordered.find((e) => !usedInProgram.has(e.id) && !usedInDay.has(e.id)) ?? ordered.find((e) => !usedInDay.has(e.id));
+        if (!pick) continue;
 
-      const pe = { exerciseId: pick.id, ...prescriptionFor(slot.role, pick, profile) };
-      let cost = exerciseMinutes(slot.role, pe, !!pick.timed);
-      const first = chosen.length === 0;
-      if (!first && minutes + cost > budget) {
-        // poskusi s serijo manj (ne pod 2)
-        if (pe.sets > 2) {
-          const fewer = { ...pe, sets: pe.sets - 1 };
-          const c2 = exerciseMinutes(slot.role, fewer, !!pick.timed);
-          if (minutes + c2 <= budget) {
-            pe.sets = fewer.sets;
-            cost = c2;
-          } else continue;
-        } else continue;
+        const full = { exerciseId: pick.id, ...prescriptionFor(slot.role, pick, profile) };
+        const pe = { ...full, sets: Math.min(MIN_SETS, full.sets) };
+        const cost = exerciseMinutes(slot.role, pe, !!pick.timed);
+        if (chosen.length > 0 && minutes + cost > budget) continue;
+        minutes += cost;
+        usedInProgram.add(pick.id);
+        usedInDay.add(pick.id);
+        const c: Pick = { pos, prio: slot.prio, role: slot.role, timed: !!pick.timed, pe, target: full.sets };
+        chosen.push(c);
+        added.push(c);
       }
-      minutes += cost;
-      usedInProgram.add(pick.id);
-      usedInDay.add(pick.id);
-      chosen.push({ pos, pe });
+      raise(added, (c) => c.target);
     }
+    // 3) dolgi treningi (≥75 min, do 4 dni): glavne in pomožne vaje dobijo še serijo več (največ 5);
+    //    pri 5–6 dneh je obseg že dovolj velik, več serij bi bilo odvečno.
+    if (budget >= 75 && plan.days.length <= 4)
+      raise(chosen, (c) => (c.role === 'main' || c.role === 'secondary' ? Math.min(5, c.target + 1) : c.target));
 
     const planned: PlannedExerciseDraft[] = chosen
       .sort((a, b) => a.pos - b.pos)
