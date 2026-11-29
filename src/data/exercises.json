@@ -2159,6 +2159,29 @@
     ]
   },
   {
+    "id": "russian-twist",
+    "name": "Ruski zasuk",
+    "primaryMuscle": "abs",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "type": "compound",
+    "pattern": "core",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Sedi s pokrčenimi koleni, trup nagni nazaj do ~45°, stopala lahko dvigneš. Z rokama ali utežjo se zasukaj levo in desno; zasuk naj pride iz trupa, ne le iz rok. Ena ponovitev = obe strani.",
+    "alternatives": [
+      "cable-crunch",
+      "pallof-press",
+      "farmer-carry"
+    ],
+    "requires": [],
+    "images": [
+      "img/ex/russian-twist-0.jpg",
+      "img/ex/russian-twist-1.jpg"
+    ]
+  },
+  {
     "id": "farmer-carry",
     "name": "Kmečka hoja",
     "primaryMuscle": "forearms",
@@ -2203,9 +2226,9 @@
     "avoidFor": [],
     "instructions": "Komolci ob telesu, dvigni ročki do ramen z rotacijo dlani navzgor in ju počasi spusti.",
     "alternatives": [
+      "ez-bar-curl",
       "cable-curl",
-      "band-curl",
-      "barbell-curl"
+      "band-curl"
     ],
     "requires": [
       [
@@ -2236,7 +2259,7 @@
     "alternatives": [
       "db-curl",
       "hammer-curl",
-      "cable-curl"
+      "incline-db-curl"
     ],
     "requires": [
       [
@@ -2263,9 +2286,9 @@
     "avoidFor": [],
     "instructions": "Dlani obrnjene druga proti drugi. Dvigni ročki do ramen in počasi spusti.",
     "alternatives": [
+      "ez-bar-curl",
       "cable-curl",
-      "band-curl",
-      "barbell-curl"
+      "band-curl"
     ],
     "requires": [
       [
@@ -2275,6 +2298,64 @@
     "images": [
       "img/ex/hammer-curl-0.jpg",
       "img/ex/hammer-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "incline-db-curl",
+    "name": "Upogib na poševni klopi z ročkama",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "dumbbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Klop na 45–60°, roki visita navpično ob telesu. Dvigni ročki brez premikanja komolcev naprej in ju počasi spusti do polnega izteka. Poudari dolgo glavo bicepsa.",
+    "alternatives": [
+      "ez-bar-curl",
+      "cable-curl",
+      "band-curl"
+    ],
+    "requires": [
+      [
+        "dumbbell"
+      ]
+    ],
+    "images": [
+      "img/ex/incline-db-curl-0.jpg",
+      "img/ex/incline-db-curl-1.jpg"
+    ]
+  },
+  {
+    "id": "ez-bar-curl",
+    "name": "Upogib z EZ palico",
+    "primaryMuscle": "biceps",
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "equipment": "barbell",
+    "type": "isolation",
+    "pattern": "isolation",
+    "isLower": false,
+    "difficulty": 1,
+    "avoidFor": [],
+    "instructions": "Primi EZ palico na notranjih zavojih, komolci ob telesu. Dvigni do ramen brez zamaha in počasi spusti. Zapestja so manj obremenjena kot pri ravnem drogu.",
+    "alternatives": [
+      "db-curl",
+      "hammer-curl",
+      "incline-db-curl"
+    ],
+    "requires": [
+      [
+        "barbell"
+      ]
+    ],
+    "images": [
+      "img/ex/ez-bar-curl-0.jpg",
+      "img/ex/ez-bar-curl-1.jpg"
     ]
   },
   {
@@ -2292,7 +2373,7 @@
     "alternatives": [
       "db-curl",
       "hammer-curl",
-      "band-curl"
+      "incline-db-curl"
     ],
     "requires": [
       [
@@ -2319,7 +2400,7 @@
     "alternatives": [
       "db-curl",
       "hammer-curl",
-      "cable-curl"
+      "incline-db-curl"
     ],
     "requires": [
       [

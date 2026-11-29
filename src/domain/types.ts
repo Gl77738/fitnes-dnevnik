@@ -67,7 +67,7 @@ export type Muscle =
   | 'calves'
   | 'abs'
   | 'lower_back';
-export type Split = 'full_body' | 'full_emphasis' | 'upper_lower' | 'ul_ppl' | 'ppl';
+export type Split = 'full_body' | 'full_emphasis' | 'upper_lower' | 'ul_ppl' | 'ppl' | 'preset';
 export type DayType = 'full' | 'emph_push' | 'emph_pull' | 'emph_legs' | 'upper' | 'lower' | 'push' | 'pull' | 'legs';
 export type Unit = 'kg' | 'lb';
 
@@ -135,6 +135,8 @@ export interface PlannedExerciseDraft {
   repMax: number;
   restSec: number;
   startWeight?: number;
+  /** Opomba k izvedbi, npr. »na nogo«, »superseta z …«. */
+  note?: string;
 }
 export interface ProgramDayDraft {
   order: number;
@@ -148,6 +150,8 @@ export interface ProgramDraft {
   weeks: number;
   /** Razbremenilni teden (polovica serij, ista teža). */
   deloadWeek?: number;
+  /** Program iz predloge (id predloge). */
+  presetId?: string;
   days: ProgramDayDraft[];
 }
 
@@ -160,6 +164,7 @@ export interface Program extends Entity {
   isActive: boolean;
   generatorInput: ProfileInput;
   deloadWeek?: number;
+  presetId?: string;
   /** Indeks naslednjega dneva v programu (premakne se ob zaključku ali preskoku). */
   nextDayIndex?: number;
 }
@@ -178,6 +183,7 @@ export interface PlannedExercise extends Entity {
   repMax: number;
   restSec: number;
   startWeight?: number;
+  note?: string;
 }
 export interface Workout extends Entity {
   programDayId?: string;

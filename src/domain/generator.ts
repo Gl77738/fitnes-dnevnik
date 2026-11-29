@@ -150,6 +150,7 @@ export const SPLIT_LABEL: Record<Split, string> = {
   upper_lower: 'Zgornji/spodnji del',
   ul_ppl: 'Zgornji/spodnji + potisk/poteg/noge',
   ppl: 'Potisk/poteg/noge',
+  preset: 'Predloga',
 };
 
 // ── Predloge dni ─────────────────────────────────────────────────────────────

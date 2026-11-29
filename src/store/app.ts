@@ -7,6 +7,7 @@ import { createIdbDb, requestPersistence } from '../db/idbDb';
 import { createMemoryDb } from '../db/memoryDb';
 import type { Repo } from '../db/repo';
 import { generateProgram, plannedFor } from '../domain/generator';
+import { getPreset, presetToDraft } from '../domain/presets';
 import type {
   Exercise,
   PlannedExercise,
@@ -46,6 +47,8 @@ interface AppState {
 
   init(): Promise<void>;
   createDraft(profile: ProfileInput, variant?: number): void;
+  /** Osnutek iz pripravljenega programa; vrne false, če predloge ni. */
+  createPresetDraft(presetId: string): boolean;
   updateDraft(program: ProgramDraft): void;
   acceptDraft(): Promise<void>;
   setUnit(unit: Profile['unit']): Promise<void>;
@@ -113,6 +116,35 @@ export const useApp = create<AppState>((set, get) => ({
     }
   },
 
+  createPresetDraft(presetId) {
+    const preset = getPreset(presetId);
+    if (!preset) return false;
+    const existing = get().profile;
+    const profile: ProfileInput = existing
+      ? {
+          goal: existing.goal,
+          level: existing.level,
+          daysPerWeek: preset.daysPerWeek,
+          sessionMinutes: existing.sessionMinutes,
+          equipment: existing.equipment,
+          ...(existing.gear ? { gear: existing.gear } : {}),
+          limitations: existing.limitations,
+          unit: existing.unit,
+          ...(existing.bodyweight ? { bodyweight: existing.bodyweight } : {}),
+        }
+      : {
+          goal: 'hypertrophy',
+          level: 'intermediate',
+          daysPerWeek: preset.daysPerWeek,
+          sessionMinutes: 60,
+          equipment: ['gym'],
+          limitations: [],
+          unit: 'kg',
+        };
+    set({ draft: { profile, variant: 0, program: presetToDraft(preset) } });
+    return true;
+  },
+
   createDraft(profile, variant = 0) {
     const favorites = get().profile?.favorites ?? [];
     set({ draft: { profile, variant, program: generateProgram(profile, get().exercises, { variant, favorites }) } });
@@ -138,6 +170,7 @@ export const useApp = create<AppState>((set, get) => ({
       split: draft.program.split,
       weeks: draft.program.weeks,
       ...(draft.program.deloadWeek ? { deloadWeek: draft.program.deloadWeek } : {}),
+      ...(draft.program.presetId ? { presetId: draft.program.presetId } : {}),
       startDate: todayISO(),
       isActive: true,
       generatorInput: draft.profile,

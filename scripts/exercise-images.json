@@ -1,104 +1,419 @@
 {
   "_source": "free-exercise-db (github.com/yuhonas/free-exercise-db), Unlicense / javna domena. Oblika: id vaje -> [id v free-exercise-db, približek?]",
-  "back-squat": ["Barbell_Squat", false],
-  "front-squat": ["Front_Barbell_Squat", false],
-  "goblet-squat": ["Goblet_Squat", false],
-  "kb-goblet-squat": ["Goblet_Squat", true],
-  "leg-press": ["Leg_Press", false],
-  "hack-squat": ["Hack_Squat", false],
-  "smith-squat": ["Smith_Machine_Squat", false],
-  "bw-squat": ["Bodyweight_Squat", false],
-  "band-squat": ["Squats_-_With_Bands", false],
-  "deadlift": ["Barbell_Deadlift", false],
-  "trap-bar-deadlift": ["Trap_Bar_Deadlift", false],
-  "romanian-deadlift": ["Romanian_Deadlift", false],
-  "db-romanian-deadlift": ["Stiff-Legged_Dumbbell_Deadlift", true],
-  "single-leg-rdl": ["Kettlebell_One-Legged_Deadlift", true],
-  "hip-thrust": ["Barbell_Hip_Thrust", false],
-  "db-hip-thrust": ["Barbell_Hip_Thrust", true],
-  "glute-bridge": ["Butt_Lift_Bridge", false],
-  "band-glute-bridge": ["Hip_Lift_with_Band", false],
-  "kb-swing": ["One-Arm_Kettlebell_Swings", true],
-  "good-morning": ["Good_Morning", false],
-  "back-extension": ["Hyperextensions_Back_Extensions", false],
-  "cable-pull-through": ["Pull_Through", false],
-  "walking-lunge": ["Dumbbell_Lunges", false],
-  "reverse-lunge": ["Dumbbell_Rear_Lunge", false],
-  "bulgarian-split-squat": ["Split_Squat_with_Dumbbells", true],
-  "step-up": ["Dumbbell_Step_Ups", false],
-  "bw-reverse-lunge": ["Dumbbell_Rear_Lunge", true],
-  "split-squat": ["Split_Squats", false],
-  "barbell-lunge": ["Barbell_Lunge", false],
-  "lateral-lunge": ["Barbell_Side_Split_Squat", true],
-  "bench-press": ["Barbell_Bench_Press_-_Medium_Grip", false],
-  "db-bench-press": ["Dumbbell_Bench_Press", false],
-  "incline-db-press": ["Incline_Dumbbell_Press", false],
-  "incline-bench-press": ["Barbell_Incline_Bench_Press_-_Medium_Grip", false],
-  "machine-chest-press": ["Leverage_Chest_Press", false],
-  "push-up": ["Pushups", false],
-  "incline-push-up": ["Incline_Push-Up", false],
-  "dips": ["Dips_-_Chest_Version", false],
-  "band-chest-press": ["Standing_Cable_Chest_Press", true],
-  "overhead-press": ["Standing_Military_Press", false],
-  "db-shoulder-press": ["Dumbbell_Shoulder_Press", false],
-  "machine-shoulder-press": ["Machine_Shoulder_Military_Press", false],
-  "arnold-press": ["Arnold_Dumbbell_Press", false],
-  "landmine-press": ["Dumbbell_One-Arm_Shoulder_Press", true],
-  "pike-push-up": ["Handstand_Push-Ups", true],
-  "band-overhead-press": ["Shoulder_Press_-_With_Bands", false],
-  "kb-press": ["Alternating_Kettlebell_Press", false],
-  "barbell-row": ["Bent_Over_Barbell_Row", false],
-  "db-row": ["One-Arm_Dumbbell_Row", false],
-  "seated-cable-row": ["Seated_Cable_Rows", false],
-  "chest-supported-row": ["Leverage_Iso_Row", false],
-  "t-bar-row": ["T-Bar_Row_with_Handle", false],
-  "inverted-row": ["Inverted_Row", false],
-  "band-row": ["Seated_Cable_Rows", true],
-  "kb-row": ["One-Arm_Kettlebell_Row", false],
-  "pull-up": ["Pullups", false],
-  "chin-up": ["Chin-Up", false],
-  "band-pull-up": ["Band_Assisted_Pull-Up", false],
-  "lat-pulldown": ["Wide-Grip_Lat_Pulldown", false],
-  "close-grip-pulldown": ["V-Bar_Pulldown", false],
-  "assisted-pull-up": ["Band_Assisted_Pull-Up", true],
-  "band-pulldown": ["Wide-Grip_Lat_Pulldown", true],
-  "plank": ["Plank", false],
-  "side-plank": ["Side_Bridge", false],
-  "dead-bug": ["Dead_Bug", false],
-  "hanging-knee-raise": ["Hanging_Leg_Raise", true],
-  "cable-crunch": ["Cable_Crunch", false],
-  "pallof-press": ["Pallof_Press", false],
-  "farmer-carry": ["Farmers_Walk", false],
-  "db-curl": ["Dumbbell_Bicep_Curl", false],
-  "barbell-curl": ["Barbell_Curl", false],
-  "hammer-curl": ["Hammer_Curls", false],
-  "cable-curl": ["Standing_Biceps_Cable_Curl", false],
-  "band-curl": ["Standing_Biceps_Cable_Curl", true],
-  "triceps-pushdown": ["Triceps_Pushdown", false],
-  "overhead-triceps-extension": ["Standing_Dumbbell_Triceps_Extension", false],
-  "skull-crusher": ["EZ-Bar_Skullcrusher", true],
-  "bench-dip": ["Bench_Dips", false],
-  "band-pushdown": ["Triceps_Pushdown", true],
-  "lateral-raise": ["Side_Lateral_Raise", false],
-  "cable-lateral-raise": ["Cable_Seated_Lateral_Raise", true],
-  "band-lateral-raise": ["Lateral_Raise_-_With_Bands", false],
-  "face-pull": ["Face_Pull", false],
-  "rear-delt-fly": ["Seated_Bent-Over_Rear_Delt_Raise", true],
-  "band-pull-apart": ["Band_Pull_Apart", false],
-  "db-shrug": ["Dumbbell_Shrug", false],
-  "straight-arm-pulldown": ["Straight-Arm_Pulldown", false],
-  "cable-fly": ["Cable_Crossover", false],
-  "db-fly": ["Dumbbell_Flyes", false],
-  "pec-deck": ["Butterfly", false],
-  "leg-extension": ["Leg_Extensions", false],
-  "leg-curl": ["Lying_Leg_Curls", false],
-  "sliding-leg-curl": ["Ball_Leg_Curl", true],
-  "db-leg-curl": ["Lying_Leg_Curls", true],
-  "standing-calf-raise": ["Standing_Calf_Raises", false],
-  "seated-calf-raise": ["Seated_Calf_Raise", false],
-  "db-calf-raise": ["Standing_Dumbbell_Calf_Raise", false],
-  "bw-calf-raise": ["Rocking_Standing_Calf_Raise", true],
-  "cable-kickback": ["One-Legged_Cable_Kickback", false],
-  "hip-abduction": ["Thigh_Abductor", false],
-  "band-lateral-walk": ["Monster_Walk", false]
+  "back-squat": [
+    "Barbell_Squat",
+    false
+  ],
+  "front-squat": [
+    "Front_Barbell_Squat",
+    false
+  ],
+  "goblet-squat": [
+    "Goblet_Squat",
+    false
+  ],
+  "kb-goblet-squat": [
+    "Goblet_Squat",
+    true
+  ],
+  "leg-press": [
+    "Leg_Press",
+    false
+  ],
+  "hack-squat": [
+    "Hack_Squat",
+    false
+  ],
+  "smith-squat": [
+    "Smith_Machine_Squat",
+    false
+  ],
+  "bw-squat": [
+    "Bodyweight_Squat",
+    false
+  ],
+  "band-squat": [
+    "Squats_-_With_Bands",
+    false
+  ],
+  "deadlift": [
+    "Barbell_Deadlift",
+    false
+  ],
+  "trap-bar-deadlift": [
+    "Trap_Bar_Deadlift",
+    false
+  ],
+  "romanian-deadlift": [
+    "Romanian_Deadlift",
+    false
+  ],
+  "db-romanian-deadlift": [
+    "Stiff-Legged_Dumbbell_Deadlift",
+    true
+  ],
+  "single-leg-rdl": [
+    "Kettlebell_One-Legged_Deadlift",
+    true
+  ],
+  "hip-thrust": [
+    "Barbell_Hip_Thrust",
+    false
+  ],
+  "db-hip-thrust": [
+    "Barbell_Hip_Thrust",
+    true
+  ],
+  "glute-bridge": [
+    "Butt_Lift_Bridge",
+    false
+  ],
+  "band-glute-bridge": [
+    "Hip_Lift_with_Band",
+    false
+  ],
+  "kb-swing": [
+    "One-Arm_Kettlebell_Swings",
+    true
+  ],
+  "good-morning": [
+    "Good_Morning",
+    false
+  ],
+  "back-extension": [
+    "Hyperextensions_Back_Extensions",
+    false
+  ],
+  "cable-pull-through": [
+    "Pull_Through",
+    false
+  ],
+  "walking-lunge": [
+    "Dumbbell_Lunges",
+    false
+  ],
+  "reverse-lunge": [
+    "Dumbbell_Rear_Lunge",
+    false
+  ],
+  "bulgarian-split-squat": [
+    "Split_Squat_with_Dumbbells",
+    true
+  ],
+  "step-up": [
+    "Dumbbell_Step_Ups",
+    false
+  ],
+  "bw-reverse-lunge": [
+    "Dumbbell_Rear_Lunge",
+    true
+  ],
+  "split-squat": [
+    "Split_Squats",
+    false
+  ],
+  "barbell-lunge": [
+    "Barbell_Lunge",
+    false
+  ],
+  "lateral-lunge": [
+    "Barbell_Side_Split_Squat",
+    true
+  ],
+  "bench-press": [
+    "Barbell_Bench_Press_-_Medium_Grip",
+    false
+  ],
+  "db-bench-press": [
+    "Dumbbell_Bench_Press",
+    false
+  ],
+  "incline-db-press": [
+    "Incline_Dumbbell_Press",
+    false
+  ],
+  "incline-bench-press": [
+    "Barbell_Incline_Bench_Press_-_Medium_Grip",
+    false
+  ],
+  "machine-chest-press": [
+    "Leverage_Chest_Press",
+    false
+  ],
+  "push-up": [
+    "Pushups",
+    false
+  ],
+  "incline-push-up": [
+    "Incline_Push-Up",
+    false
+  ],
+  "dips": [
+    "Dips_-_Chest_Version",
+    false
+  ],
+  "band-chest-press": [
+    "Standing_Cable_Chest_Press",
+    true
+  ],
+  "overhead-press": [
+    "Standing_Military_Press",
+    false
+  ],
+  "db-shoulder-press": [
+    "Dumbbell_Shoulder_Press",
+    false
+  ],
+  "machine-shoulder-press": [
+    "Machine_Shoulder_Military_Press",
+    false
+  ],
+  "arnold-press": [
+    "Arnold_Dumbbell_Press",
+    false
+  ],
+  "landmine-press": [
+    "Dumbbell_One-Arm_Shoulder_Press",
+    true
+  ],
+  "pike-push-up": [
+    "Handstand_Push-Ups",
+    true
+  ],
+  "band-overhead-press": [
+    "Shoulder_Press_-_With_Bands",
+    false
+  ],
+  "kb-press": [
+    "Alternating_Kettlebell_Press",
+    false
+  ],
+  "barbell-row": [
+    "Bent_Over_Barbell_Row",
+    false
+  ],
+  "db-row": [
+    "One-Arm_Dumbbell_Row",
+    false
+  ],
+  "seated-cable-row": [
+    "Seated_Cable_Rows",
+    false
+  ],
+  "chest-supported-row": [
+    "Leverage_Iso_Row",
+    false
+  ],
+  "t-bar-row": [
+    "T-Bar_Row_with_Handle",
+    false
+  ],
+  "inverted-row": [
+    "Inverted_Row",
+    false
+  ],
+  "band-row": [
+    "Seated_Cable_Rows",
+    true
+  ],
+  "kb-row": [
+    "One-Arm_Kettlebell_Row",
+    false
+  ],
+  "pull-up": [
+    "Pullups",
+    false
+  ],
+  "chin-up": [
+    "Chin-Up",
+    false
+  ],
+  "band-pull-up": [
+    "Band_Assisted_Pull-Up",
+    false
+  ],
+  "lat-pulldown": [
+    "Wide-Grip_Lat_Pulldown",
+    false
+  ],
+  "close-grip-pulldown": [
+    "V-Bar_Pulldown",
+    false
+  ],
+  "assisted-pull-up": [
+    "Band_Assisted_Pull-Up",
+    true
+  ],
+  "band-pulldown": [
+    "Wide-Grip_Lat_Pulldown",
+    true
+  ],
+  "plank": [
+    "Plank",
+    false
+  ],
+  "side-plank": [
+    "Side_Bridge",
+    false
+  ],
+  "dead-bug": [
+    "Dead_Bug",
+    false
+  ],
+  "hanging-knee-raise": [
+    "Hanging_Leg_Raise",
+    true
+  ],
+  "cable-crunch": [
+    "Cable_Crunch",
+    false
+  ],
+  "pallof-press": [
+    "Pallof_Press",
+    false
+  ],
+  "farmer-carry": [
+    "Farmers_Walk",
+    false
+  ],
+  "db-curl": [
+    "Dumbbell_Bicep_Curl",
+    false
+  ],
+  "barbell-curl": [
+    "Barbell_Curl",
+    false
+  ],
+  "hammer-curl": [
+    "Hammer_Curls",
+    false
+  ],
+  "cable-curl": [
+    "Standing_Biceps_Cable_Curl",
+    false
+  ],
+  "band-curl": [
+    "Standing_Biceps_Cable_Curl",
+    true
+  ],
+  "triceps-pushdown": [
+    "Triceps_Pushdown",
+    false
+  ],
+  "overhead-triceps-extension": [
+    "Standing_Dumbbell_Triceps_Extension",
+    false
+  ],
+  "skull-crusher": [
+    "EZ-Bar_Skullcrusher",
+    true
+  ],
+  "bench-dip": [
+    "Bench_Dips",
+    false
+  ],
+  "band-pushdown": [
+    "Triceps_Pushdown",
+    true
+  ],
+  "lateral-raise": [
+    "Side_Lateral_Raise",
+    false
+  ],
+  "cable-lateral-raise": [
+    "Cable_Seated_Lateral_Raise",
+    true
+  ],
+  "band-lateral-raise": [
+    "Lateral_Raise_-_With_Bands",
+    false
+  ],
+  "face-pull": [
+    "Face_Pull",
+    false
+  ],
+  "rear-delt-fly": [
+    "Seated_Bent-Over_Rear_Delt_Raise",
+    true
+  ],
+  "band-pull-apart": [
+    "Band_Pull_Apart",
+    false
+  ],
+  "db-shrug": [
+    "Dumbbell_Shrug",
+    false
+  ],
+  "straight-arm-pulldown": [
+    "Straight-Arm_Pulldown",
+    false
+  ],
+  "cable-fly": [
+    "Cable_Crossover",
+    false
+  ],
+  "db-fly": [
+    "Dumbbell_Flyes",
+    false
+  ],
+  "pec-deck": [
+    "Butterfly",
+    false
+  ],
+  "leg-extension": [
+    "Leg_Extensions",
+    false
+  ],
+  "leg-curl": [
+    "Lying_Leg_Curls",
+    false
+  ],
+  "sliding-leg-curl": [
+    "Ball_Leg_Curl",
+    true
+  ],
+  "db-leg-curl": [
+    "Lying_Leg_Curls",
+    true
+  ],
+  "standing-calf-raise": [
+    "Standing_Calf_Raises",
+    false
+  ],
+  "seated-calf-raise": [
+    "Seated_Calf_Raise",
+    false
+  ],
+  "db-calf-raise": [
+    "Standing_Dumbbell_Calf_Raise",
+    false
+  ],
+  "bw-calf-raise": [
+    "Rocking_Standing_Calf_Raise",
+    true
+  ],
+  "cable-kickback": [
+    "One-Legged_Cable_Kickback",
+    false
+  ],
+  "hip-abduction": [
+    "Thigh_Abductor",
+    false
+  ],
+  "band-lateral-walk": [
+    "Monster_Walk",
+    false
+  ],
+  "incline-db-curl": [
+    "Incline_Dumbbell_Curl",
+    false
+  ],
+  "ez-bar-curl": [
+    "EZ-Bar_Curl",
+    false
+  ],
+  "russian-twist": [
+    "Russian_Twist",
+    false
+  ]
 }

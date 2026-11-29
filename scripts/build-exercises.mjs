@@ -73,10 +73,13 @@ hollow-hold|Votli položaj|abs||bodyweight|c|core|0|2||Leži na hrbtu, dvigni ra
 hanging-knee-raise|Dvig kolen v visenju|abs||pullup_bar|c|core|0|2||Visi na drogu in dvigni kolena proti prsim s podvihom medenice, brez zamahovanja.
 cable-crunch|Trebušnjaki na škripcu|abs||cable|c|core|0|1||Kleče pred škripcem, vrv ob glavi. Zvij trup navzdol proti kolenom s trebušnimi mišicami.
 pallof-press|Pallof potisk z elastiko|abs||band|c|core|0|1||Bočno ob pritrjeni elastiki, roki pred prsmi. Potisni naprej in upri se zasuku trupa.
+russian-twist|Ruski zasuk|abs||bodyweight|c|core|0|1||Sedi s pokrčenimi koleni, trup nagni nazaj do ~45°, stopala lahko dvigneš. Z rokama ali utežjo se zasukaj levo in desno; zasuk naj pride iz trupa, ne le iz rok. Ena ponovitev = obe strani.
 farmer-carry|Kmečka hoja|forearms|abs,upper_back|dumbbell|c|core|0|1||Težki ročki ob telesu, ramena nazaj. Hodi s kratkimi koraki in pokončnim trupom. Ponovitve = koraki/10.
 db-curl|Upogib z ročkama|biceps|forearms|dumbbell|i|isolation|0|1||Komolci ob telesu, dvigni ročki do ramen z rotacijo dlani navzgor in ju počasi spusti.
 barbell-curl|Upogib z drogom|biceps|forearms|barbell|i|isolation|0|2|wrist|Drog v podprijemu v širini ramen. Dvigni ga s komolci ob telesu in spusti brez zamaha.
 hammer-curl|Kladivni upogib|biceps|forearms|dumbbell|i|isolation|0|1||Dlani obrnjene druga proti drugi. Dvigni ročki do ramen in počasi spusti.
+incline-db-curl|Upogib na poševni klopi z ročkama|biceps|forearms|dumbbell|i|isolation|0|1||Klop na 45–60°, roki visita navpično ob telesu. Dvigni ročki brez premikanja komolcev naprej in ju počasi spusti do polnega izteka. Poudari dolgo glavo bicepsa.
+ez-bar-curl|Upogib z EZ palico|biceps|forearms|barbell|i|isolation|0|1||Primi EZ palico na notranjih zavojih, komolci ob telesu. Dvigni do ramen brez zamaha in počasi spusti. Zapestja so manj obremenjena kot pri ravnem drogu.
 cable-curl|Upogib na škripcu|biceps||cable|i|isolation|0|1||Nizek škripec, ročaj v podprijemu. Dvigni do ramen, komolci mirujejo.
 band-curl|Upogib z elastiko|biceps||band|i|isolation|0|1||Stoj na elastiki, dvigni ročaja do ramen in ju počasi spusti.
 triceps-pushdown|Iztegovanje rok na škripcu|triceps||cable|i|isolation|0|1||Komolci ob telesu, potisni ročaj navzdol do izteka in ga počasi vrni do 90°.

@@ -28,6 +28,9 @@ export function ProgramScreen() {
           <Link to="/onboarding" className="btn-primary mt-4 w-full">
             Sestavi program
           </Link>
+          <Link to="/presets" className="btn-ghost mt-2 w-full">
+            Izberi pripravljen program
+          </Link>
         </div>
       </Screen>
     );
@@ -54,6 +57,14 @@ export function ProgramScreen() {
           Nov program
         </Link>
       </div>
+      <Link to="/presets" className="card mt-2 flex min-h-tap items-center gap-3 px-4 py-3">
+        <Icon name="program" size={20} className="text-accent" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">Pripravljeni programi</span>
+          <span className="block truncate text-sm text-muted">Npr. Celovit razvoj A/B/C</span>
+        </span>
+        <Icon name="chevron" size={18} className="text-muted" />
+      </Link>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {days.map((d, i) => (
           <DayCard

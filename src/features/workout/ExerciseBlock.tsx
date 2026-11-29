@@ -65,6 +65,7 @@ export function ExerciseBlock({ entry, ex, unit, onSwap, onInfo }: Props) {
           <span className="block text-sm text-muted">
             {p ? `${entry.sets.length} × ${p.repMin}–${p.repMax}${ex?.timed ? ' s' : ''}` : ''}
             {!entry.planned ? ' · dodatna' : ''}
+            {entry.planned?.note && <span className="block text-xs text-accent/90">{entry.planned.note}</span>}
             {p ? ` · počitek ${fmtRest(p.restSec)}` : ''}
             {ex ? ` · ${label('muscle', ex.primaryMuscle)}` : ''}
           </span>

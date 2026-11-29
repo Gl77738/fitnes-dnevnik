@@ -6,6 +6,7 @@ import { Library } from './features/library/Library';
 import { Onboarding } from './features/onboarding/Onboarding';
 import { Welcome } from './features/onboarding/Welcome';
 import { ProgramScreen } from './features/program/ProgramScreen';
+import { Presets } from './features/program/Presets';
 import { Proposal } from './features/program/Proposal';
 import { Progress } from './features/progress/Progress';
 import { Settings } from './features/settings/Settings';
@@ -30,6 +31,7 @@ function Shell() {
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/proposal" element={<Proposal />} />
+        <Route path="/presets" element={<Presets />} />
         <Route path="/today" element={<Today />} />
         <Route path="/workout" element={<WorkoutScreen />} />
         <Route path="/workout/finish" element={<FinishScreen />} />

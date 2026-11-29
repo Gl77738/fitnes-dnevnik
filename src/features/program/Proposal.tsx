@@ -18,6 +18,7 @@ export function Proposal() {
 
   if (!draft) return <Navigate to="/onboarding" replace />;
   const { program, profile } = draft;
+  const isPreset = !!program.presetId;
 
   const accept = async () => {
     setSaving(true);
@@ -33,10 +34,11 @@ export function Proposal() {
   };
 
   return (
-    <Screen title={program.name.split(',')[0]} eyebrow="Predlog programa" back bottom="action">
+    <Screen title={program.name.split(',')[0]} eyebrow={isPreset ? 'Pripravljen program' : 'Predlog programa'} back bottom="action">
       <p className="text-muted">
-        {program.days.length} dni na teden · {program.weeks} tednov · {label('goal', profile.goal).toLowerCase()} ·{' '}
-        {label('level', profile.level).toLowerCase()}
+        {program.days.length} dni na teden · {program.weeks} tednov
+        {program.deloadWeek ? ` (zadnji razbremenilni)` : ''}
+        {isPreset ? '' : ` · ${label('goal', profile.goal).toLowerCase()} · ${label('level', profile.level).toLowerCase()}`}
       </p>
       <p className="mt-1 text-sm text-muted">Tapni vajo za opis, ⇄ za zamenjavo.</p>
 
@@ -57,14 +59,16 @@ export function Proposal() {
       {error && <p className="mt-4 rounded-xl bg-bad/15 p-3 text-sm">{error}</p>}
 
       <StickyAction>
-        <button
-          type="button"
-          className="btn-ghost shrink-0"
-          disabled={saving}
-          onClick={() => createDraft(profile, draft.variant + 1)}
-        >
-          Generiraj znova
-        </button>
+        {!isPreset && (
+          <button
+            type="button"
+            className="btn-ghost shrink-0"
+            disabled={saving}
+            onClick={() => createDraft(profile, draft.variant + 1)}
+          >
+            Generiraj znova
+          </button>
+        )}
         <button type="button" className="btn-primary flex-1 text-lg" disabled={saving} onClick={accept}>
           {saving ? 'Shranjujem …' : 'Sprejmi program'}
         </button>

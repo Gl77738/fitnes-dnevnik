@@ -11,6 +11,7 @@ export interface DayRow {
   repMin: number;
   repMax: number;
   restSec: number;
+  note?: string;
 }
 
 interface Props {
@@ -49,6 +50,7 @@ export function DayCard({ title, subtitle, rows, exById, onSwap, onInfo, onAdd, 
                   <span className="block truncate text-sm text-muted">
                     {ex ? label('muscle', ex.primaryMuscle) : ''} · počitek {fmtRest(r.restSec)}
                   </span>
+                  {r.note && <span className="block truncate text-xs text-accent/90">{r.note}</span>}
                 </span>
               </button>
               <span className="num shrink-0 text-xl font-semibold">

@@ -33,6 +33,13 @@ export function Welcome() {
           </li>
         ))}
       </ol>
+      <Link to="/presets" className="card mt-6 flex min-h-tap items-center justify-between gap-3 px-4 py-3">
+        <span>
+          <span className="block font-semibold">Ali izberi pripravljen program</span>
+          <span className="block text-sm text-muted">Npr. Celovit razvoj A/B/C, 3 treningi na teden</span>
+        </span>
+        <span aria-hidden className="text-accent">→</span>
+      </Link>
       <p className="mt-6 text-sm text-muted">
         Že imaš izvožene podatke?{' '}
         <Link to="/settings" className="font-semibold text-accent underline-offset-2 hover:underline">
